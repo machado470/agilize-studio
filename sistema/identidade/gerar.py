@@ -15,8 +15,10 @@ def main(argv):
     marca_dir = os.path.abspath(argv[0])
     dados, bruto = idt.carregar(marca_dir)
     erros = idt.validar_esquema(dados)
-    e2, avisos = idt.validar_semantica(dados)
-    erros += e2
+    avisos = []
+    if not erros:                       # P1.3.2a: a semântica supõe o esquema válido (antes: KeyError em vez do relatório)
+        e2, avisos = idt.validar_semantica(dados)
+        erros += e2
     if erros:
         print("NÃO GERADO — marca.json com %d erro(s):" % len(erros))
         for e in erros: print("  ERRO  " + e)

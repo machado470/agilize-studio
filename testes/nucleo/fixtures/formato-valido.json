@@ -1,0 +1,8 @@
+{
+ "_sobre": "Formato de produção de TESTE (genérico): 3 páginas do formato 'feed-retrato' da marca, grade de 2 colunas.",
+ "esquema": "agilize-studio/formato-producao@1",
+ "id": "teste-tres-paginas",
+ "formato_marca": "feed-retrato",
+ "paginas": 3,
+ "grade": {"colunas": 2, "medianiz_px": 24}
+}

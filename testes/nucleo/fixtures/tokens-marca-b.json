@@ -1,0 +1,19 @@
+{
+ "_sobre": "Marca FICTÍCIA só para testes de isolamento entre marcas. Valores sintéticos, sem relação com a AGILIZE nem com a R4.",
+ "marca": "marca-b",
+ "tokens": {
+  "cor-principal": {"valor": "#123456", "tipo": "cor", "camada": "oficial", "origem": "teste"},
+  "cor-fundo": {"valor": "#FAFAFA", "tipo": "cor", "camada": "oficial", "origem": "teste"},
+  "fonte-titulo": {"valor": "Fonte Teste", "tipo": "fonte", "camada": "oficial", "origem": "teste"},
+  "margem-segura": {"valor": 64, "tipo": "px", "camada": "padrao", "origem": ""},
+  "tipo-manchete-min": {"valor": 72, "tipo": "px", "camada": "padrao", "origem": ""},
+  "tipo-manchete-max": {"valor": 140, "tipo": "px", "camada": "padrao", "origem": ""},
+  "tipo-legenda-min": {"valor": 20, "tipo": "px", "camada": "padrao", "origem": ""},
+  "tipo-legenda-max-linhas": {"valor": 3, "tipo": "linhas", "camada": "padrao", "origem": ""},
+  "formato-quadrado-largura": {"valor": 1000, "tipo": "px", "camada": "padrao", "origem": ""},
+  "formato-quadrado-altura": {"valor": 1000, "tipo": "px", "camada": "padrao", "origem": ""},
+  "camp-verao-cor-principal": {"valor": "#FF0066", "tipo": "cor", "camada": "campanha", "origem": "teste"},
+  "camp-verao-cor-sol": {"valor": "#FFCC00", "tipo": "cor", "camada": "campanha", "origem": "teste"},
+  "prov-cor-neutro": {"valor": "#777777", "tipo": "cor", "camada": "provisorio", "origem": "teste"}
+ }
+}

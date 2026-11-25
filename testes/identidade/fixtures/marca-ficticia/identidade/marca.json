@@ -1,0 +1,82 @@
+{
+  "esquema": "agilize-studio/marca@1",
+  "_sobre": "MARCA FICTÍCIA, EXCLUSIVA PARA TESTES (P1.3.2a). Não é cliente, não é a AGILIZE e não deve ser usada em produção. Paleta, fontes, formatos e regras são propositalmente diferentes dos da AGILIZE para provar que o gerador e o núcleo não dependem de nomes ou valores de uma marca.",
+  "marca": {
+    "id": "ficticia-teste",
+    "nome": "Marca Fictícia de Teste",
+    "tipo": "cliente",
+    "handle": "@ficticia_teste",
+    "cta_padrao": "Chamada fictícia",
+    "idioma": "pt-BR"
+  },
+  "oficial": {
+    "_status": "FICTÍCIO — dados sintéticos de teste.",
+    "cores": {
+      "carvao": { "hex": "#1B1F24", "uso": "fundo escuro", "origem": "sintético (teste)" },
+      "menta": { "hex": "#2FBF9F", "uso": "destaque", "origem": "sintético (teste)" },
+      "menta_escura": { "hex": "#1E8C74", "uso": "segunda cor do gradiente", "origem": "sintético (teste)" },
+      "osso": { "hex": "#F4F1EA", "uso": "texto sobre escuro", "origem": "sintético (teste)" }
+    },
+    "gradientes": {
+      "menta": { "de": "menta", "para": "menta_escura", "angulo": 90, "origem": "sintético (teste)" }
+    },
+    "tipografia": {
+      "titulo": { "familia": "Georgia", "pesos": [700], "postscript": { "700": "Georgia-Bold" }, "origem": "fonte do sistema (teste)" },
+      "texto": { "familia": "Verdana", "pesos": [400], "postscript": { "400": "Verdana" }, "origem": "fonte do sistema (teste)" }
+    },
+    "logotipo": { "descricao": "nenhum (marca fictícia)", "arquivos": { "vetor": null, "png_alta": null }, "status": "inexistente", "regra": "não criar logotipo para marca de teste" }
+  },
+  "padroes": {
+    "_status": "FICTÍCIO — regras sintéticas, diferentes das da AGILIZE de propósito.",
+    "formatos": {
+      "quadrado": { "largura": 1200, "altura": 1200, "proporcao": "1:1", "status": "principal" },
+      "paisagem": { "largura": 1600, "altura": 900, "proporcao": "16:9", "status": "previsto" }
+    },
+    "margens": { "segura_px": 64 },
+    "tipografia_minimos_px": {
+      "manchete": { "min": 72, "max": 150 },
+      "apoio": { "min": 28, "ideal_max": 36, "max_linhas": 3 },
+      "rotulo": { "min": 16, "ideal": 20 },
+      "assinatura": { "min": 32 }
+    },
+    "presenca_marca": { "todos_os_slides": false, "min_slides_destaque_medio_alto_pct": 40, "limiares_px": { "selo": 40, "medio": 50, "alto": 90 } },
+    "legibilidade": { "verificacao_celular_px": 360 },
+    "contraste": { "_status": "PROPOSTO (teste)", "texto_apoio_min": 4.5, "manchete_min": 3.0 },
+    "elementos_graficos": { "proibido_embutido": ["sombra"], "ampliacao_max_pct": 120 },
+    "iluminacao": { "regra": "sintética", "luz_padrao_se_nao_definida": "alto-direita" },
+    "composicao": { "estilo": "teste" }
+  },
+  "campanhas": {
+    "_status": "Campanhas FICTÍCIAS com nomes parecidos de propósito (e uma com o mesmo id de uma campanha da AGILIZE).",
+    "v3-campanha-cobre": {
+      "status": "fictícia — mesmo id de uma campanha de outra marca, valores próprios",
+      "uso_futuro": "opcional",
+      "cores": {
+        "base": { "hex": "#0F2A3A", "uso": "fundo", "origem": "sintético (teste)" },
+        "luz": { "hex": "#3A6F8F", "uso": "luz", "origem": "sintético (teste)" }
+      },
+      "contraste_pares": [ { "texto": "osso", "fundo": "base", "papel": "apoio" } ]
+    },
+    "lancamento": {
+      "status": "fictícia", "uso_futuro": "opcional",
+      "cores": { "fundo": { "hex": "#102030", "uso": "fundo", "origem": "sintético (teste)" } },
+      "tipografia": { "display": { "familia": "Trebuchet MS", "pesos": [700], "postscript": { "700": "TrebuchetMS-Bold" }, "nota": "teste" } }
+    },
+    "relancamento": {
+      "status": "fictícia", "uso_futuro": "opcional",
+      "cores": { "fundo": { "hex": "#203040", "uso": "fundo", "origem": "sintético (teste)" } }
+    },
+    "lancamento2": {
+      "status": "fictícia (sem hífen: não é prefixo ambíguo de 'lancamento')", "uso_futuro": "opcional",
+      "cores": { "fundo": { "hex": "#304050", "uso": "fundo", "origem": "sintético (teste)" } }
+    }
+  },
+  "provisorio": {
+    "_status": "FICTÍCIO.",
+    "neutros": { "cinza": { "hex": "#8A8F96", "uso": "texto apagado", "origem": "sintético (teste)" } },
+    "compat_carrossel_photoshop": { "chrome": "nenhum" }
+  },
+  "pendente_aprovacao": [
+    { "id": "PA-01", "tema": "Nenhum — marca fictícia de testes", "status": "aguardando dono" }
+  ]
+}

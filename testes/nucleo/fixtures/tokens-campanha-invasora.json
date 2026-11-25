@@ -1,0 +1,10 @@
+{
+ "_sobre": "Marca FICTÍCIA: a campanha 'x' tenta substituir a margem segura (regra da marca). Deve ser recusada.",
+ "marca": "marca-c",
+ "tokens": {
+  "cor-principal": {"valor": "#222222", "tipo": "cor", "camada": "oficial", "origem": "teste"},
+  "margem-segura": {"valor": 80, "tipo": "px", "camada": "padrao", "origem": ""},
+  "camp-x-margem-segura": {"valor": 20, "tipo": "px", "camada": "campanha", "origem": "teste"},
+  "camp-x-cor-principal": {"valor": "#00FF00", "tipo": "cor", "camada": "campanha", "origem": "teste"}
+ }
+}

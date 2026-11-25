@@ -43,9 +43,20 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-034 | 2026-11-25 | `.gitattributes` com `eol=lf` para todo texto (hooks e derivados inclusive) e binários marcados | Provado: sem ele, um clone quebra hooks e derivados |
 | D-035 | 2026-11-25 | Referências de regressão: PNG fora do Git; `inventario.json`/`manifesto.json` versionados; resultados não versionados | Repositório leve; resultados são regeneráveis |
 | D-036 | 2026-11-25 | A R4 é **referência técnica provisória** da regressão — não implica aprovação visual (P-001 continua aberta) | Instrução do dono |
+| D-037 | 2026-11-25 | Núcleo em **duas implementações espelhadas** (Python e ES3) com os mesmos nomes, provadas iguais por **vetores compartilhados**; sem APIs da Adobe | O ES3 não roda Python e vice-versa; os vetores impedem divergência |
+| D-038 | 2026-11-25 | Validação completa de configuração **só no Python**, antes de chamar o programa; o ES3 confere JSON e esquema/versão | Evita um segundo validador de esquema no ES3 sem necessidade comprovada |
+| D-039 | 2026-11-25 | Tokens: um resolvedor por marca e no máximo uma campanha; campanha nunca substitui regra da marca (`REGRA_DA_MARCA_PROTEGIDA`); provisório só com permissão | Separar regras da marca de escolhas criativas |
+| D-040 | 2026-11-25 | JSON canônico idêntico byte a byte nas duas linguagens (números no formato do JavaScript, mais curtos e exatos); faixa numérica 0 ou 1e-300..1e300 | Medido: o ExtendScript do PS 22.5 formata com 15 dígitos e lê 16–17 dígitos de forma inexata |
+| D-041 | 2026-11-25 | Arquivos ES3 do núcleo em ASCII puro (`\uXXXX`) e checados por `verificar_es3.py`; único global `NUCLEO` | A leitura de codificação difere entre JScript e ExtendScript |
+| D-042 | 2026-11-25 | Compatibilidade declarada só quando executada: JScript e Photoshop **comprovadas**; Illustrator **presumida** até ser testado | Instrução do dono (comprovada × presumida) |
+| D-043 | 2026-11-25 | Validador compartilhado (`identidade._checar`) ampliado em vez de criar outro; palavra de esquema fora do subconjunto = contrato **recusado**; chaves `_...` são anotações livres | Reuso (sem duplicar) e nenhuma regra ignorada em silêncio |
+| D-044 | 2026-11-25 | Campanhas: ids em que um é prefixo do outro (com `-`) proibidos no gerador; o resolvedor recusa a ambiguidade (`CONFIG_INVALIDA`) e não adivinha. O `tokens.json` não ganhou lista de campanhas | Uma lista de campanhas mudaria os bytes dos derivados da AGILIZE |
+| D-045 | 2026-11-25 | P-024: o gerador usa **papéis** (`destaque`, `escuro`...). Se não forem declarados, saem de uma regra genérica: 1º gradiente, menor luminância, maior contraste. Uma marca sem gradiente declara `papeis.destaque`. `VERSAO_GERADOR` fica em 1.1.0 porque a saída da AGILIZE não mudou | Independência entre marcas sem alterar a identidade oficial |
+| D-046 | 2026-11-25 | A marca fictícia de testes fica em `testes\identidade\fixtures\`, não em `marcas\`, e os derivados dela são versionados | Não confundir com marca real; dar ao ES3 um `tokens.json` gerado de verdade |
+| D-047 | 2026-11-25 | JSON: chave repetida e `__proto__` são recusadas nos dois leitores. No Python, inteiros acima de 2^53 são escritos como o double, igual ao ES3 | Ambiguidade e divergência entre motores encontradas na revisão |
 
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
 - PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
-- Aprovação da P1.3.1 e do commit dela — PENDENCIAS P-021.
+- Aprovação da P1.3.2a e autorização do commit da P1.3.2 + P1.3.2a e da P1.3.3 — PENDENCIAS P-025.
 - Regularização do software Adobe (ver PENDENCIAS P-004).

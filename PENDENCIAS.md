@@ -14,8 +14,13 @@ Prioridade: **P0** crítico · **P1** fundação · **P2** qualidade · **P3** a
 | P-017 | P1 | ~~CTA padrão~~ ✅ 2026-11-25: "Fale com a AGILIZE" preferencial, não obrigatória | — | — |
 | P-019 | P1 | ~~Identidade Git~~ ✅ 2026-11-25 (só local); commit `e4bbcd1` | — | — |
 | P-020 | P1 | ~~Autorizar a P1.3~~ ✅ arquitetura aprovada 2026-11-25 | — | — |
-| P-021 | P1 | **Aprovar a P1.3.1** e autorizar o commit dela (inclui `.gitattributes`, que normaliza finais de linha) | D | P1.3.2 |
+| P-021 | P1 | ~~Aprovar a P1.3.1~~ ✅ 2026-11-25; commit `60aad0a` + backup `AGILIZE_2026-11-25_070618` | — | — |
 | P-022 | P2 | FP-1: margem de 16% da média global sobre o grão real — reavaliar com mais amostras ou após o grão fixo (P1.3.8) | C | — |
+| P-024 | P2 | ~~Resolvida na P1.3.2a (2026-11-25): papéis genéricos; marca fictícia e modelo geram tudo; AGILIZE byte a byte igual~~ — texto original: Gerador de identidade (`identidade.marca_compat`) usa nomes de cor da AGILIZE (`laranja`, `preto`) → `gerar.py marcas\_modelo-de-marca` falha (KeyError). Pré-existente da P1.2; corrigir quando uma 2ª marca for gerada | D autoriza · C | multi-marca |
+| P-025 | P1 | Implementação técnica da P1.3.2 ✅ aprovada (2026-11-25). **Aprovar a P1.3.2a** e autorizar o commit da P1.3.2 + P1.3.2a e o avanço à P1.3.3 | D | P1.3.3 |
+| P-027 | P2 | Executor (P1.3.6) deve seguir `sistema\nucleo\CONTRATO-DE-SEGURANCA.md`: validar tudo no Python, recusar antes de abrir o programa e, no ES3, recalcular a geometria e comparar byte a byte. Também deve fixar os limites do programa (Photoshop 300.000 px por lado, conforme a documentação da Adobe; Illustrator a medir) | C | P1.3.6 |
+| P-028 | P3 | Riscos residuais do núcleo: aninhamento JSON extremo falha de forma diferente nos dois motores; chave fora do plano básico ordena diferente; campanha patologicamente ambígua num `tokens.json` feito à mão só é barrada pelo gerador e pela conferência dos derivados. Reavaliar se algum caso real aparecer | C | — |
+| P-026 | P3 | Re-executar `testes\nucleo\executar_es3_photoshop.ps1` após qualquer mudança no núcleo ES3 (o teste pula a evidência desatualizada) e, quando o Illustrator for liberado, rodar os mesmos vetores nele | C | compatibilidade comprovada |
 | P-023 | P2 | FN-1: sombras suaves passam abaixo do limiar de imagem (cobertas pelo inventário). Decidir se vale baixar `bloco_media` para 4,0 após a P1.3.8 | D | — |
 | P-018 | P2 | Os projetos legados ainda usam o `marca.jsx` antigo (`Documents\Carrosséis\AGILIZE\marca.jsx`); passar a usar o gerado só a partir da P1.3, por cópia/referência | C | consistência |
 | P-007 | P1 | Logo oficial da AGILIZE em vetor/PNG de alta resolução (wordmark atual é provisório) | D fornece | marca definitiva nos templates |

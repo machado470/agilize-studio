@@ -1,0 +1,24 @@
+{
+ "$id": "agilize-studio/formato-producao@1",
+ "_sobre": "Formato de produção de uma peça (quantas páginas, de qual formato da marca, com qual grade). Largura, altura e margem NÃO ficam aqui: vêm dos tokens da marca (formato-<formato_marca>-largura/-altura e margem_token). Colunas e medianiz são escolha de composição.",
+ "_limites": "P1.3.2a: campos desconhecidos são recusados (anotações '_...' são livres). paginas ≤ 20: limite do documento horizontal único do motor (P1.3), não regra de marca; mais páginas pede contrato v2. colunas ≤ 24 e medianiz ≤ 1000 px só barram valores absurdos (a geometria real é conferida pela grade contra a zona segura).",
+ "type": "object",
+ "required": ["esquema", "id", "formato_marca", "paginas"],
+ "additionalProperties": false,
+ "properties": {
+  "esquema": {"type": "string", "enum": ["agilize-studio/formato-producao@1"]},
+  "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
+  "formato_marca": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
+  "paginas": {"type": "integer", "minimum": 1, "maximum": 20},
+  "margem_token": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
+  "grade": {
+   "type": "object",
+   "required": ["colunas", "medianiz_px"],
+   "additionalProperties": false,
+   "properties": {
+    "colunas": {"type": "integer", "minimum": 1, "maximum": 24},
+    "medianiz_px": {"type": "number", "minimum": 0, "maximum": 1000}
+   }
+  }
+ }
+}

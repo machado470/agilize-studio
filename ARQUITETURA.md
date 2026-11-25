@@ -9,8 +9,10 @@ AGILIZE\
   README.md · PLANO-MESTRE.md · PROGRESSO.md · DECISOES.md · ARQUITETURA.md · PENDENCIAS.md · REGRAS-OPERACIONAIS.md
   .gitignore                      ← versionamento planejado (Git ainda não instalado)
   sistema\                        ← CÓDIGO (Git)
-    nucleo\jsx\                   ES3 comum a Photoshop e Illustrator: cores, log, geometria, JSON, regras de texto
-    nucleo\python\                orquestração, biblioteca, geração de derivados, prévias
+    nucleo\jsx\                   (P1.3.2) ES3 puro comum a Photoshop e Illustrator — erros, validação, JSON canônico, cores, geometria, grade, alinhamento, tipografia, tokens, elementos, log, config; ordem.txt
+    nucleo\python\nucleo\         (P1.3.2) espelho Python das mesmas funções (validação completa de contratos fica aqui)
+    nucleo\contratos\             (P1.3.2) contratos de configuração (formato-producao.v1.json) — ver nucleo\README.md
+    nucleo\CONTRATO-DE-SEGURANCA.md (P1.3.2a) validações obrigatórias no Python antes da execução Adobe; recusa; conferências no ES3
     adaptadores\photoshop\        fundo de campanha, objetos inteligentes, sombras, marca, componentes de carrossel
     adaptadores\illustrator\      vetores, pranchetas, amostras, exportação SVG/PDF/PNG
     adaptadores\_video-futuro\    ponto de extensão (P5)
@@ -34,7 +36,7 @@ AGILIZE\
   projetos\agilize\carrosseis\<AAAA-MM-DD tema>\     briefing.json · montagem.jsx · psd\ · previas\ · qa\ · export\ · log
   projetos\agilize\_video-futuro\
   templates\{photoshop,illustrator,_video-futuro}\
-  testes\{regressao,fixtures}\
+  testes\{regressao,fixtures,nucleo,identidade}\   (identidade\fixtures\marca-ficticia = marca SÓ de teste, P1.3.2a)
   logs\  ·  exportacoes\agilize\  ·  backups\ (ponteiro)  ·  docs\adr\
 ```
 

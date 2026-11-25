@@ -1,0 +1,14 @@
+# ordem de carga do nucleo ES3 (um arquivo por linha; linhas com # sao ignoradas)
+00-base.jsx
+erros.jsx
+validacao.jsx
+json.jsx
+geometria.jsx
+cores.jsx
+grade.jsx
+alinhamento.jsx
+tipografia.jsx
+tokens.jsx
+elementos.jsx
+log.jsx
+config.jsx

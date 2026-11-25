@@ -1,0 +1,49 @@
+/* GERADO AUTOMATICAMENTE a partir de marcas/ficticia-teste/identidade/marca.json — NÃO EDITE ESTE ARQUIVO. */
+/* Para mudar: edite marca.json e rode  py sistema\identidade\gerar.py marcas\ficticia-teste */
+/* fonte sha256=d4f992aaca112d3e43935defc4f4c0739de58b78ed4f1845fc2504584dc11d3f · gerador 1.1.0 · esquema agilize-studio/marca@1 */
+:root{
+  --ficticia-teste-cor-carvao: #1B1F24; /* oficial */
+  --ficticia-teste-cor-menta: #2FBF9F; /* oficial */
+  --ficticia-teste-cor-menta-escura: #1E8C74; /* oficial */
+  --ficticia-teste-cor-osso: #F4F1EA; /* oficial */
+  --ficticia-teste-gradiente-menta: linear-gradient(90deg, #2FBF9F, #1E8C74); /* oficial */
+  --ficticia-teste-fonte-titulo: "Georgia"; /* oficial */
+  --ficticia-teste-fonte-texto: "Verdana"; /* oficial */
+  --ficticia-teste-margem-segura: 64px; /* padrao */
+  --ficticia-teste-tipo-manchete-min: 72px; /* padrao */
+  --ficticia-teste-tipo-manchete-max: 150px; /* padrao */
+  --ficticia-teste-tipo-apoio-min: 28px; /* padrao */
+  --ficticia-teste-tipo-apoio-ideal-max: 36px; /* padrao */
+  --ficticia-teste-tipo-apoio-max-linhas: 3; /* padrao */
+  --ficticia-teste-tipo-rotulo-min: 16px; /* padrao */
+  --ficticia-teste-tipo-rotulo-ideal: 20px; /* padrao */
+  --ficticia-teste-tipo-assinatura-min: 32px; /* padrao */
+  --ficticia-teste-marca-limiar-selo: 40px; /* padrao */
+  --ficticia-teste-marca-limiar-medio: 50px; /* padrao */
+  --ficticia-teste-marca-limiar-alto: 90px; /* padrao */
+  --ficticia-teste-marca-min-slides-destaque-pct: 40; /* padrao */
+  --ficticia-teste-celular-verificacao: 360px; /* padrao */
+  --ficticia-teste-contraste-apoio-min: 4.5; /* padrao (proposto) */
+  --ficticia-teste-contraste-manchete-min: 3.0; /* padrao (proposto) */
+  --ficticia-teste-ampliacao-max-pct: 120; /* padrao */
+  --ficticia-teste-formato-quadrado-largura: 1200px; /* padrao */
+  --ficticia-teste-formato-quadrado-altura: 1200px; /* padrao */
+  --ficticia-teste-formato-paisagem-largura: 1600px; /* padrao */
+  --ficticia-teste-formato-paisagem-altura: 900px; /* padrao */
+  --ficticia-teste-camp-v3-campanha-cobre-cor-base: #0F2A3A; /* campanha */
+  --ficticia-teste-camp-v3-campanha-cobre-cor-luz: #3A6F8F; /* campanha */
+  --ficticia-teste-camp-lancamento-cor-fundo: #102030; /* campanha */
+  --ficticia-teste-camp-lancamento-fonte-display: "Trebuchet MS"; /* campanha */
+  --ficticia-teste-camp-relancamento-cor-fundo: #203040; /* campanha */
+  --ficticia-teste-camp-lancamento2-cor-fundo: #304050; /* campanha */
+  --ficticia-teste-prov-cor-cinza: #8A8F96; /* provisorio */
+  /* aliases compatíveis com o base.css legado das peças HTML */
+  --destaque: var(--ficticia-teste-cor-menta); --destaque2: var(--ficticia-teste-cor-menta-escura); --anotacao: var(--ficticia-teste-cor-menta-escura); --card: var(--ficticia-teste-cor-carvao); --muted: #999999;
+  --fonte: var(--ficticia-teste-fonte-texto), "Helvetica Neue", Arial, sans-serif; --titulo: var(--ficticia-teste-fonte-titulo), var(--ficticia-teste-fonte-texto), Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{font-family:var(--fonte);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding:20px}
+h1,h2,h3,.titulo{font-family:var(--titulo);font-weight:700}
+.card{background:var(--card);border:1.5px solid rgba(255,255,255,.12);border-radius:28px;padding:40px 42px;color:#fff}
+.botao{background:var(--ficticia-teste-gradiente-menta);color:#fff;border-radius:999px;padding:14px 26px;font-weight:600}

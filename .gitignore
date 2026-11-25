@@ -37,6 +37,8 @@ biblioteca/_obsoletos/
 # regressão (P1.3.1): relatórios e mapas são regeneráveis a cada execução; as referências PNG já caem em *.png.
 # Versionados: código, casos (testes/regressao/casos/*.json), inventários e manifestos das referências.
 testes/regressao/resultados/
+# núcleo (P1.3.2): evidências de execução no Photoshop (regeneráveis; o teste confere o SHA-256 das entradas)
+testes/nucleo/resultados/
 
 # Credenciais e segredos — nunca (o hook pre-commit também barra conteúdo com cara de chave)
 # P1.2: "*token*" foi trocado por padrões específicos — ele escondia tokens.json e tabela-de-tokens.md (derivados da identidade)

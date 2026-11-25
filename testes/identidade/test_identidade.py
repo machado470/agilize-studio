@@ -131,5 +131,163 @@ class TestIdentidade(unittest.TestCase):
         self.assertEqual(erros, []); self.assertTrue(any("PREENCHER" in a for a in av))
 
 
+# ------------------------------------------------------------------ P1.3.2a
+FICTICIA = os.path.join(RAIZ, "testes", "identidade", "fixtures", "marca-ficticia")
+# SHA-256 dos derivados oficiais da AGILIZE no commit 60aad0a: a P1.3.2a não pode mudar nenhum byte
+HASHES_AGILIZE = {
+    "marca.json": "b4ae6a44822705ab9c05bb26b5421d522129b7d90a8c50f4e68832228dbd9158",
+    "gerados/base.css": "92e36b6eb2ca2163b101beae958a40cd7f3f4d057dfc1319e635a1902aab6905",
+    "gerados/cores.ase": "ab2c5c290d08f921a1e6b722dd618b84dfd6a5d0e7ea2388035f8848cfba09e0",
+    "gerados/marca.jsx": "1ea800f4d06cd11fbcb4080b5b87298ddefaa42cb65d31e27ba2801fc92add8e",
+    "gerados/tabela-de-tokens.md": "57d370bbc935c9f47e9a952b8c5ac5e5fc1a5ff0783cbb8465b023bb25243a4a",
+    "gerados/tokens.json": "705fd8b2b4dfb3be9d08f0a6675e7442f3b4a7e52b65666b0941c5fee7086006",
+}
+
+
+def _checar(v, sch):
+    e = []; idt._checar(v, sch, sch, "x", e); return e
+
+
+class TestValidadorP132a(unittest.TestCase):
+    """validador compartilhado (identidade._checar): limites, campos desconhecidos e lacunas corrigidas."""
+
+    def test_18_maximos_e_limites_exclusivos_nos_valores_limitrofes(self):
+        s = {"type": "integer", "minimum": 1, "maximum": 20}
+        self.assertEqual(_checar(1, s), []); self.assertEqual(_checar(20, s), [])
+        self.assertTrue(_checar(0, s)); self.assertTrue(_checar(21, s))
+        s = {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+        self.assertEqual(_checar(0.5, s), []); self.assertTrue(_checar(0, s)); self.assertTrue(_checar(1, s))
+        self.assertTrue(_checar(1.0000000000000002, {"type": "number", "maximum": 1}))
+        self.assertEqual(_checar("ab", {"type": "string", "minLength": 2, "maxLength": 2}), [])
+        self.assertTrue(_checar("a", {"type": "string", "minLength": 2})); self.assertTrue(_checar("abc", {"type": "string", "maxLength": 2}))
+        self.assertEqual(_checar([1, 2], {"type": "array", "minItems": 2, "maxItems": 2}), [])
+        self.assertTrue(_checar([1], {"type": "array", "minItems": 2})); self.assertTrue(_checar([1, 2, 3], {"type": "array", "maxItems": 2}))
+        self.assertTrue(_checar(True, {"type": "number", "maximum": 5}))           # booleano nunca é número
+
+    def test_19_campos_desconhecidos_recusados_onde_o_esquema_exige(self):
+        s = {"type": "object", "required": ["a"], "additionalProperties": False, "properties": {"a": {"type": "integer"}}}
+        self.assertEqual(_checar({"a": 1}, s), [])
+        self.assertEqual(_checar({"a": 1, "_nota": "anotação é livre"}, s), [])
+        self.assertTrue(any("campo desconhecido 'b'" in e for e in _checar({"a": 1, "b": 2}, s)))
+        self.assertEqual(_checar({"a": 1, "b": 2}, {"type": "object", "properties": {"a": {"type": "integer"}}}), [])   # padrão: aceita
+        self.assertEqual(idt.validar_esquema(self.agilize()), [])                     # contratos existentes seguem válidos
+
+    def test_20_lacunas_corrigidas_padrao_enum_ref_e_palavras_desconhecidas(self):
+        hexs = {"type": "string", "pattern": "^#[0-9A-F]{6}$"}
+        self.assertEqual(_checar("#FF6B00", hexs), [])
+        self.assertTrue(_checar("#FF6B00\n", hexs))                                  # o '$' do Python aceitaria
+        self.assertTrue(_checar(True, {"enum": [1]})); self.assertEqual(_checar(1.0, {"enum": [1]}), [])
+        self.assertTrue(any("$ref inexistente" in e for e in _checar(1, {"$ref": "#/definitions/nada"})))   # erro, não exceção
+        self.assertTrue(any("circular" in e for e in _checar(1, {"$ref": "#/a", "a": {"$ref": "#/a"}})))
+        with open(idt.ESQUEMA, encoding="utf-8") as f:
+            self.assertEqual(idt.palavras_nao_suportadas(json.load(f)), [])
+        ruins = idt.palavras_nao_suportadas({"type": "object", "properties": {"a": {"oneOf": [], "type": "null"}}, "maximo": 3})
+        self.assertEqual(len(ruins), 3, ruins)
+
+    def agilize(self):
+        return idt.carregar(AGILIZE)[0]
+
+
+class TestIndependenciaDeMarcaP132a(unittest.TestCase):
+    """P-024: o gerador não conhece nomes de cor de nenhuma marca."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ag, cls.ag_bruto = idt.carregar(AGILIZE)
+        cls.fi, cls.fi_bruto = idt.carregar(FICTICIA)
+
+    def test_21_identidade_da_agilize_inalterada_byte_a_byte(self):
+        import hashlib
+        for rel, h in HASHES_AGILIZE.items():
+            with open(os.path.join(AGILIZE, "identidade", rel), "rb") as f:
+                self.assertEqual(hashlib.sha256(f.read()).hexdigest(), h, rel)
+        g = idt.gerar(self.ag, self.ag_bruto)
+        for nome, b in g.items():
+            self.assertEqual(hashlib.sha256(b).hexdigest(), HASHES_AGILIZE["gerados/" + nome], nome)
+        self.assertEqual(idt.papeis(self.ag)["destaque"], "laranja")                  # vem da regra genérica (1º gradiente)
+
+    def test_22_gerador_sem_nomes_de_cor_da_agilize(self):
+        """procura no código do gerador os nomes de cor e tokens da AGILIZE (o 'preto' que sobra é o NOME DO CAMPO
+        que a skill carrossel-photoshop espera em MARCA, não uma busca de cor)."""
+        import ast
+        with open(os.path.join(RAIZ, "sistema", "identidade", "identidade.py"), encoding="utf-8") as f:
+            arv = ast.parse(f.read())
+        proibidos = {"laranja", "laranja_2", "branco", "cor-laranja", "cor-laranja-2", "cor-preto", "gradiente-laranja", "agilize"}
+        achados = [n.value for n in ast.walk(arv) if isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value.lower() in proibidos]
+        self.assertEqual(achados, [])
+        # prova funcional: renomear TODAS as cores da AGILIZE (mantendo os hex) dá exatamente o mesmo MARCA
+        d = copy.deepcopy(self.ag); ren = {k: "c%d" % i for i, k in enumerate(d["oficial"]["cores"])}
+        d["oficial"]["cores"] = {ren[k]: v for k, v in d["oficial"]["cores"].items()}
+        for g in d["oficial"]["gradientes"].values():
+            g["de"], g["para"] = ren[g["de"]], ren[g["para"]]
+        wm = d["provisorio"]["wordmark"]; wm["cor"] = ren[wm["cor"]]; wm["ponto"]["cor"] = ren[wm["ponto"]["cor"]]
+        for ef in d["campanhas"]["v3-campanha-cobre"]["efeitos"].values():
+            if "cor" in ef: ef["cor"] = ren.get(ef["cor"], ef["cor"])
+        for par in d["campanhas"]["v3-campanha-cobre"]["contraste_pares"]:
+            par["texto"], par["fundo"] = ren.get(par["texto"], par["texto"]), ren.get(par["fundo"], par["fundo"])
+        self.assertEqual(idt.validar_esquema(d) + idt.validar_semantica(d, checar_fontes=False)[0], [])
+        self.assertEqual(idt.marca_compat(d), idt.marca_compat(self.ag))
+
+    def test_23_marca_ficticia_gera_e_valida_todos_os_derivados(self):
+        self.assertEqual(idt.validar_esquema(self.fi), [])
+        self.assertEqual(idt.validar_semantica(self.fi, checar_fontes=False)[0], [])
+        g = idt.gerar(self.fi, self.fi_bruto)
+        self.assertEqual(sorted(g), sorted(idt.ARQUIVOS_GERADOS))
+        self.assertEqual(idt.comparar_gerados(FICTICIA, self.fi, self.fi_bruto), [])     # derivados versionados em dia
+        self.assertEqual(g, idt.gerar(copy.deepcopy(self.fi), self.fi_bruto))           # determinístico
+        comp = idt.marca_compat(self.fi)
+        self.assertEqual((comp["destaque"], comp["textoNoDestaque"], comp["preto"]), ("#2FBF9F", "#1B1F24", "#1B1F24"))
+        self.assertEqual(comp["fonteRegular"][0], "Verdana")
+        css = g["base.css"].decode("utf-8")
+        self.assertNotIn("laranja", css); self.assertNotIn("--agilize-", css)     # 'agilize-studio/marca@1' é o id do esquema do studio
+        self.assertIn("--destaque: var(--ficticia-teste-cor-menta)", css)
+        self.assertIn("--muted: #999999", css)                                          # sem neutro 'muted': valor padrão, sem var() quebrada
+        ase = {(g_.split(" · ")[1], n): h for g_, n, h in idt.ler_ase(g["cores.ase"])}
+        self.assertEqual(ase[("oficial", "menta")], "#2FBF9F")
+        self.assertEqual(ase[("campanha v3-campanha-cobre", "base")], "#0F2A3A")     # mesmo id de campanha da AGILIZE, valor próprio
+        js = g["marca.jsx"].decode("utf-8"); self.assertIn('"ficticia-teste"', js); self.assertNotIn("#FF6B00", js)
+
+    def test_24_papeis_sem_gradiente_exigem_declaracao(self):
+        d = copy.deepcopy(self.fi); d["oficial"]["gradientes"] = {}
+        erros = idt.validar_semantica(d, checar_fontes=False)[0]
+        self.assertTrue(any("papeis.destaque" in e for e in erros), erros)
+        d["provisorio"]["compat_carrossel_photoshop"]["papeis"] = {"destaque": "osso"}
+        self.assertEqual(idt.validar_semantica(d, checar_fontes=False)[0], [])
+        g = idt.gerar(d, b"x")["base.css"].decode("utf-8")
+        self.assertIn(".botao{background:var(--ficticia-teste-cor-osso)", g)           # sem gradiente: cor de destaque
+        for papeis, trecho in [({"destaque": "roxo"}, "cor 'roxo'"), ({"cor_extra": "osso", "destaque": "osso"}, "papel desconhecido"),
+                               ({"destaque": "osso", "fonte_titulo": "display"}, "fonte 'display'"), ({"destaque": "osso", "gradiente": "nada"}, "gradiente 'nada'")]:
+            d["provisorio"]["compat_carrossel_photoshop"]["papeis"] = papeis
+            erros = idt.validar_semantica(d, checar_fontes=False)[0]
+            self.assertTrue(any(trecho in e for e in erros), (papeis, erros))
+        d = copy.deepcopy(self.fi); d["provisorio"]["compat_carrossel_photoshop"]["papelQuente_campanha"] = "lancamento.nada"
+        self.assertTrue(any("papelQuente_campanha" in e for e in idt.validar_semantica(d, checar_fontes=False)[0]))
+
+    def test_25_campanhas_e_tokens_sem_ambiguidade(self):
+        base = self.fi["campanhas"]["relancamento"]
+        for ids, ok in [(["promo", "promo-natal"], False), (["Promo", "promo"], False), (["lancamento", "lancamento2", "relancamento"], True),
+                        (["natal", "pre-natal"], True), (["a-b", "a-b-c"], False)]:
+            d = copy.deepcopy(self.fi); d["campanhas"] = {"_status": "x"}
+            for c in ids: d["campanhas"][c] = copy.deepcopy(base)
+            erros = idt.validar_semantica(d, checar_fontes=False)[0]
+            self.assertEqual(erros == [], ok, (ids, erros))
+        d = copy.deepcopy(self.fi); d["oficial"]["cores"]["menta-escura"] = copy.deepcopy(d["oficial"]["cores"]["menta_escura"])
+        self.assertTrue(any("gerado duas vezes" in e for e in idt.validar_semantica(d, checar_fontes=False)[0]))
+        self.assertRaises(ValueError, idt.tokens, d)                                    # o gerador nunca sobrescreve em silêncio
+
+    def test_26_modelo_de_marca_gera_todos_os_derivados(self):
+        """antes da P1.3.2a o gerador quebrava aqui (KeyError 'laranja' — P-024)."""
+        tmp = tempfile.mkdtemp()
+        try:
+            shutil.copytree(MODELO, os.path.join(tmp, "m"))
+            d, b = idt.carregar(os.path.join(tmp, "m"))
+            pasta = os.path.join(tmp, "m", "identidade", "gerados"); os.makedirs(pasta, exist_ok=True)
+            for nome, conteudo in idt.gerar(d, b).items():
+                with open(os.path.join(pasta, nome), "wb") as f: f.write(conteudo)
+            self.assertEqual(idt.comparar_gerados(os.path.join(tmp, "m"), d, b), [])
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

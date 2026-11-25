@@ -28,31 +28,114 @@ def hash_fonte(bruto):
 
 
 # ---------------------------------------------------------------- esquema (subconjunto de JSON Schema)
+# Palavras do subconjunto suportado. Qualquer outra num esquema é recusada por palavras_nao_suportadas(), para que um
+# contrato nunca dependa de uma regra que o validador ignoraria em silêncio. Chaves que começam com '_' são anotações.
+PALAVRAS_SUPORTADAS = {
+    "type", "required", "properties", "additionalProperties", "items", "enum", "pattern",
+    "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "minLength", "maxLength",
+    "minItems", "maxItems", "minProperties", "$ref",
+    "$id", "definitions", "titulo", "descricao"}           # metadados (não validam nada)
+_TIPOS_SUPORTADOS = {"object", "array", "string", "boolean", "integer", "number"}
+
+
+def palavras_nao_suportadas(sch, onde="esquema"):
+    """lista de problemas de um ESQUEMA (palavra desconhecida, tipo desconhecido, $ref quebrado). Vazia = utilizável."""
+    out = []
+    def visitar(no, onde_):
+        if not isinstance(no, dict):
+            out.append("%s: subesquema deve ser objeto" % onde_); return
+        for k, x in no.items():
+            if k.startswith("_"):
+                continue
+            if k not in PALAVRAS_SUPORTADAS:
+                out.append("%s: palavra '%s' não suportada pelo validador" % (onde_, k))
+            elif k == "type" and x not in _TIPOS_SUPORTADOS:
+                out.append("%s: tipo '%s' não suportado" % (onde_, x))
+            elif k == "$ref":
+                try:
+                    _resolver({"$ref": x}, sch)
+                except ValueError as e:
+                    out.append("%s: %s" % (onde_, e))
+            elif k in ("properties", "definitions"):
+                for kk, sub in x.items():
+                    visitar(sub, "%s.%s.%s" % (onde_, k, kk))
+            elif k == "items" or (k == "additionalProperties" and isinstance(x, dict)):
+                visitar(x, "%s.%s" % (onde_, k))
+            elif k == "additionalProperties" and not isinstance(x, bool):
+                out.append("%s: additionalProperties deve ser objeto ou booleano" % onde_)
+    visitar(sch, onde)
+    return out
+
+
 def _resolver(no, raiz):
+    vistos = 0
     while isinstance(no, dict) and "$ref" in no:
-        caminho = no["$ref"].lstrip("#/").split("/")
+        ref = no["$ref"]
+        if not isinstance(ref, str) or not ref.startswith("#/"):
+            raise ValueError("$ref inválido: %r (só '#/...' local)" % (ref,))
         no = raiz
-        for c in caminho:
+        for c in ref[2:].split("/"):
+            if not isinstance(no, dict) or c not in no:
+                raise ValueError("$ref inexistente: %s" % ref)
             no = no[c]
+        vistos += 1
+        if vistos > 32:
+            raise ValueError("$ref circular: %s" % ref)
     return no
 
 
+def _eh_numero(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _mesmo_valor(a, b):
+    """igualdade estrita para enum: True ≠ 1; números comparam por valor (1 = 1.0)."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    if _eh_numero(a) and _eh_numero(b):
+        return a == b
+    return type(a) is type(b) and a == b
+
+
+def _casa_padrao(padrao, v):
+    """busca como no JSON Schema (ECMA). Diferença corrigida: no Python, '$' aceita um '\\n' final; aqui não."""
+    for m in re.finditer(padrao, v):
+        if not padrao.endswith("$") or padrao.endswith("\\$") or m.end() == len(v):
+            return True
+    return False
+
+
 def _checar(v, sch, raiz, onde, erros):
-    sch = _resolver(sch, raiz)
+    try:
+        sch = _resolver(sch, raiz)
+    except ValueError as e:
+        erros.append("%s: esquema com problema — %s" % (onde, e)); return
     t = sch.get("type")
     tipos = {"object": dict, "array": list, "string": str, "boolean": bool}
     if t in tipos and not isinstance(v, tipos[t]):
         erros.append("%s: esperado %s" % (onde, t)); return
     if t == "integer" and not (isinstance(v, int) and not isinstance(v, bool)):
         erros.append("%s: esperado inteiro" % onde); return
-    if t == "number" and not (isinstance(v, (int, float)) and not isinstance(v, bool)):
+    if t == "number" and not _eh_numero(v):
         erros.append("%s: esperado número" % onde); return
-    if "enum" in sch and v not in sch["enum"]:
+    if "enum" in sch and not any(_mesmo_valor(v, e) for e in sch["enum"]):
         erros.append("%s: valor '%s' fora de %s" % (onde, v, sch["enum"]))
-    if "pattern" in sch and isinstance(v, str) and not re.match(sch["pattern"], v):
-        erros.append("%s: '%s' não segue o padrão %s" % (onde, v, sch["pattern"]))
-    if "minimum" in sch and isinstance(v, (int, float)) and v < sch["minimum"]:
-        erros.append("%s: menor que %s" % (onde, sch["minimum"]))
+    if isinstance(v, str):
+        if "pattern" in sch and not _casa_padrao(sch["pattern"], v):
+            erros.append("%s: '%s' não segue o padrão %s" % (onde, v, sch["pattern"]))
+        if "minLength" in sch and len(v) < sch["minLength"]:
+            erros.append("%s: texto com menos de %s caractere(s)" % (onde, sch["minLength"]))
+        if "maxLength" in sch and len(v) > sch["maxLength"]:
+            erros.append("%s: texto com mais de %s caractere(s)" % (onde, sch["maxLength"]))
+    if _eh_numero(v):
+        if "minimum" in sch and v < sch["minimum"]:
+            erros.append("%s: menor que %s" % (onde, sch["minimum"]))
+        if "maximum" in sch and v > sch["maximum"]:
+            erros.append("%s: maior que %s" % (onde, sch["maximum"]))
+        if "exclusiveMinimum" in sch and v <= sch["exclusiveMinimum"]:
+            erros.append("%s: deve ser maior que %s" % (onde, sch["exclusiveMinimum"]))
+        if "exclusiveMaximum" in sch and v >= sch["exclusiveMaximum"]:
+            erros.append("%s: deve ser menor que %s" % (onde, sch["exclusiveMaximum"]))
     if isinstance(v, dict):
         for r in sch.get("required", []):
             if r not in v:
@@ -60,14 +143,24 @@ def _checar(v, sch, raiz, onde, erros):
         if "minProperties" in sch and len([k for k in v if not k.startswith("_")]) < sch["minProperties"]:
             erros.append("%s: precisa de pelo menos %d item(ns)" % (onde, sch["minProperties"]))
         props = sch.get("properties", {})
+        extra = sch.get("additionalProperties", True)
         for k, sub in v.items():
             if k in props:
                 _checar(sub, props[k], raiz, onde + "." + k, erros)
-            elif "additionalProperties" in sch and isinstance(sch["additionalProperties"], dict) and not k.startswith("_"):
-                _checar(sub, sch["additionalProperties"], raiz, onde + "." + k, erros)
-    if isinstance(v, list) and "items" in sch:
-        for i, it in enumerate(v):
-            _checar(it, sch["items"], raiz, "%s[%d]" % (onde, i), erros)
+            elif k.startswith("_"):
+                continue                                   # anotação ('_status', '_sobre'...): nunca validada
+            elif extra is False:
+                erros.append("%s: campo desconhecido '%s'" % (onde, k))
+            elif isinstance(extra, dict):
+                _checar(sub, extra, raiz, onde + "." + k, erros)
+    if isinstance(v, list):
+        if "minItems" in sch and len(v) < sch["minItems"]:
+            erros.append("%s: precisa de pelo menos %d item(ns)" % (onde, sch["minItems"]))
+        if "maxItems" in sch and len(v) > sch["maxItems"]:
+            erros.append("%s: aceita no máximo %d item(ns)" % (onde, sch["maxItems"]))
+        if "items" in sch:
+            for i, it in enumerate(v):
+                _checar(it, sch["items"], raiz, "%s[%d]" % (onde, i), erros)
 
 
 def validar_esquema(dados):
@@ -182,6 +275,19 @@ def validar_semantica(dados, checar_fontes=True):
     ids = [p["id"] for p in dados["pendente_aprovacao"]]
     if len(ids) != len(set(ids)):
         erros.append("pendente_aprovacao: ids repetidos")
+    # P1.3.2a: tokens inequívocos e papéis genéricos (sem nomes de cor de uma marca no gerador)
+    erros += problemas_de_campanhas(dados)
+    try:
+        papeis(dados)
+    except ValueError as e:
+        erros += e.args[0]
+    pq = (dados["provisorio"].get("compat_carrossel_photoshop", {}) or {}).get("papelQuente_campanha", "")
+    if pq:
+        c, _, k = pq.partition(".")
+        if k not in (dados["campanhas"].get(c, {}) if c in campanhas(dados) else {}).get("cores", {}):
+            erros.append("provisorio.compat_carrossel_photoshop.papelQuente_campanha: '%s' não existe (use '<campanha>.<cor>')" % pq)
+    if not erros:
+        col = []; tokens(dados, col); erros += sorted(set(col))
     if checar_fontes:
         inst = _fontes_instaladas()
         todas = list(of["tipografia"].items()) + [(c + "." + k, f) for c in campanhas(dados) for k, f in dados["campanhas"][c].get("tipografia", {}).items()]
@@ -199,9 +305,33 @@ def _slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def tokens(dados):
+def problemas_de_campanhas(dados):
+    """ids de campanha que tornariam os tokens ambíguos: slug vazio, slugs iguais, ou um slug que é prefixo
+    de outro seguido de '-' ('v3' e 'v3-x': 'camp-v3-x-cor-a' poderia ser da 'v3'). Ver PENDENCIAS/DECISOES P1.3.2a."""
+    out = []; slugs = {}
+    for c in campanhas(dados):
+        s = _slug(c)
+        if not s:
+            out.append("campanhas.%s: id sem letras ou números" % c); continue
+        if s in slugs:
+            out.append("campanhas: '%s' e '%s' geram o mesmo id de token '%s'" % (slugs[s], c, s))
+        slugs.setdefault(s, c)
+    for a in slugs:
+        for b in slugs:
+            if a != b and b.startswith(a + "-"):
+                out.append("campanhas: o id '%s' é prefixo de '%s' (tokens ambíguos); renomeie uma delas" % (slugs[a], slugs[b]))
+    return out
+
+
+def tokens(dados, colisoes=None):
+    """colisoes=None → lança ValueError se dois itens gerarem o mesmo nome de token; com uma lista, só anota nela."""
     t = {}
     def add(nome, valor, tipo, camada, origem=""):
+        if nome in t:
+            msg = "token '%s' gerado duas vezes (nomes diferentes viram o mesmo slug)" % nome
+            if colisoes is None:
+                raise ValueError(msg)
+            colisoes.append(msg)
         t[nome] = {"valor": valor, "tipo": tipo, "camada": camada, "origem": origem}
     of = dados["oficial"]
     for k, v in of["cores"].items():
@@ -241,12 +371,68 @@ def tokens(dados):
     return t
 
 
+# ---------------------------------------------------------------- papéis de cor/fonte (P-024: nada de nomes de uma marca)
+PAPEIS = ("destaque", "destaque_2", "texto_no_destaque", "escuro", "gradiente", "fonte_titulo", "fonte_texto")
+
+
+def papeis(dados):
+    """papel → nome na identidade da marca. Fonte: provisorio.compat_carrossel_photoshop.papeis (opcional).
+    O que não for declarado sai de uma regra GENÉRICA (igual para toda marca):
+      gradiente = 1º gradiente oficial · destaque/destaque_2 = 'de'/'para' desse gradiente
+      escuro = cor oficial de menor luminância · texto_no_destaque = cor oficial de maior contraste com o destaque
+      fonte_titulo/fonte_texto = 'titulo'/'texto' (nomes de papel do esquema do studio, não de uma marca)
+    Lança ValueError (lista de problemas) se algo faltar ou apontar para o que não existe."""
+    of = dados["oficial"]; cores = of["cores"]; grads = of.get("gradientes", {}) or {}
+    dec = dict((dados["provisorio"].get("compat_carrossel_photoshop", {}) or {}).get("papeis", {}) or {})
+    prob = ["papeis.%s: papel desconhecido (use %s)" % (k, ", ".join(PAPEIS)) for k in dec if not k.startswith("_") and k not in PAPEIS]
+    p = {k: v for k, v in dec.items() if k in PAPEIS}
+    if "gradiente" not in p and grads:
+        p["gradiente"] = next(iter(grads))
+    if p.get("gradiente") is not None and p["gradiente"] not in grads:
+        prob.append("papeis.gradiente: gradiente '%s' não existe em oficial.gradientes" % p["gradiente"])
+    g = grads.get(p.get("gradiente")) if p.get("gradiente") in grads else None
+    if "destaque" not in p:
+        if g:
+            p["destaque"] = g["de"]
+        else:
+            prob.append("papeis.destaque: a marca não tem gradiente oficial; declare provisorio.compat_carrossel_photoshop.papeis.destaque")
+    if "destaque_2" not in p and (g or "destaque" in p):
+        p["destaque_2"] = g["para"] if g else p["destaque"]
+    nomes = list(cores)
+    if "escuro" not in p and nomes:
+        p["escuro"] = min(nomes, key=lambda n: (luminancia(cores[n]["hex"]), nomes.index(n)))
+    if "texto_no_destaque" not in p and p.get("destaque") in cores:
+        hx = cores[p["destaque"]]["hex"]
+        p["texto_no_destaque"] = max(nomes, key=lambda n: (contraste(cores[n]["hex"], hx), -nomes.index(n)))
+    for k in ("destaque", "destaque_2", "texto_no_destaque", "escuro"):
+        if k in p and p[k] not in cores:
+            prob.append("papeis.%s: cor '%s' não existe em oficial.cores" % (k, p[k]))
+    p.setdefault("fonte_titulo", "titulo"); p.setdefault("fonte_texto", "texto")
+    for k in ("fonte_titulo", "fonte_texto"):
+        if p[k] not in of["tipografia"]:
+            prob.append("papeis.%s: fonte '%s' não existe em oficial.tipografia" % (k, p[k]))
+    if prob:
+        raise ValueError(prob)
+    return p
+
+
+def _ps(fonte, preferido, maior):
+    """PostScript do peso preferido; senão o peso mais leve (texto) ou mais pesado (título)."""
+    ps = fonte["postscript"]
+    if preferido in ps:
+        return ps[preferido]
+    pesos = sorted(ps, key=lambda w: (int(w) if str(w).isdigit() else 0, w))
+    return ps[pesos[-1] if maior else pesos[0]]
+
+
 # ---------------------------------------------------------------- MARCA compatível com carrossel-photoshop
 def marca_compat(dados):
     of, pv = dados["oficial"], dados["provisorio"]
+    pp = papeis(dados)
     cor = lambda n: of["cores"][n]["hex"]
     neu = {k: v["hex"] for k, v in _itens(pv.get("neutros"))}
-    tit, txt = of["tipografia"]["titulo"]["postscript"], of["tipografia"]["texto"]["postscript"]
+    ft, fx = of["tipografia"][pp["fonte_titulo"]], of["tipografia"][pp["fonte_texto"]]
+    tit_forte = _ps(ft, "700", True)
     pq = pv.get("compat_carrossel_photoshop", {}).get("papelQuente_campanha", "")
     papel_quente = neu.get("papel", "#FFFFFF")
     if pq and "." in pq:
@@ -256,12 +442,13 @@ def marca_compat(dados):
     return {
         "tipo": dados["marca"]["tipo"], "nome": dados["marca"]["nome"], "handle": dados["marca"]["handle"],
         "cta": dados["marca"].get("cta_padrao", ""), "chrome": pv.get("compat_carrossel_photoshop", {}).get("chrome", "nenhum"),
-        "destaque": cor("laranja"), "textoNoDestaque": cor("preto"), "brilho": [cor("laranja"), cor("laranja_2")],
-        "anotacao": cor("laranja_2"), "simbolo": arq.get("vetor") or "", "logo": arq.get("png_alta") or "",
-        "fonteRegular": [txt["400"], of["tipografia"]["texto"]["familia"], "ArialMT"],
-        "fonteMedia": [tit["700"], txt.get("600", tit["700"]), "Arial-BoldMT"],
-        "papel": neu.get("papel", "#FFFFFF"), "papelQuente": papel_quente, "preto": cor("preto"),
-        "grafite": neu.get("grafite", cor("preto")), "tinta": cor("preto"), "tinta2": neu.get("tinta_2", "#555555"),
+        "destaque": cor(pp["destaque"]), "textoNoDestaque": cor(pp["texto_no_destaque"]),
+        "brilho": [cor(pp["destaque"]), cor(pp["destaque_2"])],
+        "anotacao": cor(pp["destaque_2"]), "simbolo": arq.get("vetor") or "", "logo": arq.get("png_alta") or "",
+        "fonteRegular": [_ps(fx, "400", False), fx["familia"], "ArialMT"],
+        "fonteMedia": [tit_forte, fx["postscript"].get("600", tit_forte), "Arial-BoldMT"],
+        "papel": neu.get("papel", "#FFFFFF"), "papelQuente": papel_quente, "preto": cor(pp["escuro"]),
+        "grafite": neu.get("grafite", cor(pp["escuro"])), "tinta": cor(pp["escuro"]), "tinta2": neu.get("tinta_2", "#555555"),
         "muted": neu.get("muted", "#999999"),
     }
 
@@ -326,16 +513,20 @@ def gerar(dados, bruto):
         elif v["tipo"] in ("fonte",): val = '"%s"' % val
         elif v["tipo"] == "postscript": continue
         css += "  %s: %s; /* %s */\n" % (var(k), val, v["camada"])
-    comp = marca_compat(dados)
+    pp = papeis(dados)                                   # papéis genéricos (P-024), nunca nomes de cor de uma marca
+    cor_var = lambda n: "var(%s)" % var("cor-" + _slug(n))
+    muted = "var(%s)" % var("prov-cor-muted") if "prov-cor-muted" in t else "#999999"
     css += "  /* aliases compatíveis com o base.css legado das peças HTML */\n"
-    css += "  --destaque: var(%s); --destaque2: var(%s); --anotacao: var(%s); --card: var(%s); --muted: var(%s);\n" % (
-        var("cor-laranja"), var("cor-laranja-2"), var("cor-laranja-2"), var("cor-preto"), var("prov-cor-muted"))
-    css += '  --fonte: var(%s), "Helvetica Neue", Arial, sans-serif; --titulo: var(%s), var(%s), Arial, sans-serif;\n}\n' % (var("fonte-texto"), var("fonte-titulo"), var("fonte-texto"))
+    css += "  --destaque: %s; --destaque2: %s; --anotacao: %s; --card: %s; --muted: %s;\n" % (
+        cor_var(pp["destaque"]), cor_var(pp["destaque_2"]), cor_var(pp["destaque_2"]), cor_var(pp["escuro"]), muted)
+    css += '  --fonte: var(%s), "Helvetica Neue", Arial, sans-serif; --titulo: var(%s), var(%s), Arial, sans-serif;\n}\n' % (
+        var("fonte-" + _slug(pp["fonte_texto"])), var("fonte-" + _slug(pp["fonte_titulo"])), var("fonte-" + _slug(pp["fonte_texto"])))
     css += "*{box-sizing:border-box;margin:0;padding:0}\nhtml,body{background:transparent}\n"
     css += "body{font-family:var(--fonte);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding:20px}\n"
     css += "h1,h2,h3,.titulo{font-family:var(--titulo);font-weight:700}\n"
     css += ".card{background:var(--card);border:1.5px solid rgba(255,255,255,.12);border-radius:28px;padding:40px 42px;color:#fff}\n"
-    css += ".botao{background:var(%s);color:#fff;border-radius:999px;padding:14px 26px;font-weight:600}\n" % var("gradiente-laranja")
+    botao = "var(%s)" % var("gradiente-" + _slug(pp["gradiente"])) if pp.get("gradiente") else cor_var(pp["destaque"])
+    css += ".botao{background:%s;color:#fff;border-radius:999px;padding:14px 26px;font-weight:600}\n" % botao
     saida["base.css"] = css.encode("utf-8")
     # tokens.json (scripts Python/ExtendScript/web)
     aviso = "GERADO AUTOMATICAMENTE a partir de marcas/%s/identidade/marca.json — NÃO EDITE ESTE ARQUIVO (gerador %s)" % (mid, VERSAO_GERADOR)

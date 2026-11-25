@@ -1,0 +1,10 @@
+{
+ "_sobre": "tokens.json FEITO À MÃO (o gerador corrigido na P1.3.2a recusa esta marca): as campanhas 'promo' e 'promo-natal' têm ids em que um é prefixo do outro. Pedir 'promo' é ambíguo e deve ser recusado; 'promo-natal' é inequívoca.",
+ "marca": "marca-d",
+ "tokens": {
+  "cor-principal": {"valor": "#333333", "tipo": "cor", "camada": "oficial", "origem": "teste"},
+  "margem-segura": {"valor": 50, "tipo": "px", "camada": "padrao", "origem": ""},
+  "camp-promo-cor-fundo": {"valor": "#AA0000", "tipo": "cor", "camada": "campanha", "origem": "teste"},
+  "camp-promo-natal-cor-fundo": {"valor": "#00AA00", "tipo": "cor", "camada": "campanha", "origem": "teste"}
+ }
+}

@@ -42,7 +42,14 @@
     "composicao": { "estilo": "PREENCHER" }
   },
   "campanhas": { "_status": "Escolhas criativas por campanha — não obrigatórias." },
-  "provisorio": { "_status": "Em uso até decisão ou arquivo oficial." },
+  "provisorio": {
+    "_status": "Em uso até decisão ou arquivo oficial.",
+    "compat_carrossel_photoshop": {
+      "_nota": "papeis: qual cor/fonte OFICIAL faz cada papel no carrossel. Opcional quando há gradiente oficial (destaque = 'de', destaque_2 = 'para'); sem gradiente, declare ao menos 'destaque'. Papéis: destaque, destaque_2, texto_no_destaque, escuro, gradiente, fonte_titulo, fonte_texto.",
+      "chrome": "nenhum",
+      "papeis": { "destaque": "destaque" }
+    }
+  },
   "pendente_aprovacao": [
     { "id": "PA-01", "tema": "Material oficial da marca (manual, logo, fontes)", "status": "aguardando dono" }
   ]
