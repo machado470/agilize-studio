@@ -37,8 +37,15 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-029 | 2026-11-25 | Hooks de proteção **versionados** em `sistema\git-hooks`, ativos via `core.hooksPath`; reinstalação por `instalar-hooks.ps1` | Proteções sobrevivem a restauração e não dependem de `.git\hooks` |
 | D-030 | 2026-11-25 | Sem reconstrução artificial do histórico da P1.1: um único commit inicial com o estado verificado | Não há cópia comprovável do estado exato da P1.1 |
 
+| D-031 | 2026-11-25 | Regressão em duas frentes complementares: **imagem** (Pillow, genérica) + **inventário** de camadas (`agilize-studio/inventario@1`, produzido por adaptador de programa) | Uma cobre o que a outra não vê (ex.: sombras suaves → inventário; camadas raster soltas → imagem); reutilizável no Illustrator |
+| D-032 | 2026-11-25 | Toda diferença acima da tolerância é **regressão**, a menos que declarada (página + origem + região/alvo + motivo) no caso; esperadas não observadas geram aviso | Separar intencional de acidental sem coringas |
+| D-033 | 2026-11-25 | Tolerâncias calibradas por medição real (ruído de grão e JPEG × sinais do QA e R3→R4); nenhuma afrouxada para teste passar | `docs\P1.3.1-CALIBRACAO.md` |
+| D-034 | 2026-11-25 | `.gitattributes` com `eol=lf` para todo texto (hooks e derivados inclusive) e binários marcados | Provado: sem ele, um clone quebra hooks e derivados |
+| D-035 | 2026-11-25 | Referências de regressão: PNG fora do Git; `inventario.json`/`manifesto.json` versionados; resultados não versionados | Repositório leve; resultados são regeneráveis |
+| D-036 | 2026-11-25 | A R4 é **referência técnica provisória** da regressão — não implica aprovação visual (P-001 continua aberta) | Instrução do dono |
+
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
 - PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
-- Autorização da P1.3 — PENDENCIAS P-020.
+- Aprovação da P1.3.1 e do commit dela — PENDENCIAS P-021.
 - Regularização do software Adobe (ver PENDENCIAS P-004).

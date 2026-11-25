@@ -1,0 +1,1 @@
+{ "id": "r3_x_r4", "descricao": "Controle negativo real: R3 (marcadores, sombras invertidas) x R4. Nada declarado: tudo que mudou deve ser REGRESSÃO.", "referencia": "testes/regressao/referencias/agilize-seguidores-x-clientes/r3", "candidato": "testes/regressao/referencias/agilize-seguidores-x-clientes/r4", "esperadas": [] }

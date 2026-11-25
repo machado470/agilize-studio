@@ -1,0 +1,29 @@
+# AGILIZE STUDIO · finais de linha e binários (P1.3.1)
+# Motivo: o Git for Windows vem com core.autocrlf=true no sistema. Sem isto, um clone/restauração converteria
+# para CRLF e (1) quebraria os hooks "#!/bin/sh" e (2) faria os derivados divergirem byte a byte do gerador.
+# Regra: tudo que é texto fica com LF no repositório E na cópia de trabalho.
+
+* text=auto eol=lf
+
+# hooks e scripts de shell: sempre LF (obrigatório)
+sistema/git-hooks/* text eol=lf
+*.sh text eol=lf
+
+# derivados da identidade: bytes reproduzíveis (o validador compara byte a byte)
+marcas/**/identidade/gerados/*.jsx text eol=lf
+marcas/**/identidade/gerados/*.css text eol=lf
+marcas/**/identidade/gerados/*.json text eol=lf
+marcas/**/identidade/gerados/*.md text eol=lf
+
+# binários: nunca converter
+*.ase binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.psd binary
+*.psb binary
+*.ai binary
+*.pdf binary
+*.otf binary
+*.ttf binary

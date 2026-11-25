@@ -1,0 +1,46 @@
+﻿{
+    "esquema":  "agilize-studio/referencia@1",
+    "origem_psd":  "C:\\Users\\william machado\\Documents\\Carrosséis\\AGILIZE\\2026-11-20 Seguidores x Clientes V3\\V3_r3_seguidores-x-clientes.psd",
+    "psd_sha256_antes":  "70fb63ca1ffb61621c134d927a0988f08dbc3dc264daaa891f583c74b34aba54",
+    "psd_sha256_depois":  "70fb63ca1ffb61621c134d927a0988f08dbc3dc264daaa891f583c74b34aba54",
+    "psd_intacto":  true,
+    "photoshop":  "22.5.1",
+    "largura_slide":  1080,
+    "resultado_jsx":  "ok · páginas 5 · renders 5",
+    "segundos":  80,
+    "criado_em":  "2026-11-25T00:55:37",
+    "documentos_abertos_antes":  0,
+    "documentos_abertos_depois":  0,
+    "arquivos":  [
+                     {
+                         "arquivo":  "inventario.json",
+                         "bytes":  17659,
+                         "sha256":  "682f6466807e04f87b3f757509b2df05f2af8bf6c86cbe3327b46f2bca840465"
+                     },
+                     {
+                         "arquivo":  "slide-01.png",
+                         "bytes":  2218474,
+                         "sha256":  "f5ebe13d2019671b77774d1f63fa526985b4c14b77e708fc67dfd70d17d745e6"
+                     },
+                     {
+                         "arquivo":  "slide-02.png",
+                         "bytes":  1913424,
+                         "sha256":  "220e9088b19c12103a73910ed57980079363150b5d6f67cbc005bcb2a5c5664a"
+                     },
+                     {
+                         "arquivo":  "slide-03.png",
+                         "bytes":  2148022,
+                         "sha256":  "bfeca4fff3d5bcc47406499a539c77735cec0edc0c477e52bdafedd24170d50b"
+                     },
+                     {
+                         "arquivo":  "slide-04.png",
+                         "bytes":  1774370,
+                         "sha256":  "7936fd030483a496c9b062229c91f75379877a16b46e0bded9be17bbaa4c554c"
+                     },
+                     {
+                         "arquivo":  "slide-05.png",
+                         "bytes":  2193482,
+                         "sha256":  "8537de042b840f4724df99a190be140b6ed25ea68fea44f05ea9ca5b8110dd65"
+                     }
+                 ]
+}

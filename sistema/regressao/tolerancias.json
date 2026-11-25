@@ -1,0 +1,33 @@
+{
+  "_leia": "Tolerâncias da regressão (P1.3.1). Cada valor tem justificativa medida. Mudar um valor = registrar em DECISOES.md. Escala de diferença: 0–255 (maior diferença entre canais RGB por pixel, após desfoque).",
+  "imagem": {
+    "raio_desfoque": 2.0,
+    "_raio_desfoque": "Desfoque gaussiano de 2 px antes de medir: remove o grão aleatório da V3 (ruído de pixel isolado) e artefatos de JPEG, preservando bordas de texto e objetos (≥ 18 px).",
+    "limiar_pixel": 24,
+    "_limiar_pixel": "Pixel conta como 'alterado' acima de 24/255 (~9%): acima da variação de grão medida após o desfoque (ver calibração).",
+    "media_global": 1.5,
+    "_media_global": "Diferença média aceita no slide inteiro. Calibrada: ver docs/P1.3.1-CALIBRACAO.md.",
+    "pct_pixels": 0.25,
+    "_pct_pixels": "Percentual máximo de pixels acima do limiar no slide inteiro.",
+    "bloco_media": 6.0,
+    "_bloco_media": "Diferença média máxima num bloco (grade 8×10 = 135×135 px).",
+    "bloco_estrutura": 6.0,
+    "_bloco_estrutura": "Desvio-padrão da diferença assinada de luminância no bloco: acima disso a estrutura mudou (objeto entrou/saiu/mexeu). Mudança uniforme de cor fica perto de 0.",
+    "limiar_borda": 16,
+    "_limiar_borda": "Gradiente mínimo (0–255, passo de 2 px) para contar como borda. Medido 2026-11-25: com 16 os recolorimentos sintéticos dão IoU 0,936–0,988 e a mudança tipográfica real (slide 5, 89→90 px) dá 0,809; com 24 os recolorimentos caem para 0,54–0,68 (bordas suavizadas somem) e com 12 entra ruído.",
+    "iou_formas_iguais": 0.90,
+    "_iou_formas_iguais": "IoU das bordas no anel em volta do que mudou. ≥ 0,90 → formas no mesmo lugar = COR; abaixo = COMPOSIÇÃO. Separa os recolorimentos medidos (≥ 0,936) da mudança tipográfica real (0,81). Margem pequena: afeta só o RÓTULO, nunca a detecção (ambos viram alteração).",
+    "busca_deslocamento_px": 32,
+    "_busca_deslocamento_px": "Maior deslocamento procurado para classificar uma mudança estrutural como 'posição' (passos de 4 px).",
+    "bloco_delta_e": 3.0,
+    "_bloco_delta_e": "ΔE76 da cor média do bloco em Lab: ~2,3 é o limite de percepção; 3,0 dá folga para grão/compressão.",
+    "bloco_alfa": 2.0,
+    "_bloco_alfa": "Diferença média do canal alfa por bloco (só para imagens com transparência, ex.: elementos da biblioteca)."
+  },
+  "inventario": {
+    "tamanho_px": 0.05,
+    "_tamanho_px": "Tipografia: qualquer mudança de corpo acima de 0,05 px é detectada (o motor é determinístico; o '89 px' da R4 era um problema real).",
+    "posicao_px": 2,
+    "_posicao_px": "Texto/objeto deslocado mais de 2 px é detectado (arredondamentos do Photoshop ficam abaixo de 1 px)."
+  }
+}

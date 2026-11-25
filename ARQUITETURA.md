@@ -15,6 +15,8 @@ AGILIZE\
     adaptadores\illustrator\      vetores, pranchetas, amostras, exportação SVG/PDF/PNG
     adaptadores\_video-futuro\    ponto de extensão (P5)
     identidade\                   (P1.2) esquema-marca.v1.json · identidade.py · gerar.py · validar.py — ver README da pasta
+    regressao\                    (P1.3.1) comparação genérica de imagens + inventários, casos, relatórios e mapas — ver README da pasta
+    adaptadores\photoshop\regressao\   (P1.3.1) leitura de PSD sem salvar: inventario.json + slide-NN.png + manifesto com hash
     git-hooks\                    (P1.2) pre-commit anti-chave · pre-push anti-publicação · instalar-hooks.ps1 (core.hooksPath)
     estilos\ · composicoes\       (P1.3, proposto) estilos de campanha como dados · receitas de slide
     executar\                     executor único: -App Photoshop|Illustrator -Job x.jsx -Dados y.json

@@ -34,6 +34,9 @@ projetos/**/export/
 biblioteca/**/raster/
 biblioteca/_entrada/
 biblioteca/_obsoletos/
+# regressão (P1.3.1): relatórios e mapas são regeneráveis a cada execução; as referências PNG já caem em *.png.
+# Versionados: código, casos (testes/regressao/casos/*.json), inventários e manifestos das referências.
+testes/regressao/resultados/
 
 # Credenciais e segredos — nunca (o hook pre-commit também barra conteúdo com cara de chave)
 # P1.2: "*token*" foi trocado por padrões específicos — ele escondia tokens.json e tabela-de-tokens.md (derivados da identidade)

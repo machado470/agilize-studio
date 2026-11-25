@@ -1,0 +1,46 @@
+﻿{
+    "esquema":  "agilize-studio/referencia@1",
+    "origem_psd":  "C:\\Users\\william machado\\Documents\\Carrosséis\\AGILIZE\\2026-11-20 Seguidores x Clientes V3\\V3_r4_seguidores-x-clientes_pre-qa.psd",
+    "psd_sha256_antes":  "df5b0bda9abe6d5f018023179b7a970508613eed8bc7e89d938d09dc4f3daac7",
+    "psd_sha256_depois":  "df5b0bda9abe6d5f018023179b7a970508613eed8bc7e89d938d09dc4f3daac7",
+    "psd_intacto":  true,
+    "photoshop":  "22.5.1",
+    "largura_slide":  1080,
+    "resultado_jsx":  "ok · páginas 5 · renders 5",
+    "segundos":  27,
+    "criado_em":  "2026-11-25T00:56:24",
+    "documentos_abertos_antes":  0,
+    "documentos_abertos_depois":  0,
+    "arquivos":  [
+                     {
+                         "arquivo":  "inventario.json",
+                         "bytes":  16965,
+                         "sha256":  "710d0f2897956f39d63cb3c82e0aada4de15ff3d03405fa1d0aaccb8cd56aa7d"
+                     },
+                     {
+                         "arquivo":  "slide-01.png",
+                         "bytes":  2207879,
+                         "sha256":  "e837f013417737e2a1e311c751777ac0fa72aaae555353475f4cde2c8ff30e1b"
+                     },
+                     {
+                         "arquivo":  "slide-02.png",
+                         "bytes":  1910534,
+                         "sha256":  "96b47167d45fb3ff5b20e015102907cc7aa1fee6d668476fc1932bdb2c81e56a"
+                     },
+                     {
+                         "arquivo":  "slide-03.png",
+                         "bytes":  2133004,
+                         "sha256":  "e33e6a323453bce71888304adde2d250719285db1f6ebd6f0df98de2118465ba"
+                     },
+                     {
+                         "arquivo":  "slide-04.png",
+                         "bytes":  1793737,
+                         "sha256":  "d92d612a19c48d8f7e3e9b4817bef656158781c779ce91b033ff96928918b8b5"
+                     },
+                     {
+                         "arquivo":  "slide-05.png",
+                         "bytes":  2187012,
+                         "sha256":  "8a9116a4f96ef2b6e2d25de8cee55ff7ce74bfef7ac03609625e6494da6bf339"
+                     }
+                 ]
+}

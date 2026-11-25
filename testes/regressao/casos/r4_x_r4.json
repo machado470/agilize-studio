@@ -1,0 +1,1 @@
+{ "id": "r4_x_r4", "descricao": "Controle positivo: a referência comparada consigo mesma deve ser IGUAL.", "referencia": "testes/regressao/referencias/agilize-seguidores-x-clientes/r4", "candidato": "testes/regressao/referencias/agilize-seguidores-x-clientes/r4", "esperadas": [] }

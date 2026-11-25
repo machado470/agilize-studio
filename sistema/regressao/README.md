@@ -1,0 +1,41 @@
+# sistema\regressao · testes de regressão visual e funcional (P1.3.1)
+
+Protege a qualidade enquanto o motor de produção evolui: compara uma **referência** com um **candidato**, página por página, e separa **alteração intencional** (declarada) de **regressão** (não declarada).
+
+## Peças
+| Arquivo | Papel | Depende de programa? |
+|---|---|---|
+| `imagens.py` | compara imagens: dimensão, composição, posição (com deslocamento medido), cor (ΔE Lab), transparência; ilhas de blocos alterados; mapa de diferenças | **não** (Pillow) |
+| `inventario.py` | compara inventários `agilize-studio/inventario@1`: textos (conteúdo, fonte, tamanho, cor, rastreamento, alinhamento, posição), objetos, grupos | **não** |
+| `regressao.py` | executa um caso, classifica (intencional / regressão / informativo), escreve `relatorio.json`, `relatorio.md`, `mapas\*.png` numa pasta **nova** | não |
+| `tolerancias.json` | limites com justificativa medida (ver `docs\P1.3.1-CALIBRACAO.md`) | — |
+| `..\adaptadores\photoshop\regressao\inventario_psd.jsx` | lê o PSD (sem salvar), gera `inventario.json` e `slide-NN.png` | Photoshop |
+| `..\adaptadores\photoshop\regressao\extrair_referencia.ps1` | executa o JSX com SHA-256 do PSD antes/depois, recusa pasta existente, grava `manifesto.json` | Photoshop |
+
+Para o Illustrator (futuro): basta um adaptador que produza o mesmo `inventario.json` + PNGs; o núcleo não muda.
+
+## Uso (na raiz AGILIZE)
+```
+# 1) extrair uma referência (somente leitura do PSD)
+powershell -NoProfile -ExecutionPolicy Bypass -File sistema\adaptadores\photoshop\regressao\extrair_referencia.ps1 -Psd "<arquivo.psd>" -Saida "testes\regressao\referencias\<projeto>\<versao>"
+# 2) rodar um caso
+py sistema\regressao\regressao.py testes\regressao\casos\<caso>.json
+# 3) testes e calibração
+py -m unittest testes\regressao\test_regressao.py -v
+py testes\regressao\calibrar.py
+```
+Código de saída de `regressao.py`: 0 sem regressões · 1 com regressões · 2 uso errado.
+
+## Caso (JSON)
+`id`, `referencia`, `candidato`, `esperadas` (lista). Cada esperada declara **página**, **origem** (`imagem` com `categorias` + `regiao`, ou `inventario` com `tipo` + `alvo`) e **motivo**. Declare cada alteração com precisão (uma entrada por item, região justa): coringas largos escondem regressões. Esperadas que não aparecem são listadas como aviso.
+
+## Referências atuais (`testes\regressao\referencias\agilize-seguidores-x-clientes\`)
+| versão | origem | PSD intacto |
+|---|---|---|
+| `r4` | `V3_r4_seguidores-x-clientes.psd` — **referência técnica provisória** (aprovação visual pendente) | sim (sha256 0171db0a…) |
+| `r4-pre-qa` | `V3_r4_seguidores-x-clientes_pre-qa.psd` | sim (df5b0bda…) |
+| `r3` | `V3_r3_seguidores-x-clientes.psd` | sim (70fb63ca…) |
+PNG de referência ficam fora do Git (`*.png`); `inventario.json` e `manifesto.json` são versionados. Resultados (`testes\regressao\resultados\`) não são versionados.
+
+## Reverter a P1.3.1
+Nada fora destas pastas foi alterado. Para desfazer: remover `sistema\regressao\`, `sistema\adaptadores\photoshop\regressao\`, `testes\regressao\`, `docs\P1.3.1-CALIBRACAO.md` e `.gitattributes`, e voltar o `.gitignore` (bloco "regressão"). Os PSDs originais não são tocados em nenhum momento.

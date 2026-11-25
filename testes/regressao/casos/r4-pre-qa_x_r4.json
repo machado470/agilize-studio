@@ -1,0 +1,21 @@
+{
+  "id": "r4-pre-qa_x_r4",
+  "descricao": "Referência = R4 antes do QA (_pre-qa); candidato = R4 final. As 3 correções do QA de 2026-11-24 são as ÚNICAS alterações esperadas; qualquer outra diferença é regressão. A R4 é referência técnica provisória (aprovação visual definitiva pendente, P-001).",
+  "referencia": "testes/regressao/referencias/agilize-seguidores-x-clientes/r4-pre-qa",
+  "candidato": "testes/regressao/referencias/agilize-seguidores-x-clientes/r4",
+  "esperadas": [
+    { "pagina": "Slide 01", "origem": "imagem", "categorias": ["posicao"], "regiao": [96, 690, 1000, 1270], "motivo": "QA R4 #3: bloco da manchete subiu 12 px (CLIENTES dentro da margem de 96 px)" },
+    { "pagina": "Slide 01", "origem": "inventario", "tipo": "texto_posicao", "alvo": "SUA EMPRESA NÃO", "motivo": "QA R4 #3: −12 px" },
+    { "pagina": "Slide 01", "origem": "inventario", "tipo": "texto_posicao", "alvo": "PRECISA DE MAIS", "motivo": "QA R4 #3: −12 px" },
+    { "pagina": "Slide 01", "origem": "inventario", "tipo": "texto_posicao", "alvo": "SEGUIDORES.", "motivo": "QA R4 #3: −12 px" },
+    { "pagina": "Slide 01", "origem": "inventario", "tipo": "texto_posicao", "alvo": "PRECISA DE", "motivo": "QA R4 #3: −12 px" },
+    { "pagina": "Slide 01", "origem": "inventario", "tipo": "texto_posicao", "alvo": "CLIENTES.", "motivo": "QA R4 #3: −12 px" },
+    { "pagina": "Slide 05", "origem": "imagem", "categorias": ["composicao", "cor"], "regiao": [96, 140, 984, 225], "motivo": "QA R4 #1: manchete de 89 px para 90 px (rastreamento −16)" },
+    { "pagina": "Slide 05", "origem": "inventario", "tipo": "tipografia_tamanho", "alvo": "PARE DE APENAS APARECER.", "motivo": "QA R4 #1: 88,993 → 90 px (mínimo de manchete)" },
+    { "pagina": "Slide 05", "origem": "inventario", "tipo": "tipografia_rastreamento", "alvo": "PARE DE APENAS APARECER.", "motivo": "QA R4 #1: rastreamento −10 → −16 para caber na margem" },
+    { "pagina": "Slide 05", "origem": "imagem", "categorias": ["composicao", "posicao"], "regiao": [780, 700, 1080, 1080], "motivo": "QA R4 #2: ponto de clique e cursor deslocados 22 px para a direita" },
+    { "pagina": "Slide 05", "origem": "inventario", "tipo": "objeto_posicao", "alvo": "CLIQUE", "motivo": "QA R4 #2: anéis de clique +22 px" },
+    { "pagina": "Slide 05", "origem": "inventario", "tipo": "objeto_posicao", "alvo": "PROTAGONISTA CURSOR", "motivo": "QA R4 #2: grupo do cursor +22 px" },
+    { "pagina": "Slide 05", "origem": "inventario", "tipo": "objeto_posicao", "alvo": "CURSOR CROMADO", "motivo": "QA R4 #2: cursor +22 px" }
+  ]
+}
