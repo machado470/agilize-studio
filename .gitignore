@@ -1,0 +1,63 @@
+# AGILIZE STUDIO · o Git versiona só código, configuração e documentação (DECISOES D-015)
+
+# Binários de produção (ficam nos backups datados com manifesto SHA-256)
+*.psd
+*.psb
+*.ai
+*.indd
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+*.gif
+*.svg.bak
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# Exceção: vetores-fonte pequenos e textos de marca podem entrar quando decidido
+!marcas/**/identidade/*.json
+
+# Pastas de saída e operação
+exportacoes/
+backups/*
+!backups/README.md
+logs/*
+!logs/README.md
+projetos/**/psd/
+projetos/**/previas/
+projetos/**/export/
+biblioteca/**/raster/
+biblioteca/_entrada/
+biblioteca/_obsoletos/
+
+# Credenciais e segredos — nunca (o hook pre-commit também barra conteúdo com cara de chave)
+# P1.2: "*token*" foi trocado por padrões específicos — ele escondia tokens.json e tabela-de-tokens.md (derivados da identidade)
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*credencial*
+*credential*
+*secret*
+*senha*
+*password*
+*.token
+*_token.*
+token.txt
+api-key*
+api_key*
+apikey*
+
+# Ambiente
+__pycache__/
+*.pyc
+.vscode/
+Thumbs.db
+desktop.ini

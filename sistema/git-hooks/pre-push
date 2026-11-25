@@ -1,0 +1,3 @@
+#!/bin/sh
+echo 'BLOQUEADO: este repositorio e exclusivamente local (AGILIZE STUDIO, DECISOES D-018). Nada e publicado.' >&2
+exit 1

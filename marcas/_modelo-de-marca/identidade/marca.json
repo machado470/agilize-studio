@@ -1,0 +1,49 @@
+{
+  "esquema": "agilize-studio/marca@1",
+  "marca": {
+    "id": "modelo-de-marca",
+    "nome": "PREENCHER",
+    "tipo": "modelo",
+    "handle": "@PREENCHER",
+    "site": "PREENCHER",
+    "cta_padrao": "PREENCHER",
+    "idioma": "pt-BR"
+  },
+  "oficial": {
+    "_status": "IDENTIDADE OFICIAL PERMANENTE da marca — só com material oficial (manual, site, logo). Não inventar.",
+    "cores": {
+      "principal": { "hex": "#000000", "uso": "PREENCHER", "origem": "PREENCHER (ex.: manual da marca p. X)" },
+      "destaque": { "hex": "#000000", "uso": "PREENCHER", "origem": "PREENCHER" },
+      "branco": { "hex": "#FFFFFF", "uso": "texto sobre escuro", "origem": "padrão" }
+    },
+    "gradientes": {},
+    "tipografia": {
+      "titulo": { "familia": "PREENCHER", "pesos": [700], "postscript": { "700": "PREENCHER" }, "origem": "PREENCHER" },
+      "texto": { "familia": "PREENCHER", "pesos": [400], "postscript": { "400": "PREENCHER" }, "origem": "PREENCHER" }
+    },
+    "logotipo": { "descricao": "PREENCHER", "arquivos": { "vetor": null, "png_alta": null }, "status": "PREENCHER", "regra": "não redesenhar, não inventar" }
+  },
+  "padroes": {
+    "_status": "Regras de produção da marca. Comece copiando os padrões do studio e ajuste com o cliente.",
+    "formatos": { "feed_retrato": { "largura": 1080, "altura": 1350, "proporcao": "4:5", "status": "principal" } },
+    "resolucao_dpi": 72,
+    "margens": { "segura_px": 96 },
+    "tipografia_minimos_px": {
+      "manchete": { "min": 90, "max": 170 },
+      "apoio": { "min": 34, "ideal_max": 42, "max_linhas": 2 },
+      "rotulo": { "min": 18, "ideal": 22 },
+      "assinatura": { "min": 40 }
+    },
+    "presenca_marca": { "todos_os_slides": true, "min_slides_destaque_medio_alto_pct": 60, "limiares_px": { "selo": 48, "medio": 56, "alto": 100 } },
+    "legibilidade": { "verificacao_celular_px": 390 },
+    "contraste": { "_status": "PROPOSTO", "texto_apoio_min": 4.5, "manchete_min": 3.0 },
+    "elementos_graficos": { "proibido_embutido": ["sombra", "halo", "brilho", "contorno"], "ampliacao_max_pct": 100 },
+    "iluminacao": { "regra": "sombras coerentes com a luz principal da campanha", "luz_padrao_se_nao_definida": "alto-esquerda" },
+    "composicao": { "estilo": "PREENCHER" }
+  },
+  "campanhas": { "_status": "Escolhas criativas por campanha — não obrigatórias." },
+  "provisorio": { "_status": "Em uso até decisão ou arquivo oficial." },
+  "pendente_aprovacao": [
+    { "id": "PA-01", "tema": "Material oficial da marca (manual, logo, fontes)", "status": "aguardando dono" }
+  ]
+}

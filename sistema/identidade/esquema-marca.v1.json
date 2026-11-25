@@ -1,0 +1,97 @@
+{
+  "$id": "agilize-studio/esquema-marca@1",
+  "titulo": "Esquema de identidade visual · AGILIZE STUDIO v1 (vale para qualquer marca; o núcleo não conhece nomes de marca)",
+  "type": "object",
+  "required": ["esquema", "marca", "oficial", "padroes", "campanhas", "provisorio", "pendente_aprovacao"],
+  "properties": {
+    "esquema": { "type": "string", "enum": ["agilize-studio/marca@1"] },
+    "marca": {
+      "type": "object",
+      "required": ["id", "nome", "tipo", "handle", "idioma"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "nome": { "type": "string" },
+        "tipo": { "type": "string", "enum": ["propria", "cliente", "modelo"] },
+        "handle": { "type": "string" },
+        "site": { "type": "string" },
+        "cta_padrao": { "type": "string" },
+        "idioma": { "type": "string" }
+      }
+    },
+    "oficial": {
+      "type": "object",
+      "required": ["_status", "cores", "tipografia", "logotipo"],
+      "properties": {
+        "_status": { "type": "string" },
+        "cores": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/definitions/cor" } },
+        "gradientes": { "type": "object", "additionalProperties": { "$ref": "#/definitions/gradiente" } },
+        "tipografia": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/definitions/fonte" } },
+        "logotipo": {
+          "type": "object",
+          "required": ["descricao", "arquivos", "status", "regra"],
+          "properties": {
+            "descricao": { "type": "string" },
+            "arquivos": { "type": "object" },
+            "status": { "type": "string" },
+            "regra": { "type": "string" }
+          }
+        },
+        "assinatura_posts": { "type": "object" }
+      }
+    },
+    "padroes": {
+      "type": "object",
+      "required": ["_status", "formatos", "margens", "tipografia_minimos_px", "presenca_marca", "legibilidade", "contraste", "elementos_graficos", "iluminacao", "composicao"],
+      "properties": {
+        "_status": { "type": "string" },
+        "formatos": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/definitions/formato" } },
+        "margens": { "type": "object", "required": ["segura_px"], "properties": { "segura_px": { "type": "integer", "minimum": 0 } } },
+        "tipografia_minimos_px": { "type": "object", "required": ["manchete", "apoio", "rotulo", "assinatura"] },
+        "presenca_marca": { "type": "object", "required": ["todos_os_slides", "min_slides_destaque_medio_alto_pct", "limiares_px"] },
+        "legibilidade": { "type": "object", "required": ["verificacao_celular_px"] },
+        "contraste": { "type": "object", "required": ["_status", "texto_apoio_min", "manchete_min"] },
+        "elementos_graficos": { "type": "object", "required": ["proibido_embutido", "ampliacao_max_pct"] },
+        "iluminacao": { "type": "object", "required": ["regra"] },
+        "composicao": { "type": "object" }
+      }
+    },
+    "campanhas": {
+      "type": "object",
+      "required": ["_status"],
+      "additionalProperties": { "$ref": "#/definitions/campanha" }
+    },
+    "provisorio": { "type": "object", "required": ["_status"] },
+    "pendente_aprovacao": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "tema", "status"], "properties": { "id": { "type": "string", "pattern": "^PA-[0-9]{2}$" }, "tema": { "type": "string" }, "status": { "type": "string", "enum": ["aguardando dono", "aprovado", "recusado"] } } }
+    }
+  },
+  "definitions": {
+    "hex": { "type": "string", "pattern": "^#[0-9A-F]{6}$" },
+    "cor": {
+      "type": "object",
+      "required": ["hex", "uso", "origem"],
+      "properties": { "hex": { "$ref": "#/definitions/hex" }, "uso": { "type": "string" }, "origem": { "type": "string" } }
+    },
+    "gradiente": {
+      "type": "object",
+      "required": ["de", "para", "angulo"],
+      "properties": { "de": { "type": "string" }, "para": { "type": "string" }, "angulo": { "type": "number" } }
+    },
+    "fonte": {
+      "type": "object",
+      "required": ["familia", "postscript", "origem"],
+      "properties": { "familia": { "type": "string" }, "postscript": { "type": "object", "minProperties": 1 }, "origem": { "type": "string" } }
+    },
+    "formato": {
+      "type": "object",
+      "required": ["largura", "altura", "proporcao", "status"],
+      "properties": { "largura": { "type": "integer", "minimum": 1 }, "altura": { "type": "integer", "minimum": 1 }, "proporcao": { "type": "string" }, "status": { "type": "string", "enum": ["principal", "aprovado", "previsto"] } }
+    },
+    "campanha": {
+      "type": "object",
+      "required": ["status", "uso_futuro", "cores"],
+      "properties": { "status": { "type": "string" }, "uso_futuro": { "type": "string" }, "cores": { "type": "object", "additionalProperties": { "$ref": "#/definitions/cor" } } }
+    }
+  }
+}

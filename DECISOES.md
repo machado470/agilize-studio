@@ -1,0 +1,44 @@
+# Registro de decisões
+
+Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões só são reabertas com motivo novo e aprovação do dono.
+
+| # | Data | Decisão | Motivo / consequência |
+|---|---|---|---|
+| D-001 | 2026-11-13 | Usar a skill `carrossel-photoshop` (Photoshop via COM + ExtendScript) como motor de montagem | Já pronta e testada; fica **sem modificações**, usada por referência |
+| D-002 | 2026-11-20 | Pasta de trabalho `Documents\Carrosséis`, uma pasta por marca | Convenção da skill; legado preservado |
+| D-003 | 2026-11-20 | AGILIZE é **marca própria** | Confirmado pelo dono |
+| D-004 | 2026-11-20 | Paleta oficial: preto #0B0B0B, laranja #FF6B00 → #FF8C00; fontes do site: Space Grotesk (títulos) e Inter (texto) | Medido no Instagram e lido no código do site |
+| D-005 | 2026-11-20 | Linguagem visual **V3 "campanha publicitária"**: fundo cobre #2A1205/#672706/#853509, luz radial, grão, anéis, vinheta, protagonista real em objeto inteligente | Aproxima das publicações reais; V2 (preta minimalista) fica obsoleta |
+| D-006 | 2026-11-20 | **Barlow Condensed** (OFL) como display das manchetes — **não é fonte oficial da AGILIZE** | Fontes dos posts não identificadas; não inventar oficialidade |
+| D-007 | 2026-11-20 | Padrão visual obrigatório (`padrao-visual.md`): marca forte (≥ 3/5 slides), celular primeiro, mínimos (manchete 90–170, destaque 140–240, apoio ≥ 34, rótulo ≥ 18, assinatura ≥ 40) | Aprendizado do feed real |
+| D-008 | 2026-11-20 | Imagens de IA geradas **pelo dono** fora daqui; API pausada | Controle de custo; decisão do dono |
+| D-009 | 2026-11-24 | `agilize-producao` com **trava de custo** em 3 camadas (acionamento, código, gerador) e reversão documentada | Impedir gasto acidental; validado offline 14/14 |
+| D-010 | 2026-11-24 | Backups locais datados com manifesto SHA-256 em `C:\Users\william machado\Backups\AGILIZE\`, fora do Git | Recuperação verificável; PSDs grandes não vão ao Git |
+| D-011 | 2026-11-24 | Luz principal do alto à esquerda → **sombras para baixo-direita** em todos os elementos | Inconsistência encontrada na R3, corrigida na R4 |
+| D-012 | 2026-11-24 | Efeitos (sombra, halo, brilho, reflexo) **sempre em camadas separadas**; elementos limpos | Regra do dono; reuso e edição |
+| D-013 | 2026-11-24 | Arquitetura **AGILIZE STUDIO** aprovada (com ajustes): raiz central, núcleo comum, adaptadores Photoshop e Illustrator, biblioteca raster+vetor, QA como dados, fonte única de identidade, multi-marca, skills especializadas sob `agilize-studio` | Evitar duplicação de código/regras; escalar para outras marcas |
+| D-014 | 2026-11-24 | Raiz em `C:\Users\william machado\AGILIZE\` (sem acentos) | Caminhos com acento são frágeis no ExtendScript |
+| D-015 | 2026-11-24 | Versionar no Git **apenas código, configuração e documentação**; PSD, imagens pesadas, exportações, backups, logs e credenciais ficam fora (`.gitignore`) | Repositório leve; binários no backup |
+| D-016 | 2026-11-24 | Audiovisual fica para fase futura (P5); só pontos de extensão (`_video-futuro`) | Escopo do dono |
+| D-017 | 2026-11-24 | Cachurrasco **não migra** nesta fase; a estrutura já prevê `marcas\<nova-marca>\` | Escopo do dono |
+
+| D-018 | 2026-11-24 | Git for Windows (oficial, winget) com repositório **exclusivamente local** na raiz AGILIZE; hook `pre-push` bloqueia publicação; hook `pre-commit` bloqueia conteúdo com formato de chave | Autorização do dono; nada vai ao GitHub |
+| D-019 | 2026-11-24 | `marca.json` com 5 camadas: **oficial** (permanente) · **padroes** (regras aprovadas p/ todas as campanhas) · **campanhas.<id>** (escolha criativa, não obrigatória) · **provisorio** · **pendente_aprovacao** | Separar identidade de estilo de campanha; V3 não vira identidade sem decisão (PA-03) |
+| D-020 | 2026-11-24 | Derivados (`marca.jsx`, `base.css`, `tokens.json`, `cores.ase`, `tabela-de-tokens.md`) **sempre gerados**, determinísticos, com sha256 da fonte no cabeçalho; nunca editados à mão | Fonte única verificável (`gerar.py --conferir`) |
+| D-021 | 2026-11-24 | Esquema `agilize-studio/marca@1` vale para qualquer marca; nova marca = copiar `marcas\_modelo-de-marca` | Multi-marca sem mexer no núcleo |
+| D-022 | 2026-11-24 | Limiares de contraste **propostos** (apoio 4.5:1, manchete 3:1) — geram aviso, não reprovação, até aprovação (PA-04) | Evitar regra não aprovada |
+
+| D-023 | 2026-11-25 | **Space Grotesk e Inter** são as fontes oficiais | Decisão do dono |
+| D-024 | 2026-11-25 | Estilo cobre da V3/R4 **permanece escolha criativa de campanha** (não é padrão da marca) | Decisão do dono (PA-03) |
+| D-025 | 2026-11-25 | Contraste mínimo de referência **4,5:1 (apoio)** e **3:1 (manchetes grandes)**, agora **bloqueante** na validação | Decisão do dono (PA-04); substitui D-022 |
+| D-026 | 2026-11-25 | Preservar metadados de origem das imagens (ex.: C2PA) quando disponíveis | Decisão do dono |
+| D-027 | 2026-11-25 | Cores neutras permanecem **provisórias** | Decisão do dono (PA-05) |
+| D-028 | 2026-11-25 | "Fale com a AGILIZE" é CTA **preferencial, não obrigatória** | Decisão do dono (PA-08 / P-017) |
+| D-029 | 2026-11-25 | Hooks de proteção **versionados** em `sistema\git-hooks`, ativos via `core.hooksPath`; reinstalação por `instalar-hooks.ps1` | Proteções sobrevivem a restauração e não dependem de `.git\hooks` |
+| D-030 | 2026-11-25 | Sem reconstrução artificial do histórico da P1.1: um único commit inicial com o estado verificado | Não há cópia comprovável do estado exato da P1.1 |
+
+## Decisões em aberto (aguardando o dono)
+- Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
+- PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
+- Autorização da P1.3 — PENDENCIAS P-020.
+- Regularização do software Adobe (ver PENDENCIAS P-004).

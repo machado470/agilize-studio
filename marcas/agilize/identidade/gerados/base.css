@@ -1,0 +1,58 @@
+/* GERADO AUTOMATICAMENTE a partir de marcas/agilize/identidade/marca.json — NÃO EDITE ESTE ARQUIVO. */
+/* Para mudar: edite marca.json e rode  py sistema\identidade\gerar.py marcas\agilize */
+/* fonte sha256=b4ae6a44822705ab9c05bb26b5421d522129b7d90a8c50f4e68832228dbd9158 · gerador 1.1.0 · esquema agilize-studio/marca@1 */
+:root{
+  --agilize-cor-preto: #0B0B0B; /* oficial */
+  --agilize-cor-laranja: #FF6B00; /* oficial */
+  --agilize-cor-laranja-2: #FF8C00; /* oficial */
+  --agilize-cor-branco: #FFFFFF; /* oficial */
+  --agilize-gradiente-laranja: linear-gradient(135deg, #FF6B00, #FF8C00); /* oficial */
+  --agilize-fonte-titulo: "Space Grotesk"; /* oficial */
+  --agilize-fonte-texto: "Inter"; /* oficial */
+  --agilize-margem-segura: 96px; /* padrao */
+  --agilize-tipo-manchete-min: 90px; /* padrao */
+  --agilize-tipo-manchete-max: 170px; /* padrao */
+  --agilize-tipo-destaque-min: 140px; /* padrao */
+  --agilize-tipo-destaque-max: 240px; /* padrao */
+  --agilize-tipo-apoio-min: 34px; /* padrao */
+  --agilize-tipo-apoio-ideal-max: 42px; /* padrao */
+  --agilize-tipo-apoio-max-linhas: 2; /* padrao */
+  --agilize-tipo-rotulo-min: 18px; /* padrao */
+  --agilize-tipo-rotulo-ideal: 22px; /* padrao */
+  --agilize-tipo-assinatura-min: 40px; /* padrao */
+  --agilize-marca-limiar-selo: 48px; /* padrao */
+  --agilize-marca-limiar-medio: 56px; /* padrao */
+  --agilize-marca-limiar-alto: 100px; /* padrao */
+  --agilize-marca-min-slides-destaque-pct: 60; /* padrao */
+  --agilize-celular-verificacao: 390px; /* padrao */
+  --agilize-contraste-apoio-min: 4.5; /* padrao */
+  --agilize-contraste-manchete-min: 3.0; /* padrao */
+  --agilize-ampliacao-max-pct: 100; /* padrao */
+  --agilize-formato-feed-retrato-largura: 1080px; /* padrao */
+  --agilize-formato-feed-retrato-altura: 1350px; /* padrao */
+  --agilize-formato-quadrado-largura: 1080px; /* padrao */
+  --agilize-formato-quadrado-altura: 1080px; /* padrao */
+  --agilize-formato-stories-largura: 1080px; /* padrao */
+  --agilize-formato-stories-altura: 1920px; /* padrao */
+  --agilize-camp-v3-campanha-cobre-cor-base: #2A1205; /* campanha */
+  --agilize-camp-v3-campanha-cobre-cor-luz-1: #672706; /* campanha */
+  --agilize-camp-v3-campanha-cobre-cor-luz-2: #853509; /* campanha */
+  --agilize-camp-v3-campanha-cobre-cor-creme: #F3E3D3; /* campanha */
+  --agilize-camp-v3-campanha-cobre-cor-cobre-claro: #D9A27A; /* campanha */
+  --agilize-camp-v3-campanha-cobre-cor-texto-escuro: #1F0A00; /* campanha */
+  --agilize-camp-v3-campanha-cobre-cor-lateral-3d: #A63F00; /* campanha */
+  --agilize-camp-v3-campanha-cobre-fonte-display: "Barlow Condensed"; /* campanha */
+  --agilize-prov-cor-papel: #F5F2EE; /* provisorio */
+  --agilize-prov-cor-grafite: #121212; /* provisorio */
+  --agilize-prov-cor-tinta-2: #5A5A5A; /* provisorio */
+  --agilize-prov-cor-muted: #9CA3AF; /* provisorio */
+  /* aliases compatíveis com o base.css legado das peças HTML */
+  --destaque: var(--agilize-cor-laranja); --destaque2: var(--agilize-cor-laranja-2); --anotacao: var(--agilize-cor-laranja-2); --card: var(--agilize-cor-preto); --muted: var(--agilize-prov-cor-muted);
+  --fonte: var(--agilize-fonte-texto), "Helvetica Neue", Arial, sans-serif; --titulo: var(--agilize-fonte-titulo), var(--agilize-fonte-texto), Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{font-family:var(--fonte);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding:20px}
+h1,h2,h3,.titulo{font-family:var(--titulo);font-weight:700}
+.card{background:var(--card);border:1.5px solid rgba(255,255,255,.12);border-radius:28px;padding:40px 42px;color:#fff}
+.botao{background:var(--agilize-gradiente-laranja);color:#fff;border-radius:999px;padding:14px 26px;font-weight:600}
