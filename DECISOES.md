@@ -54,9 +54,14 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-045 | 2026-11-25 | P-024: o gerador usa **papéis** (`destaque`, `escuro`...). Se não forem declarados, saem de uma regra genérica: 1º gradiente, menor luminância, maior contraste. Uma marca sem gradiente declara `papeis.destaque`. `VERSAO_GERADOR` fica em 1.1.0 porque a saída da AGILIZE não mudou | Independência entre marcas sem alterar a identidade oficial |
 | D-046 | 2026-11-25 | A marca fictícia de testes fica em `testes\identidade\fixtures\`, não em `marcas\`, e os derivados dela são versionados | Não confundir com marca real; dar ao ES3 um `tokens.json` gerado de verdade |
 | D-047 | 2026-11-25 | JSON: chave repetida e `__proto__` são recusadas nos dois leitores. No Python, inteiros acima de 2^53 são escritos como o double, igual ao ES3 | Ambiguidade e divergência entre motores encontradas na revisão |
+| D-048 | 2026-11-25 | Adaptador Photoshop recebe um **trabalho declarativo** (10 operações, lista fechada, neutras de programa), validado obrigatoriamente no Python e de novo no ES3; nenhum campo aceita código | Segurança e reaproveitamento pelo futuro adaptador Illustrator |
+| D-049 | 2026-11-25 | O ES3 só executa o trabalho **resolvido** cujo hash FNV-1a confere com o do Python; limites vêm de `limites.json` fixo + tetos absolutos no código (iguais nos dois lados) | A proteção não depende de instruções nem do conteúdo do trabalho |
+| D-050 | 2026-11-25 | Limites operacionais conservadores: lado 20000 px (PSD salva até 30000, medido), área 60 Mpx, 20 páginas, 72–600 ppi, memória estimada 1536 MB | Medição no PS 22.5.1 + máquina de 16 GB |
+| D-051 | 2026-11-25 | Gravação em `.parcial` e renomeação só no fim; documento da execução marcado (`info.instructions`) e fechado pelo `documentID`; preferências restauradas | Falha nunca gera arquivo final; documentos do usuário intocados |
+| D-052 | 2026-11-25 | Formas vetoriais (camadas de forma), imagens como objetos inteligentes e efeitos em camadas de pixels separadas; fonte ausente é erro, nunca substituição silenciosa | Editabilidade profissional; padrão visual ("efeitos em camadas separadas") |
 
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
 - PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
-- Aprovação da P1.3.2a e autorização do commit da P1.3.2 + P1.3.2a e da P1.3.3 — PENDENCIAS P-025.
+- Aprovação da P1.3.3 e do commit dela — PENDENCIAS P-029.
 - Regularização do software Adobe (ver PENDENCIAS P-004).

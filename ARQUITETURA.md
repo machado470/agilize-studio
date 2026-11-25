@@ -13,7 +13,7 @@ AGILIZE\
     nucleo\python\nucleo\         (P1.3.2) espelho Python das mesmas funções (validação completa de contratos fica aqui)
     nucleo\contratos\             (P1.3.2) contratos de configuração (formato-producao.v1.json) — ver nucleo\README.md
     nucleo\CONTRATO-DE-SEGURANCA.md (P1.3.2a) validações obrigatórias no Python antes da execução Adobe; recusa; conferências no ES3
-    adaptadores\photoshop\        fundo de campanha, objetos inteligentes, sombras, marca, componentes de carrossel
+    adaptadores\photoshop\        (P1.3.3) adaptador profissional: jsx\ps-*.jsx (global PSA) + python\adaptador_photoshop (validação obrigatória, execução COM) + limites.json + contratos\trabalho-photoshop.v1.json — ver README
     adaptadores\illustrator\      vetores, pranchetas, amostras, exportação SVG/PDF/PNG
     adaptadores\_video-futuro\    ponto de extensão (P5)
     identidade\                   (P1.2) esquema-marca.v1.json · identidade.py · gerar.py · validar.py — ver README da pasta

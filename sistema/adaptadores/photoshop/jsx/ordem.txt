@@ -1,0 +1,6 @@
+# ordem de carga do adaptador Photoshop (depois do nucleo: sistema/nucleo/jsx/ordem.txt)
+ps-base.jsx
+ps-validar.jsx
+ps-elementos.jsx
+ps-saida.jsx
+ps-executar.jsx

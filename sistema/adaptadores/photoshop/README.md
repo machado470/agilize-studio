@@ -1,0 +1,121 @@
+# sistema\adaptadores\photoshop · adaptador profissional do Photoshop (P1.3.3)
+
+Transforma um **trabalho declarativo** (JSON) num PSD profissional: textos editáveis, formas vetoriais, gradientes, objetos inteligentes, máscaras, recortes e efeitos em camadas próprias.
+
+- Consome o núcleo compartilhado (`sistema\nucleo`) e não repete nenhuma regra dele.
+- Não conhece marca, campanha nem a R4: cores, fontes e medidas chegam pelos tokens da marca ou pelo próprio trabalho.
+
+## Arquitetura
+```
+trabalho.json ──► Python (OBRIGATÓRIO)                      ──► ES3 no Photoshop (DEFENSIVO + execução)
+                  adaptador_photoshop.validar                   executar_trabalho.jsx → PSA.executar
+                  · tokens da marca resolvidos (núcleo)         · hash do trabalho = o que o Python validou
+                  · contrato trabalho-photoshop.v1              · limites (limites.json + tetos no código)
+                  · regras por operação, limites, memória       · lista fechada de operações, campos, ids
+                  · tipografia da marca (núcleo)                · fontes instaladas, arquivos, caminhos
+                  · caminhos, sobrescrita                       · cria o documento → operações → inventário
+                  → <nome>.trabalho.json (resolvido, canônico)   → .parcial.psd/.jpg → fecha → renomeia p/ final
+                  ◄── resultado ── manifesto (status, SHA-256)
+```
+
+| Camada | Onde | Depende de |
+|---|---|---|
+| Regras puras (geometria, alinhamento, tipografia, cores, ids, erros, JSON) | `sistema\nucleo` | nada da Adobe |
+| Operações do Photoshop | `jsx\ps-*.jsx` (único global: `PSA`) | `NUCLEO` + DOM e Action Manager do PS |
+| Validação obrigatória e execução | `python\adaptador_photoshop\` | núcleo Python; PowerShell/COM (sem dependências) |
+| Limites operacionais | `limites.json` (arquivo fixo, nunca vindo do trabalho) | lido pelos dois lados |
+| Contrato do trabalho | `contratos\trabalho-photoshop.v1.json` | validador compartilhado |
+
+## Operações (lista fechada, neutra de programa)
+| Operação | O que faz no Photoshop | Funções do núcleo usadas |
+|---|---|---|
+| `grupo` | grupo de camadas (pode ter `pai`) | `elementos` (id) |
+| `texto` | **camada de texto editável**: ponto (`x`, `y` = linha de base) ou parágrafo (`caixa`); `fonte` PostScript, `tamanho_px`, `cor`, `alinhamento`, `rastreamento`, `entrelinha_px`; `caber` reduz até a largura sem passar do mínimo | `tipografia.ajustar_ao_espaco`, `cores` |
+| `forma` | **camada de forma vetorial** (`retangulo`, `retangulo_arredondado` + `raio_px`, `elipse`, `poligono` + `pontos`), com cor sólida ou **gradiente** linear/radial editável | `cores` |
+| `imagem` | **objeto inteligente** (Place) em uma `caixa`, `ajuste` `conter` ou `cobrir` (com máscara), sem passar de `ampliacao_max_pct`. Usa o tamanho nativo lido do PS | `geometria.escala_para_caber` |
+| `mascara` | máscara de camada (`retangulo`/`elipse`, `suavizar_px`) | — |
+| `recorte` | máscara de recorte na camada de baixo | — |
+| `efeito` | `sombra` ou `brilho` em **camada própria**, feita da silhueta do alvo: cor, deslocamento, desfoque, opacidade, modo, área de recorte | — |
+| `luz` | luz/brilho suave (elipse desfocada) em camada própria | — |
+| `transformar` | escala, rotação, mover para (x, y), deslocar | — |
+| `alinhar` | alinhar a `documento`, `pagina` ou `zona_segura` (margem da marca) | `alinhamento.alinhar`, `grade` |
+
+- **Ids estáveis:** a camada se chama `<id> | <nome>`, onde o id segue o formato `pNN-papel-NN` do núcleo. O inventário lê os ids de volta.
+- **Coordenadas:** são absolutas no documento, ou locais da página quando a operação traz `pagina`. O Python converte.
+- **Saídas:** `<nome>.psd`, `<nome>.previa.jpg`, `<nome>.pagina-NN.jpg`, `<nome>.inventario.json` e `<nome>.manifesto.json`.
+
+**Para o futuro adaptador Illustrator:**
+- O contrato e a validação Python servem igual.
+- Ele precisa implementar as mesmas 10 operações em ES3.
+- `efeito` e `luz` são raster no Photoshop; no Illustrator viram efeitos com desfoque ou objetos com opacidade, então essa equivalência ainda precisa ser decidida.
+- Nada do adaptador Photoshop é necessário para o Illustrator.
+
+## Segurança (não depende das instruções do Claude: está no código e é testada)
+- **Validação obrigatória no Python.** O ES3 só aceita o trabalho **resolvido** (`trabalho-photoshop-resolvido@1`) cujo hash FNV-1a confere com o calculado pelo Python. Trabalho adulterado → `hash_divergente`.
+- **Validação defensiva no ES3, antes de criar o documento:**
+  - limites;
+  - lista fechada de operações e de campos por operação;
+  - ids, pais e alvos;
+  - fontes instaladas;
+  - imagens dentro das raízes de entrada, com extensão e tamanho permitidos;
+  - saída dentro das raízes e fora das pastas protegidas;
+  - nenhum arquivo de saída existente.
+- **Nenhum código vindo de dados.** Não há `eval` nem `Function`. O único `$.evalFile` carrega os arquivos listados nos `ordem.txt` do repositório, a partir do local do próprio script. O texto do trabalho só passa por `NUCLEO.json`. Um texto que parece código vira texto (teste 21).
+- **Sobrescrita proibida:**
+  - o Python recusa se existir qualquer `<nome>.*`;
+  - o ES3 confere de novo;
+  - a gravação usa `.parcial` e só renomeia no fim;
+  - Python grava com `open(..., "x")`.
+- **Documentos do usuário preservados:**
+  - o documento da execução recebe a marca `AGILIZE-STUDIO adaptador-photoshop execucao=<id>` e o `documentID` dele é guardado;
+  - só esse documento é fechado, e sem salvar;
+  - o documento ativo e as preferências voltam ao que eram (réguas, unidades, diálogos, aspas inteligentes).
+- **Falha:** o documento da execução é fechado sem salvar e nenhum arquivo final é declarado (`status: falha`, `arquivos_finais` vazio).
+
+## Limites (`limites.json`)
+| Limite | Operacional | Real medido no PS 22.5.1 (2026-11-25) |
+|---|---|---|
+| lado do documento | 1–**20000 px** | cria até 300000; **salva PSD só até 30000** (30001 falha) → teto no código 30000 |
+| área | 60 Mpx | — (20 páginas de 1080×1920 = 41,5 Mpx) |
+| páginas | 20 | — |
+| resolução | 72–600 ppi | aceita 0,5–30001 |
+| memória estimada | 1536 MB | máquina com 16 GB; fórmula igual nos dois lados (teste 06) |
+| operações | 400 | — |
+| texto | 1–1296 px; 2000 caracteres; rastreamento −1000..1000 | aceita acima de 1296 px e 30000 caracteres por script |
+| desfoque | 400 px | — (a R4 usa até 260) |
+| imagem | 100 MB; png/jpg/jpeg/tif/tiff/psd | — |
+| saída | `testes/adaptador_photoshop/resultados`, `projetos` | protegidas: `Documents/Carrosséis`, `CACHURRASCO-ORIGINAL`, `.claude`, `marcas`, `sistema`, `.git` |
+
+Os **tetos absolutos** (`TETO` no Python e em `ps-validar.jsx`, conferidos iguais pelo teste 04) valem mesmo que o `limites.json` seja afrouxado.
+
+## Uso
+```
+py sistema\adaptadores\photoshop\python\executar_trabalho.py <trabalho.json> --so-validar
+py sistema\adaptadores\photoshop\python\executar_trabalho.py <trabalho.json>
+py -m unittest testes\adaptador_photoshop\test_adaptador.py -v
+```
+O exemplo completo está em `testes\adaptador_photoshop\apoio.py`, em `trabalho_demo`: as 10 operações, com a marca fictícia.
+
+## Achados medidos ao implementar
+- `$.evalFile` chamado dentro de função não cria os globais, por isso a carga fica no nível de cima.
+- O Place reduz a imagem para caber no documento. A escala real é calculada sobre o tamanho nativo, lido em `smartObjectMore.size`.
+- Em `PathPointInfo`, `leftDirection` é a alça de **saída**: invertidas, a elipse virou estrela.
+- Com "aspas inteligentes" ligado, o PS troca `'` por `’`. A preferência fica desligada durante a execução e é restaurada depois.
+- Num documento transparente, o PS cria uma camada vazia. Ela é removida se continuar vazia.
+
+## Limitações
+- `efeito` e `luz` são camadas de pixels, separadas e não destrutivas para o alvo, mas não editáveis como estilo de camada. É o padrão da R4 ("efeitos em camadas separadas").
+- `mascara` é máscara de camada (raster); a máscara vetorial fica só nas formas.
+- `recorte` e `efeito` não valem para grupos.
+- O texto não tem estilos mistos na mesma camada (negrito parcial, cores por trecho).
+- O texto não pode conter `{palavra}` literal quando o trabalho tem `marca`, porque vira referência de token.
+- As prévias são JPEG e reduzidas; servem para conferência técnica e não são exportação final (fora do escopo).
+- A memória é uma estimativa conservadora (fórmula simples), não uma medição.
+- O adaptador Illustrator **não existe** ainda: a compatibilidade é só de contrato.
+
+## Reverter
+Apague:
+- `sistema\adaptadores\photoshop\{jsx\, python\, contratos\, limites.json, executar_trabalho.jsx, executar_trabalho.ps1, README.md}`. A subpasta `regressao\`, da P1.3.1, fica.
+- `testes\adaptador_photoshop\`.
+
+Desfaça também a linha do `.gitignore` e as linhas da P1.3.3 nos documentos de continuidade. O núcleo, a identidade, a regressão, os PSDs e a skill não foram alterados.

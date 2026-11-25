@@ -39,6 +39,8 @@ biblioteca/_obsoletos/
 testes/regressao/resultados/
 # núcleo (P1.3.2): evidências de execução no Photoshop (regeneráveis; o teste confere o SHA-256 das entradas)
 testes/nucleo/resultados/
+# adaptador Photoshop (P1.3.3): documentos e prévias de teste, temporários e regeneráveis
+testes/adaptador_photoshop/resultados/
 
 # Credenciais e segredos — nunca (o hook pre-commit também barra conteúdo com cara de chave)
 # P1.2: "*token*" foi trocado por padrões específicos — ele escondia tokens.json e tabela-de-tokens.md (derivados da identidade)

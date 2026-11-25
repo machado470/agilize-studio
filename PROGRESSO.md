@@ -16,6 +16,7 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 | 2026-11-24 | P0.3 (montagem) | **R4** com os 5 ativos reais, QA automático e visual, 3 correções | `...\V3\V3_r4_seguidores-x-clientes.psd`, `qa_r4.txt`, prévias `previa_r4_*` |
 | 2026-11-24 | **P1.1** | raiz AGILIZE STUDIO, 56 pastas, 7 documentos permanentes, `.gitignore` planejado, pontos de extensão | esta pasta; ver seção "Validação P1.1" abaixo |
 | 2026-11-25 | Commit inicial | `e4bbcd1` (P1.1 + P1.2, identidade Git só local) + backup `AGILIZE_2026-11-25_003459` (262/262, restauração do histórico testada) | `git log` |
+| 2026-11-25 | **P1.3.2 + P1.3.2a** aprovadas + commit | `7352d73` (68 arquivos; 93/93 testes; 563 vetores idênticos em Python/JScript/Photoshop; hooks, finais de linha e binários conferidos; PSDs intactos) + backup `AGILIZE_2026-11-25_185722` (541/541, com histórico Git e PNG de referência; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-25 | **P1.3.1** aprovada + commit | `60aad0a` (só arquivos da P1.3.1; 26/26 + 17/17; hooks e `.gitattributes` validados; PSDs intactos) + backup `AGILIZE_2026-11-25_070618` (381/381, com as PNG de referência; restauração por clone testada: 26/26 e 17/17) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-24 | **P1.2** | Git for Windows 2.56.1 (winget, origem oficial, assinatura válida); repositório **local** com hooks anti-publicação e anti-chave; `marca.json` v1 (camadas oficial/padrões/campanha/provisório/pendente); esquema multi-marca; gerador + validador; 15 testes; backup v2 incluindo a raiz | `sistema\identidade\`, `marcas\agilize\identidade\`, `testes\identidade\`; ver "Validação P1.2" |
 
@@ -23,10 +24,10 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 - **P0.3** — R4 aguardando **aprovação visual** do dono → depois exportar PNGs finais e registrar no `historico.md`.
 
 - **Encerramento P1.2 (2026-11-25)** — decisões de identidade aplicadas ao `marca.json` (fontes oficiais confirmadas; V3 = campanha; contraste 4,5:1 / 3:1 **aprovado e bloqueante**; metadados de origem preservados; neutros provisórios; CTA preferencial) · gerador 1.1.0 · **17/17 testes** · hooks versionados em `sistema\git-hooks` (`core.hooksPath`) e retestados · varredura de credenciais: 42 arquivos, 0 achados, nenhum > 1 MB · backups 96/96 e 182/182 íntegros.
-- **P1.3.2 + P1.3.2a** — núcleo compartilhado (implementação técnica aprovada pelo dono em 2026-11-25) + consolidação P1.3.2a concluída, **aguardando autorização do commit e do avanço à P1.3.3** (ver "Validação P1.3.2a"). Nada da P1.3.2 nem da P1.3.2a foi commitado.
+- **P1.3.3** — adaptador profissional do Photoshop concluído, **aguardando aprovação do dono e autorização do commit** (ver "Validação P1.3.3"). Nada da P1.3.3 foi commitado.
 
 ## Próxima etapa (aguarda autorização)
-- **P1.3.3** — adaptador Photoshop + compatibilidade com a skill (ver `docs\P1.3-PROPOSTA-MOTOR-PHOTOSHOP.md`). **Não iniciada**; aguarda autorização.
+- **P1.3.4** — estilo `v3-campanha-cobre` como dados (ver `docs\P1.3-PROPOSTA-MOTOR-PHOTOSHOP.md`). **Não iniciada**; aguarda autorização.
 
 ## Validação P1.2 (2026-11-24)
 - Git: `winget show Git.Git` → fornecedor The Git Development Community, instalador de github.com/git-for-windows, SHA-256 verificado pelo winget; instalado em `C:\Program Files\Git` (o instalador pediu elevação); assinatura Authenticode **válida** (CN=Johannes Schindelin). `git init -b main` local, sem remotos.
@@ -88,3 +89,43 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
   - Desempenho medido (README do núcleo): operações gráficas comuns custam de 0,06 a 3 ms no JScript; sem gargalo.
 - **Restrições:** PSDs da R3/R4 intactos (`70fb63ca`, `0171db0a`, `df5b0bda`); identidade da AGILIZE inalterada; Illustrator não aberto; o Photoshop foi aberto pelo script de evidência (sem documentos); nada instalado; API travada; nenhum crédito externo; nada publicado; skills antigas intocadas; Cachurrasco intocado; **sem commit**; P1.3.3 não iniciada.
 - **Reversão:** `sistema\nucleo\README.md`, "Reverter só a P1.3.2a" (estado anterior em `Backups\AGILIZE\AGILIZE_pre-P1.3.2a_2026-11-25.tar`).
+
+## Validação P1.3.3 (2026-11-25) — adaptador profissional do Photoshop
+- **Arquivos:** `sistema\adaptadores\photoshop\` (`jsx\ps-base/validar/elementos/saida/executar.jsx` + `ordem.txt`, `executar_trabalho.jsx/.ps1`, `python\adaptador_photoshop\{validar,executar,limites}.py`, `python\executar_trabalho.py`, `contratos\trabalho-photoshop.v1.json`, `limites.json`, `README.md`) · `testes\adaptador_photoshop\` (`test_adaptador.py`, `apoio.py`, `es3\documento_usuario.jsx`) · `.gitignore` (resultados do adaptador). Núcleo, identidade, regressão e skill **não** foram alterados.
+- **Análise prévia:** R4 (`previa_r4.jsx`) e skill (`lib_base`/`lib_carrossel`). Extraído só o necessário:
+  - texto editável com ajuste à largura;
+  - grupos;
+  - objeto inteligente sem ampliar além do limite;
+  - sombra e brilho em camadas próprias feitas da silhueta;
+  - máscara e recorte;
+  - luz desfocada;
+  - formas e gradiente;
+  - PSD e prévias.
+  Problemas da skill **não** copiados: formas raster (agora vetoriais), imagens coladas como pixels (agora objetos inteligentes), troca silenciosa de fonte por Arial (agora recusa `fonte_ausente`), fechar documento de mesmo nome sem salvar (agora só o da execução, pelo `documentID` e pela marca).
+- **Testes:** adaptador **26/26** (15 sintéticos + 11 **reais no Photoshop 22.5.1**). Anteriores: núcleo 41/41, identidade 26/26, regressão 26/26 (**119 no total**).
+- **Testes reais**, em documentos temporários em `testes\adaptador_photoshop\resultados\`, ignorados pelo Git:
+  - criação de documento;
+  - textos editáveis (ponto e parágrafo; 'caber' parou no mínimo da marca);
+  - grupos;
+  - formas vetoriais e gradiente;
+  - objeto inteligente (nativo 600×600, escala 70 %);
+  - máscara de camada e recorte;
+  - sombra e brilho independentes;
+  - alinhamento à zona segura e à página;
+  - rotação e escala;
+  - salvar e **reabrir o PSD** pelo extrator da regressão, com SHA-256 igual antes e depois;
+  - execuções repetidas idênticas: inventário igual e prévias "igual" pela comparação de imagens da regressão;
+  - documento do usuário preservado (continua aberto, inalterado e ativo; preferências restauradas);
+  - recusa no ES3 sem criar documento (40000 px, 100000 px, operação desconhecida, campo estranho, fonte ausente, hash adulterado, saída na pasta da R4, sobrescrita);
+  - recuperação após falha (imagem corrompida no meio: documento fechado sem salvar, nenhum PSD ou JPG);
+  - 144 ppi com o tamanho do texto exato.
+- **Marca fictícia:** a demonstração usa só os tokens dela: formato 1200, margem 64, Georgia e Verdana, menta e carvão. O teste 07 confere que o adaptador não tem cores, fontes nem medidas de marca ou da R4.
+- **Limites reais medidos:** o PSD salva até 30000 px por lado (30001 falha); o documento chega a 300000 px; a resolução aceita de 0,5 a 30001. Limites operacionais (`limites.json`): lado 20000, área 60 Mpx, 20 páginas, resolução 72–600, memória estimada 1536 MB, 400 operações, texto até 1296 px e 2000 caracteres. Tetos absolutos no código: Python e ES3 iguais.
+- **Problemas encontrados e corrigidos:**
+  - `$.evalFile` dentro de função não cria globais;
+  - alças de Bezier invertidas (`leftDirection` = saída);
+  - as aspas inteligentes do PS alteravam o texto (`'` → `’`);
+  - camada vazia inicial em documento transparente;
+  - método de lista ES5 (`lastIndexOf`) acusado pelo verificador;
+  - expectativas de teste erradas, minhas.
+- **Restrições:** PSDs da R3/R4 intactos (`70fb63ca`, `0171db0a`, `df5b0bda`); R4 não reconstruída; projetos antigos intocados; Illustrator não aberto; nada instalado; API travada; nenhum crédito; nada publicado; Cachurrasco intocado; skill idêntica ao backup (18/18); P1.3.4 não iniciada; **sem commit**. O Photoshop ficou aberto, com 0 documentos.
