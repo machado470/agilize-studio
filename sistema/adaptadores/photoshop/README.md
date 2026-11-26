@@ -137,3 +137,15 @@ Desfaça também a linha do `.gitignore` e as linhas da P1.3.3 nos documentos de
 O inventário passou a informar `filtros_inteligentes` dos objetos inteligentes.
 
 **Reverter só a P1.3.5 no adaptador:** `git checkout 86806c0 -- sistema/adaptadores/photoshop testes/adaptador_photoshop`.
+
+## P1.3.6 — controle pelo executor
+- **Ponte:** `executar_trabalho.ps1` aceita `-Controle <pasta>`, que vira o 3º argumento do ES3. É a pasta do executor em `<raiz>\.execucoes\<id>`; o ES3 recusa qualquer outra (`controle_invalido`).
+- **ES3:** com essa pasta, a cada etapa e operação ele
+  - grava `pulso.txt`;
+  - para se existir `cancelar`, fechando só o documento dele;
+  - registra `tempos_ms` por operação e `duracao_ms`.
+- **Falha simulada:** só em teste, `simular_falha.txt` (prefixo de etapa) força uma falha.
+- Sem a pasta de controle, nada muda em relação à P1.3.5.
+- **Python:** `executar.py` foi separado em `gravar_trabalho`, `comando`, `interpretar` e `classificar`, que o executor usa. `executar()` continua sendo a chamada direta, sem trava; a produção passa por `sistema\executar\`.
+
+**Reverter só a P1.3.6 no adaptador:** `git checkout 85e5913 -- sistema/adaptadores/photoshop`.

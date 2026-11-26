@@ -50,7 +50,8 @@ Em todas, o conteúdo ocupa de 12 % a 90 % da altura da zona segura, então a as
    - tudo é compilado antes de chamar o Photoshop;
    - o registro `<nome>.entrega.json` é gravado por último, de forma atômica e sem sobrescrever;
    - `saida_tecnica_concluida` só se **todas** as peças tiverem status `ok`. Qualquer falha, inclusive uma exceção na gravação, deixa a entrega `incompleta`;
-   - `aprovada_para_publicacao` é **sempre false**: a aprovação é do dono e fica fora do motor.
+   - `aprovada_para_publicacao` é **sempre false**: a aprovação é do dono e fica fora do motor;
+   - **P1.3.6:** cada peça passa pelo executor central (`sistema\executar\`: trava do programa, tempo, verificação, registro). A peça registra `execucao_executor`, e o registro completo fica em `.execucoes\<id>\`. Reverter: `_executor()` volta a devolver `adaptador_photoshop.executar.executar`.
 
 ## Uso
 ```python

@@ -1,0 +1,18 @@
+{
+ "_sobre": "Configuração do executor (P1.3.6). Lida de ARQUIVO FIXO (nunca do trabalho). Cada valor tem faixa permitida no código (executor/configuracao.py); um valor fora dela recusa o executor inteiro. Ajustes por chamada (opcoes) passam pelas mesmas faixas.",
+ "esquema": "agilize-studio/executor@1",
+ "versao": 1,
+ "pasta_execucoes": ".execucoes",
+ "tempo_max_s": 1800,
+ "sem_resposta_s": 300,
+ "cancelamento_espera_s": 120,
+ "espera_trava_s": 0,
+ "pulso_trava_s": 5,
+ "trava_sem_pulso_s": 60,
+ "sonda_tempo_max_s": 60,
+ "disco_livre_min_mb": 1024,
+ "memoria_livre_min_mb": 512,
+ "programas": {
+  "photoshop": {"versoes_testadas": ["22.5.1"]}
+ }
+}

@@ -33,6 +33,7 @@ PSA.saida = (function (N, P) {
         try {
             if (op_(pv, "por_pagina", true) && T.documento.paginas > 1) {
                 for (i = 0; i < T.documento.paginas; i++) {
+                    if (ctx.pulso) { ctx.pulso("previas pagina " + (i + 1)); }   // P1.3.6: pulso/cancelamento entre paginas
                     pg = plano.duplicate("PSA_PAGINA", true);
                     try {
                         pg.crop([B.U(i * T.documento.largura_pagina), B.U(0), B.U((i + 1) * T.documento.largura_pagina), pg.height]);

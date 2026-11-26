@@ -16,6 +16,7 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 | 2026-11-24 | P0.3 (montagem) | **R4** com os 5 ativos reais, QA automático e visual, 3 correções | `...\V3\V3_r4_seguidores-x-clientes.psd`, `qa_r4.txt`, prévias `previa_r4_*` |
 | 2026-11-24 | **P1.1** | raiz AGILIZE STUDIO, 56 pastas, 7 documentos permanentes, `.gitignore` planejado, pontos de extensão | esta pasta; ver seção "Validação P1.1" abaixo |
 | 2026-11-25 | Commit inicial | `e4bbcd1` (P1.1 + P1.2, identidade Git só local) + backup `AGILIZE_2026-11-25_003459` (262/262, restauração do histórico testada) | `git log` |
+| 2026-11-26 | **P1.3.5** aprovada (técnica) + commit | `85e5913` (40 arquivos; 168/168 testes em sequência; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos; regressão R4 × R5 refeita: 0 regressões). R5 **não** homologada visualmente. Backup `AGILIZE_2026-11-26_080642` (1830/1830; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-25 | **P1.3.4** aprovada (técnica) + commit | `86806c0` (27 arquivos; 141/141 testes; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos) + backup `AGILIZE_2026-11-25_225320` (1119/1119, com histórico Git; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-25 | **P1.3.3** aprovada + commit | `2fcefd4` (25 arquivos; 119/119 testes; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos) + backup `AGILIZE_2026-11-25_193509` (715/715, com histórico Git; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-25 | **P1.3.2 + P1.3.2a** aprovadas + commit | `7352d73` (68 arquivos; 93/93 testes; 563 vetores idênticos em Python/JScript/Photoshop; hooks, finais de linha e binários conferidos; PSDs intactos) + backup `AGILIZE_2026-11-25_185722` (541/541, com histórico Git e PNG de referência; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
@@ -26,10 +27,11 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 - **P0.3** — R4 aguardando **aprovação visual** do dono → depois exportar PNGs finais e registrar no `historico.md`.
 
 - **Encerramento P1.2 (2026-11-25)** — decisões de identidade aplicadas ao `marca.json` (fontes oficiais confirmadas; V3 = campanha; contraste 4,5:1 / 3:1 **aprovado e bloqueante**; metadados de origem preservados; neutros provisórios; CTA preferencial) · gerador 1.1.0 · **17/17 testes** · hooks versionados em `sistema\git-hooks` (`core.hooksPath`) e retestados · varredura de credenciais: 42 arquivos, 0 achados, nenhum > 1 MB · backups 96/96 e 182/182 íntegros.
-- **P1.3.5** — R4 reconstruída só com a arquitetura nova, **aguardando avaliação técnica e visual do dono e autorização do commit** (ver "Validação P1.3.5"). Nada da P1.3.5 foi commitado.
+- **P1.3.6** — executor profissional e recuperação segura, **aguardando aprovação do dono e autorização do commit** (ver "Validação P1.3.6"). Nada da P1.3.6 foi commitado.
+- **R5** (P1.3.5) — aprovada tecnicamente; **homologação visual pendente** (P-035).
 
 ## Próxima etapa (aguarda autorização)
-- **P1.3.6** — executor robusto. **Não iniciada**; aguarda autorização.
+- **P1.3.7** — montagem por slide + incremental. **Não iniciada**; aguarda autorização.
 
 ## Validação P1.2 (2026-11-24)
 - Git: `winget show Git.Git` → fornecedor The Git Development Community, instalador de github.com/git-for-windows, SHA-256 verificado pelo winget; instalado em `C:\Program Files\Git` (o instalador pediu elevação); assinatura Authenticode **válida** (CN=Johannes Schindelin). `git init -b main` local, sem remotos.
@@ -170,3 +172,29 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 - **QA técnico** (`qa_20261126-000652`): 0 textos abaixo do mínimo, 0 fora da margem, contraste MEDIDO no render com mediana acima do alvo em 40/40; menor corpo no celular (390 px) 13 px. Atenção (P1.4, P-036): "ESTRATÉGIA." pior 5% 2,33 (o anel de medição pega o texto vizinho e a luz) e "SEGUIDORES." negado 3,07 de mediana / 2,63 no pior caso (ênfase apagada de propósito, com risco laranja).
 - **Testes:** **168/168** — núcleo 41 · identidade 26 · adaptador 37 (+11: 3 sintéticos das operações novas e 8 reais no Photoshop, incluindo duas execuções idênticas) · composição 22 (teste 13 reformulado, D-064) · cena 16 (13 sintéticos + 3 reais com DUAS montagens da R4 idênticas pixel a pixel) · regressão 26; 563 vetores (núcleo inalterado). Achado pelos testes e corrigido: `recortar_em` igual ao documento inteiro fazia o Photoshop recusar 'Excluir' (defeito da P1.3.3, invisível em documentos de várias páginas).
 - **Restrições:** R3/R4 e PSDs intactos (`70fb63ca`, `0171db0a`, `df5b0bda`); identidade oficial inalterada; skills antigas intocadas; Illustrator não aberto; nada instalado; API travada; nenhum crédito; Cachurrasco intocado; nada publicado; nenhuma peça exportada para publicação (só prévias técnicas com faixa); P1.3.6 não iniciada; **sem commit**.
+
+## Validação P1.3.6 (2026-11-26) — executor profissional e recuperação segura
+- **Encerramento da P1.3.5:** 168/168 testes em sequência (uma suíte por vez no Photoshop); 563 vetores iguais no Python e no JScript; 40 arquivos revisados (sem credenciais, binários ou CRLF; hooks ativos); PSDs originais intactos (`70fb63ca`, `0171db0a`, `df5b0bda`); regressão R4 × R5 refeita: APROVADO, 0 regressões, as mesmas diferenças intencionais; R5 (`3b82027b`) **não** homologada visualmente. Commit `85e5913` (40 arquivos). Backup `AGILIZE_2026-11-26_080642` (1830/1830, 2,3 GB: histórico Git, ativos do projeto, PSD da R5, referências da regressão); restauração por clone testada.
+- **Incidente durante o encerramento (registrado):** uma rodada de testes interrompida deixou o laço vivo e duas suítes disputaram o Photoshop. Os processos de teste foram encerrados (o Photoshop não), os trabalhos em andamento terminaram e a rodada pré-commit foi refeita do zero. É exatamente o caso que a trava do executor impede.
+- **Executor** (`sistema\executar\`):
+  - estados explícitos (8), transições fechadas e registradas com id único;
+  - trava exclusiva por programa (pid + instante de início, pulso), com recuperação segura de trava abandonada e de execução órfã;
+  - sonda somente leitura do Photoshop (não abre o programa);
+  - disco e memória livres; limites de tempo; pulso do ES3 (sem resposta); cancelamento cooperativo entre operações;
+  - integridade dos ativos (estrutura + SHA-256) e dos resultados (PSD e JPEG);
+  - isolamento de incompletos em `.execucoes\<id>\incompletos\`;
+  - registro estruturado sem dados sensíveis;
+  - interface pronta para o Illustrator (sem integração).
+- **Adaptador:** 3º argumento opcional (pasta de controle): pulso, cancelamento, tempos por operação e falha simulada (só testes). `executar.py` separado em `gravar_trabalho` · `comando` · `interpretar` · `classificar`; sem controle, o comportamento é o da P1.3.5. O compositor (`produzir`) passa pelo executor.
+- **Achados corrigidos durante a P1.3.6:**
+  - erro de escape no ES3 novo (barra invertida), que o teste estático antigo não pegava → o teste do executor agora COMPILA o ES3 no JScript;
+  - a sonda classificava ProgID inexistente como erro genérico (o PowerShell embrulha a COMException) → usa o HRESULT interno;
+  - a recuperação de órfã acontecia depois da checagem de sobrescrita → a trava (com a recuperação) vem antes da validação;
+  - um cancelamento atendido antes da vigilância perceber virava 'falhou' → vale o motivo gravado no pedido.
+- **Tempos reais:**
+  - trabalho pequeno (400×500, 2 páginas) em ~18 s;
+  - do pedido de cancelamento à parada em ~1,7 s;
+  - recusa por trava ocupada ou ativo corrompido em 0,1 s, sem tocar no Photoshop;
+  - sonda em ~0,6 s.
+- **Testes:** nucleo 41 · identidade 26 · adaptador 37 · composição 22 · cena 16 · regressão 26 · executor 31 (22 sintéticos + 9 reais no Photoshop) = **199/199**, em sequência; inclui duas montagens completas da R5 pelo executor (267 operações, ~440 s cada, 20 verificações próprias, `concluido_tecnicamente`).
+- **Restrições:** R3/R4/R5 intactas; identidade oficial inalterada; skills antigas intocadas; Illustrator não aberto (a sonda nunca abre programas); nada instalado; API travada; nenhum crédito; Cachurrasco intocado; nada publicado; nenhuma peça exportada; P1.3.7 não iniciada; **P1.3.6 sem commit**.

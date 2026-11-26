@@ -27,8 +27,43 @@ PSA.executar = (function (N, P) {
         }
         return false;
     }
-    function executar(texto, hash_esperado, raiz, pasta_adaptador) {
-        var r = { "ok": false, "programa": "Photoshop " + app.version, "etapa": "inicio" }, prefs, antes, ativo, T, L, ctx = null, i, o, val, inicial = null;
+    // P1.3.6 - controle pelo EXECUTOR (opcional): pasta '<raiz>/.execucoes/<id>' recebida no 3o argumento.
+    // O ES3 so faz tres coisas nela: grava o pulso (etapa atual), olha se existe 'cancelar' e, so em teste, le
+    // 'simular_falha.txt' (prefixo de etapa em que deve falhar). Sem a pasta, o comportamento e o da P1.3.5.
+    function controle_abrir(dir, raiz) {
+        var c = { "dir": null, "seq": 0, "simular": null, "t0": new Date().getTime() }, f, a, b, s;
+        if (dir === null || typeof dir === "undefined" || String(dir) === "" || String(dir) === "undefined") { return c; }
+        f = new Folder(String(dir));
+        a = String(f.fsName).replace(/\\/g, "/").toLowerCase();
+        b = String(new Folder(raiz + "/.execucoes").fsName).replace(/\\/g, "/").toLowerCase() + "/";
+        if (a.indexOf(b) !== 0 || a.indexOf("..") >= 0 || a.substring(b.length).indexOf("/") >= 0 || !f.exists) {
+            throw E("VALOR_INVALIDO", "pasta de controle fora de .execucoes", { "motivo": "controle_invalido" });
+        }
+        c.dir = f.fsName;
+        s = new File(c.dir + "/simular_falha.txt");
+        if (s.exists) { s.encoding = "UTF-8"; if (s.open("r")) { c.simular = s.read().replace(/^\s+|\s+$/g, ""); s.close(); } }
+        return c;
+    }
+    function pulso(c, texto) {
+        var p;
+        if (c === null || c.dir === null) { return; }
+        c.seq++;
+        p = new File(c.dir + "/pulso.txt"); p.encoding = "UTF-8";
+        if (p.open("w")) { p.write(c.seq + "|" + new Date().getTime() + "|" + texto); p.close(); }
+    }
+    function etapa(c, r, nome) {
+        r.etapa = nome;
+        if (c === null || c.dir === null) { return; }
+        pulso(c, nome);
+        if (new File(c.dir + "/cancelar").exists) {
+            throw E("ERRO_EXTERNO", "execu\u00e7\u00e3o cancelada pelo executor", { "motivo": "cancelado", "etapa": nome });
+        }
+        if (c.simular !== null && c.simular !== "" && nome.indexOf(c.simular) === 0) {
+            throw E("ERRO_EXTERNO", "falha simulada pelo executor (teste)", { "motivo": "falha_simulada", "etapa": nome });
+        }
+    }
+    function executar(texto, hash_esperado, raiz, pasta_adaptador, dir_controle) {
+        var r = { "ok": false, "programa": "Photoshop " + app.version, "etapa": "inicio" }, prefs, antes, ativo, T, L, ctx = null, i, o, val, inicial = null, C = null, t1;
         prefs = { "reguas": app.preferences.rulerUnits, "tipo": app.preferences.typeUnits, "dialogos": app.displayDialogs, "aspas": app.preferences.smartQuotes };
         antes = abertos();
         ativo = app.documents.length > 0 ? app.activeDocument : null;
@@ -37,16 +72,18 @@ PSA.executar = (function (N, P) {
             app.displayDialogs = DialogModes.NO;
             app.preferences.rulerUnits = Units.PIXELS; app.preferences.typeUnits = TypeUnits.PIXELS;
             app.preferences.smartQuotes = false;                 // o texto fica exatamente como pedido (medido: o PS trocava ' por aspas curvas)
-            r.etapa = "integridade";
+            C = controle_abrir(dir_controle, raiz);
+            r.controlado = C.dir !== null;
+            etapa(C, r, "integridade");
             if (N.log.hash_curto(texto) !== hash_esperado) {
                 throw E("VALOR_INVALIDO", "o trabalho n\u00e3o \u00e9 o que o Python validou (hash diferente)", { "motivo": "hash_divergente" });
             }
-            r.etapa = "validacao_es3";
+            etapa(C, r, "validacao_es3");
             T = N.json.analisar(texto);
             L = P.validar.carregar_limites(pasta_adaptador);
             val = P.validar.validar(T, raiz, L);
             r.execucao = T.execucao; r.memoria_estimada_mb = val.memoria_estimada_mb;
-            r.etapa = "documento";
+            etapa(C, r, "documento");
             ctx = { "doc": null, "doc_id": null, "mapa": {}, "ordem": [], "escalas": {}, "parciais": [], "execucao": T.execucao,
                     "base": T.saida.pasta + "/" + T.saida.nome, "kf": 72 / T.documento.resolucao };
             ctx.doc = app.documents.add(T.documento.largura, T.documento.altura, T.documento.resolucao, "AGILIZE_" + T.saida.nome + "_" + T.execucao,
@@ -55,21 +92,25 @@ PSA.executar = (function (N, P) {
             ctx.doc_id = B.id_documento(ctx.doc);
             r.documento_id = ctx.doc_id;
             inicial = ctx.doc.layers.length === 1 && ctx.doc.layers[0].typename === "ArtLayer" && !ctx.doc.layers[0].isBackgroundLayer ? ctx.doc.layers[0] : null;
+            ctx.pulso = function (t) { etapa(C, r, t); };
+            r.tempos_ms = [];                                 // P1.3.6: duracao de cada operacao (rastreabilidade)
             for (i = 0; i < T.operacoes.length; i++) {
                 o = T.operacoes[i];
-                r.etapa = "operacao " + (i + 1) + " (" + o.op + " " + o.id + ")";
+                etapa(C, r, "operacao " + (i + 1) + " (" + o.op + " " + o.id + ")");
                 app.activeDocument = ctx.doc;
+                t1 = new Date().getTime();
                 P.elementos.OPERACOES[o.op](ctx, o);         // despacho por nome da lista fechada; nunca eval
+                r.tempos_ms.push([o.id, new Date().getTime() - t1]);
             }
             ctx.doc.selection.deselect();
             // a camada vazia que o Photoshop cria num documento transparente sai, se continuou vazia
             if (inicial !== null && ctx.doc.layers.length > 1 && B.caixa(inicial).largura === 0) { inicial.remove(); }
-            r.etapa = "inventario"; r.inventario = P.saida.inventario(ctx.doc);
+            etapa(C, r, "inventario"); r.inventario = P.saida.inventario(ctx.doc);
             r.escalas_de_imagem = ctx.escalas;
-            r.etapa = "psd"; P.saida.salvar_psd(ctx);
-            r.etapa = "previas"; P.saida.previas(ctx, T);
+            etapa(C, r, "psd"); P.saida.salvar_psd(ctx);
+            etapa(C, r, "previas"); P.saida.previas(ctx, T);
             r.etapa = "fechar"; fechar_da_execucao(ctx); ctx.doc_id = null;
-            r.etapa = "finalizar"; r.arquivos = P.saida.finalizar(ctx);
+            etapa(C, r, "finalizar"); r.arquivos = P.saida.finalizar(ctx);
             r.ok = true; r.etapa = "concluido";
         } catch (e) {
             r.erro = N.erros.normalizar(e);
@@ -89,6 +130,7 @@ PSA.executar = (function (N, P) {
         }
         try { if (ativo) { app.activeDocument = ativo; } } catch (e4) { r.documentos_preexistentes_intactos = false; }
         r.documentos_abertos_depois = app.documents.length;
+        if (C !== null) { r.duracao_ms = new Date().getTime() - C.t0; try { pulso(C, "fim " + (r.ok ? "ok" : "falha")); } catch (e5) { r.erro_pulso = true; } }
         return r;
     }
     return { executar: executar, MARCA_DOC: MARCA_DOC };

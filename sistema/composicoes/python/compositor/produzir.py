@@ -8,16 +8,26 @@ Classificação (nunca confundir):
     (PENDENCIAS/historico do projeto); o motor nunca aprova nem exporta para publicação.
 Tudo é compilado ANTES de chamar o Photoshop: um estilo ou conteúdo inválido não produz nenhuma peça.
 O registro '<nome>.entrega.json' é gravado por último, de forma atômica e sem sobrescrever."""
-import datetime, json, os
+import datetime, json, os, sys
 from . import carregar as C
 from . import compilar as K
 from . import texturas as TX
 from nucleo.erros import erro, NucleoErro
 
 
-def _executor():
-    from adaptador_photoshop import executar as EXE          # importado só na produção (compilar não precisa do Photoshop)
-    return EXE.executar
+def _executor(briefing):
+    """P1.3.6: cada peça passa pelo EXECUTOR central (trava do programa, limites de tempo, verificação, registro e
+    isolamento de incompletos). Importado só na produção (compilar não precisa do Photoshop)."""
+    caminho = os.path.join(C.RAIZ, "sistema", "executar", "python")
+    if caminho not in sys.path:
+        sys.path.insert(0, caminho)
+    from executor import executor as EX
+
+    def executar(trabalho, carimbo):
+        r = EX.executar(trabalho, "photoshop", {"marca": briefing.get("marca"), "projeto": briefing["saida"]["pasta"], "estilo": briefing.get("estilo"),
+                                                "briefing": briefing.get("id"), "formato": trabalho.get("id")}, carimbo)
+        return EX.como_manifesto(r)
+    return executar
 
 
 def produzir(briefing, pastas_estilos=None, carimbo=None, executar=None):
@@ -34,12 +44,12 @@ def produzir(briefing, pastas_estilos=None, carimbo=None, executar=None):
             caminho, _sha = TX.garantir_grao(os.path.join(C.RAIZ, os.path.dirname(tx["arquivo"])), tx["largura"], tx["altura"], tx["semente"], tx["desvio"])
             if os.path.normcase(caminho) != os.path.normcase(os.path.join(C.RAIZ, tx["arquivo"])):
                 raise erro("VALOR_INVALIDO", "textura gerada em lugar inesperado", {"esperado": tx["arquivo"], "gerado": caminho})
-    executar = executar or _executor()
+    executar = executar or _executor(briefing)
     pecas = []
     for formato, trabalho, rel in compilados:
         try:
             man, res = executar(trabalho, carimbo)
-            pecas.append({"formato": formato, "status": man["status"], "execucao": man["execucao"],
+            pecas.append({"formato": formato, "status": man["status"], "execucao": man["execucao"], "execucao_executor": man.get("execucao_executor"),
                           "arquivos_finais": man["arquivos_finais"], "erro": None if man["status"] == "ok" else (res.get("erro") or {}).get("codigo"),
                           "avisos": rel["avisos"], "variantes": rel["variantes"], "assinatura_trabalho": rel["assinatura_trabalho"]})
         except Exception as e:  # noqa: BLE001 — uma peça que falha não derruba o registro; a entrega fica 'incompleta'

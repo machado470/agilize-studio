@@ -1,5 +1,6 @@
 // Ponto de entrada do adaptador Photoshop (P1.3.3), chamado por executar_trabalho.ps1 via COM DoJavaScriptFile.
-// Argumentos: [0] caminho do trabalho RESOLVIDO (gravado pelo Python) - [1] hash FNV-1a calculado pelo Python.
+// Argumentos: [0] caminho do trabalho RESOLVIDO (gravado pelo Python) - [1] hash FNV-1a calculado pelo Python -
+// [2] (opcional, P1.3.6) pasta de controle do executor em '<raiz>/.execucoes/<id>' (pulso e cancelamento).
 // Seguranca: a raiz e os arquivos de codigo carregados saem da localizacao DESTE script (nunca dos argumentos ou
 // do trabalho); o trabalho e so dados (JSON), lido e analisado pelo NUCLEO.json - nada nele e executado.
 // A carga fica no nivel de cima porque $.evalFile dentro de funcao nao cria os nomes globais (medido no PS 22.5).
@@ -37,5 +38,5 @@ try {
     }
     texto = E.ler(E.args[0]);
     if (texto === null) { return NUCLEO.json.serializar({ "ok": false, "etapa": "leitura", "erro": { "codigo": "ARQUIVO_AUSENTE", "mensagem": "trabalho ilegivel", "contexto": {} } }); }
-    return NUCLEO.json.serializar(PSA.executar.executar(texto, String(E.args[1]), E.raiz.fsName, E.pasta.fsName));
+    return NUCLEO.json.serializar(PSA.executar.executar(texto, String(E.args[1]), E.raiz.fsName, E.pasta.fsName, E.args.length > 2 ? String(E.args[2]) : null));
 })(PSA_ENTRADA);

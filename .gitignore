@@ -43,6 +43,8 @@ testes/nucleo/resultados/
 testes/adaptador_photoshop/resultados/
 # composição (P1.3.4): entregas e peças técnicas de teste, regeneráveis
 testes/composicao/resultados/
+# executor (P1.3.6): pastas de execução (eventos, estado, registro, incompletos) e travas — operação local, arquivadas no backup
+.execucoes/
 
 # Credenciais e segredos — nunca (o hook pre-commit também barra conteúdo com cara de chave)
 # P1.2: "*token*" foi trocado por padrões específicos — ele escondia tokens.json e tabela-de-tokens.md (derivados da identidade)

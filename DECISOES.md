@@ -71,9 +71,15 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-062 | 2026-11-26 | Memória estimada por ÁREA ocupada (luz/efeito/imagem/máscara), mesma fórmula no Python e no ES3; limite de 1536 MB mantido | A fórmula antiga contava cada camada como o documento inteiro e recusava a R4 |
 | D-063 | 2026-11-26 | A reconstrução corrige o que a R4 violava nas regras aprovadas (números a 2,86:1; margem em 2 slides) e declara cada mudança no caso de regressão; tolerâncias não mudam | Nenhum estilo sobrescreve a marca; regressão honesta |
 | D-064 | 2026-11-26 | O teste 13 da P1.3.4 passa a conferir que os estilos de teste usam só operações/campos da P1.3.3 (o adaptador cresceu de propósito); núcleo, identidade e marcas seguem com diff vazio | Mesma propriedade, prova adequada |
+| D-065 | 2026-11-26 | Executor central em `sistema\executar\` (Python): 8 estados com transições fechadas; aprovação visual e publicação FORA dos estados (todo registro diz `pendente`/`bloqueada`) | Concluído tecnicamente ≠ aprovado |
+| D-066 | 2026-11-26 | Exclusão mútua por programa com arquivo-trava `O_EXCL` (pid + instante de início + pulso). Trava de quem está vivo nunca é tomada; abandonada é MOVIDA para `_travas\abandonadas`; dono vivo sem pulso ou órfã que não para = intervenção humana | Segurança antes de disponibilidade |
+| D-067 | 2026-11-26 | O executor nunca encerra o Photoshop: o cancelamento é cooperativo (arquivo `cancelar` lido pelo ES3 entre operações); se o programa não atender, só a ponte (processo do executor) é encerrada e a trava fica presa até uma pessoa liberar | Documentos do usuário podem estar abertos |
+| D-068 | 2026-11-26 | Todo final diferente de `concluido_tecnicamente` MOVE o que a execução criou para `.execucoes\<id>\incompletos` (pasta ignorada pelo Git); nova tentativa = novo id; a pasta de saída volta ao estado anterior | Nada incompleto passa por válido; evidência preservada |
+| D-069 | 2026-11-26 | Falha simulada só pela pasta de controle (`simular_falha.txt`, escrita apenas pela API de teste); o trabalho não tem campo para isso | Testes reais de falha sem abrir brecha no contrato |
 
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
 - PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
-- Avaliação técnica e visual da P1.3.5 e commit dela — PENDENCIAS P-035.
+- Homologação visual da R5 — PENDENCIAS P-035.
+- Aprovação da P1.3.6 e commit dela — PENDENCIAS P-039.
 - Regularização do software Adobe (ver PENDENCIAS P-004).
