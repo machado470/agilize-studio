@@ -1,0 +1,120 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "capa",
+ "descricao": "Abertura: título forte, subtítulo opcional e protagonista opcional.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 80,
+   "max_linhas": 4
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": false,
+   "max_caracteres": 120,
+   "max_linhas": 2
+  },
+  "imagem": {
+   "tipo": "imagem",
+   "obrigatorio": false
+  }
+ },
+ "variantes": {
+  "imagem-acima": {
+   "descricao": "protagonista no alto, título embaixo, alinhado à esquerda",
+   "zonas": {
+    "imagem": {
+     "x": 0.15,
+     "y": 0.12,
+     "largura": 0.7,
+     "altura": 0.42,
+     "alinhamento": "centro"
+    },
+    "titulo": {
+     "x": 0,
+     "y": 0.56,
+     "largura": 1,
+     "altura": 0.26,
+     "alinhamento": "esquerda"
+    },
+    "subtitulo": {
+     "x": 0,
+     "y": 0.83,
+     "largura": 1,
+     "altura": 0.07,
+     "alinhamento": "esquerda"
+    }
+   },
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ]
+  },
+  "lateral": {
+   "descricao": "protagonista à direita, título à esquerda",
+   "zonas": {
+    "imagem": {
+     "x": 0.52,
+     "y": 0.12,
+     "largura": 0.48,
+     "altura": 0.78,
+     "alinhamento": "centro"
+    },
+    "titulo": {
+     "x": 0,
+     "y": 0.3,
+     "largura": 0.5,
+     "altura": 0.4,
+     "alinhamento": "esquerda"
+    },
+    "subtitulo": {
+     "x": 0,
+     "y": 0.72,
+     "largura": 0.5,
+     "altura": 0.12,
+     "alinhamento": "esquerda"
+    }
+   },
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ]
+  },
+  "centralizada": {
+   "descricao": "só tipografia, centralizada (sem protagonista)",
+   "zonas": {
+    "titulo": {
+     "x": 0.04,
+     "y": 0.28,
+     "largura": 0.92,
+     "altura": 0.3,
+     "alinhamento": "centro"
+    },
+    "subtitulo": {
+     "x": 0.1,
+     "y": 0.62,
+     "largura": 0.8,
+     "altura": 0.1,
+     "alinhamento": "centro"
+    }
+   },
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ]
+  }
+ }
+}

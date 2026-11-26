@@ -41,6 +41,8 @@ testes/regressao/resultados/
 testes/nucleo/resultados/
 # adaptador Photoshop (P1.3.3): documentos e prévias de teste, temporários e regeneráveis
 testes/adaptador_photoshop/resultados/
+# composição (P1.3.4): entregas e peças técnicas de teste, regeneráveis
+testes/composicao/resultados/
 
 # Credenciais e segredos — nunca (o hook pre-commit também barra conteúdo com cara de chave)
 # P1.2: "*token*" foi trocado por padrões específicos — ele escondia tokens.json e tabela-de-tokens.md (derivados da identidade)

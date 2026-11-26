@@ -59,9 +59,15 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-050 | 2026-11-25 | Limites operacionais conservadores: lado 20000 px (PSD salva até 30000, medido), área 60 Mpx, 20 páginas, 72–600 ppi, memória estimada 1536 MB | Medição no PS 22.5.1 + máquina de 16 GB |
 | D-051 | 2026-11-25 | Gravação em `.parcial` e renomeação só no fim; documento da execução marcado (`info.instructions`) e fechado pelo `documentID`; preferências restauradas | Falha nunca gera arquivo final; documentos do usuário intocados |
 | D-052 | 2026-11-25 | Formas vetoriais (camadas de forma), imagens como objetos inteligentes e efeitos em camadas de pixels separadas; fonte ausente é erro, nunca substituição silenciosa | Editabilidade profissional; padrão visual ("efeitos em camadas separadas") |
+| D-053 | 2026-11-25 | Estilo = **configuração JSON** compilada em Python para o contrato do adaptador (P1.3.3); nenhum estilo tem código nem renderizador próprio | Estilo novo sem mudar adaptador nem núcleo |
+| D-054 | 2026-11-25 | Contratos separados: briefing (conteúdo), estilo (configuração), receita (composição com variantes), tokens (marca). Receita sem cor/fonte/tamanho; briefing sem coordenadas | Conteúdo muda sem mexer no estilo; estilo muda sem mexer no adaptador |
+| D-055 | 2026-11-25 | Fonte do estilo só por token da marca; tamanho, margem, linhas e contraste **aprovado** abaixo da marca → `REGRA_DA_MARCA_PROTEGIDA` (contraste só proposto = aviso) | Nenhum estilo sobrescreve regra obrigatória da marca |
+| D-056 | 2026-11-25 | Texto que não cabe é recusado (compilação + `caber` do adaptador), nunca reduzido abaixo do mínimo; imagem ausente: o estilo escolhe `omitir` ou `falhar` | Tratamento seguro e explícito |
+| D-057 | 2026-11-25 | Entrega: `saida_tecnica_concluida` só com todas as peças ok; qualquer falha → `incompleta`; `aprovada_para_publicacao` sempre false (aprovação é do dono, fora do motor) | Separar saída técnica de peça aprovada |
+| D-058 | 2026-11-25 | Estilos da P1.3.4 só fictícios e de teste (`testes\composicao\fixtures`); `sistema\estilos\` recebe o estilo da R4 na P1.3.5 | Escopo definido pelo dono |
 
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
 - PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
-- Aprovação da P1.3.3 e do commit dela — PENDENCIAS P-029.
+- Aprovação da P1.3.4 e do commit dela — PENDENCIAS P-032.
 - Regularização do software Adobe (ver PENDENCIAS P-004).

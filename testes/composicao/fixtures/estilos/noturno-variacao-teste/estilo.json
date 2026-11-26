@@ -1,0 +1,12 @@
+{
+ "esquema": "agilize-studio/estilo@1",
+ "id": "noturno-variacao-teste",
+ "herda": "noturno-teste",
+ "nome": "Variação do Noturno (FICTÍCIO): herda tudo, troca o destaque e a capa",
+ "paleta": {
+  "destaque": "{cor-menta-escura}"
+ },
+ "composicao": {
+  "capa": "imagem-acima"
+ }
+}

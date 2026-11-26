@@ -16,6 +16,7 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 | 2026-11-24 | P0.3 (montagem) | **R4** com os 5 ativos reais, QA automático e visual, 3 correções | `...\V3\V3_r4_seguidores-x-clientes.psd`, `qa_r4.txt`, prévias `previa_r4_*` |
 | 2026-11-24 | **P1.1** | raiz AGILIZE STUDIO, 56 pastas, 7 documentos permanentes, `.gitignore` planejado, pontos de extensão | esta pasta; ver seção "Validação P1.1" abaixo |
 | 2026-11-25 | Commit inicial | `e4bbcd1` (P1.1 + P1.2, identidade Git só local) + backup `AGILIZE_2026-11-25_003459` (262/262, restauração do histórico testada) | `git log` |
+| 2026-11-25 | **P1.3.3** aprovada + commit | `2fcefd4` (25 arquivos; 119/119 testes; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos) + backup `AGILIZE_2026-11-25_193509` (715/715, com histórico Git; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-25 | **P1.3.2 + P1.3.2a** aprovadas + commit | `7352d73` (68 arquivos; 93/93 testes; 563 vetores idênticos em Python/JScript/Photoshop; hooks, finais de linha e binários conferidos; PSDs intactos) + backup `AGILIZE_2026-11-25_185722` (541/541, com histórico Git e PNG de referência; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-25 | **P1.3.1** aprovada + commit | `60aad0a` (só arquivos da P1.3.1; 26/26 + 17/17; hooks e `.gitattributes` validados; PSDs intactos) + backup `AGILIZE_2026-11-25_070618` (381/381, com as PNG de referência; restauração por clone testada: 26/26 e 17/17) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-24 | **P1.2** | Git for Windows 2.56.1 (winget, origem oficial, assinatura válida); repositório **local** com hooks anti-publicação e anti-chave; `marca.json` v1 (camadas oficial/padrões/campanha/provisório/pendente); esquema multi-marca; gerador + validador; 15 testes; backup v2 incluindo a raiz | `sistema\identidade\`, `marcas\agilize\identidade\`, `testes\identidade\`; ver "Validação P1.2" |
@@ -24,10 +25,10 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 - **P0.3** — R4 aguardando **aprovação visual** do dono → depois exportar PNGs finais e registrar no `historico.md`.
 
 - **Encerramento P1.2 (2026-11-25)** — decisões de identidade aplicadas ao `marca.json` (fontes oficiais confirmadas; V3 = campanha; contraste 4,5:1 / 3:1 **aprovado e bloqueante**; metadados de origem preservados; neutros provisórios; CTA preferencial) · gerador 1.1.0 · **17/17 testes** · hooks versionados em `sistema\git-hooks` (`core.hooksPath`) e retestados · varredura de credenciais: 42 arquivos, 0 achados, nenhum > 1 MB · backups 96/96 e 182/182 íntegros.
-- **P1.3.3** — adaptador profissional do Photoshop concluído, **aguardando aprovação do dono e autorização do commit** (ver "Validação P1.3.3"). Nada da P1.3.3 foi commitado.
+- **P1.3.4** — motor de estilos criativos configuráveis concluído, **aguardando aprovação do dono e autorização do commit** (ver "Validação P1.3.4"). Nada da P1.3.4 foi commitado.
 
 ## Próxima etapa (aguarda autorização)
-- **P1.3.4** — estilo `v3-campanha-cobre` como dados (ver `docs\P1.3-PROPOSTA-MOTOR-PHOTOSHOP.md`). **Não iniciada**; aguarda autorização.
+- **P1.3.5** — composições + briefing da R4 (remontagem da R4 pelo motor, com o estilo `v3-campanha-cobre` em `sistema\estilos\`). **Não iniciada**; aguarda autorização.
 
 ## Validação P1.2 (2026-11-24)
 - Git: `winget show Git.Git` → fornecedor The Git Development Community, instalador de github.com/git-for-windows, SHA-256 verificado pelo winget; instalado em `C:\Program Files\Git` (o instalador pediu elevação); assinatura Authenticode **válida** (CN=Johannes Schindelin). `git init -b main` local, sem remotos.
@@ -129,3 +130,30 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
   - método de lista ES5 (`lastIndexOf`) acusado pelo verificador;
   - expectativas de teste erradas, minhas.
 - **Restrições:** PSDs da R3/R4 intactos (`70fb63ca`, `0171db0a`, `df5b0bda`); R4 não reconstruída; projetos antigos intocados; Illustrator não aberto; nada instalado; API travada; nenhum crédito; nada publicado; Cachurrasco intocado; skill idêntica ao backup (18/18); P1.3.4 não iniciada; **sem commit**. O Photoshop ficou aberto, com 0 documentos.
+
+## Validação P1.3.4 (2026-11-25) — motor de estilos criativos configuráveis
+- **Escopo redefinido pelo dono:** a proposta original da 1.3.4 ("v3-campanha-cobre como dados") virou um motor de estilos genérico. O estilo da R4 fica para a P1.3.5 e o segundo estilo profissional para a P1.3.9.
+- **Arquivos:**
+  - `sistema\composicoes\`: `contratos\{briefing,estilo,receita}.v1.json`, `receitas\{capa,problema,conteudo,metodo,beneficios,cta}.json`, `python\compositor\{carregar,compilar,produzir}.py` e `README.md`;
+  - `sistema\estilos\README.md`;
+  - `testes\composicao\`: `test_composicao.py`, `fixtures\estilos\{noturno-teste,editorial-teste,noturno-variacao-teste}`, `fixtures\briefings\{briefing-a,briefing-b}.json`;
+  - `.gitignore` (ativos de teste).
+  O **adaptador, o núcleo, a identidade e a regressão não foram alterados**; o teste 13 confere isso pelo `git diff`.
+- **Arquitetura:** briefing (conteúdo) + estilo (configuração) + receita (composição) + tokens (marca) → compositor Python puro e determinístico → trabalho do contrato da P1.3.3 → validação obrigatória do adaptador → Photoshop. Um estilo novo é um JSON; o adaptador não muda.
+- **Testes:** composição **22/22** (16 sintéticos + 6 **reais no Photoshop**). Anteriores: núcleo 41, identidade 26, regressão 26, adaptador 26 — **141 no total**.
+- **Demonstrado:**
+  - o mesmo conteúdo em dois estilos contrastantes (noturno: gradiente escuro, luz, título grande à esquerda, cartões; editorial: papel claro, centralizado, faixa, botão retangular), com prévias "alterado" pela comparação da regressão;
+  - o mesmo estilo com conteúdos diferentes, e variação por formato (quadrado 1200 e paisagem 1600×900);
+  - herança de estilo e recusa de ciclos;
+  - isolamento entre marcas: estilo de outra marca e token inexistente na AGILIZE;
+  - proteção das regras da marca: o mesmo estilo neutro passa na fictícia e é barrado na AGILIZE (margem 96, apoio ≥ 34 px, no máximo 2 linhas, contraste aprovado);
+  - recusa de estilos inválidos (12 casos) e de conteúdo incompatível ou que não cabe;
+  - imagem ausente (omitir ou falhar);
+  - determinismo: trabalho idêntico byte a byte e prévias "igual" entre duas produções;
+  - entrega `incompleta` quando qualquer peça falha (simulado e real), e `aprovada_para_publicacao` sempre false.
+- **Achados do QA durante a implementação:**
+  - a variação herdada do noturno (destaque mais escuro) cai abaixo do contraste 4,5:1 proposto pela marca fictícia — aviso, porque o mínimo é só proposto;
+  - na paisagem, o botão de 120 px e o título de 84 px não cabiam: recusados e resolvidos com `por_formato`, sem reduzir nada em silêncio;
+  - o alinhamento da variante impunha o título à esquerda num estilo centralizado → `alinhamento` opcional no estilo;
+  - o círculo decorativo virava elipse na paisagem (a caixa é fração da página) → diâmetro = menor lado da caixa (verificado no teste 12).
+- **Restrições:** R3/R4 intactas e não reconstruídas; identidade oficial inalterada; skills antigas intocadas; Illustrator não aberto; nada instalado; API travada; nenhum crédito; Cachurrasco intocado; nada publicado; P1.3.5 não iniciada; **sem commit**. O Photoshop ficou aberto, com 0 documentos.

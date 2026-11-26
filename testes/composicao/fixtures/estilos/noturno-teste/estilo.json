@@ -1,0 +1,184 @@
+{
+ "esquema": "agilize-studio/estilo@1",
+ "id": "noturno-teste",
+ "nome": "Noturno (FICTÍCIO, só para testes): fundo escuro em gradiente, luz, tipografia grande à esquerda, cartões",
+ "marcas": [
+  "ficticia-teste"
+ ],
+ "paleta": {
+  "fundo": "{cor-carvao}",
+  "fundo_2": "#0F2E28",
+  "texto": "{cor-osso}",
+  "texto_apoio": "#C8D2CF",
+  "destaque": "{cor-menta}",
+  "superficie": "#24302E",
+  "texto_na_superficie": "{cor-osso}",
+  "sombra": "#000000"
+ },
+ "fundo": {
+  "tipo": "gradiente",
+  "angulo": 120,
+  "luzes": [
+   {
+    "x": 0.55,
+    "y": -0.15,
+    "largura": 0.7,
+    "altura": 0.6,
+    "cor": "destaque",
+    "desfoque_px": 160,
+    "opacidade": 35
+   }
+  ]
+ },
+ "tipografia": {
+  "titulo": {
+   "fonte": "{fonte-titulo-ps-700}",
+   "tamanho_px": 96,
+   "papel_marca": "manchete",
+   "cor": "texto",
+   "maiusculas": true,
+   "entrelinha_fator": 1.05,
+   "rastreamento": -10
+  },
+  "subtitulo": {
+   "fonte": "{fonte-texto-ps-400}",
+   "tamanho_px": 34,
+   "papel_marca": "apoio",
+   "cor": "texto_apoio"
+  },
+  "texto": {
+   "fonte": "{fonte-texto-ps-400}",
+   "tamanho_px": 30,
+   "papel_marca": "apoio",
+   "cor": "texto_apoio",
+   "entrelinha_fator": 1.4
+  },
+  "item": {
+   "fonte": "{fonte-texto-ps-400}",
+   "tamanho_px": 30,
+   "papel_marca": "apoio",
+   "cor": "texto"
+  },
+  "cta": {
+   "fonte": "{fonte-titulo-ps-700}",
+   "tamanho_px": 34,
+   "papel_marca": "apoio",
+   "cor": "fundo"
+  },
+  "assinatura": {
+   "fonte": "{fonte-titulo-ps-700}",
+   "tamanho_px": 34,
+   "papel_marca": "assinatura",
+   "cor": "destaque",
+   "maiusculas": true,
+   "rastreamento": 80
+  }
+ },
+ "espacamento": {
+  "margem_px": 80,
+  "respiro_px": 28
+ },
+ "composicao": {
+  "capa": "lateral",
+  "problema": "texto-e-imagem",
+  "conteudo": "coluna",
+  "metodo": "lista",
+  "beneficios": "grade",
+  "cta": "esquerda"
+ },
+ "protagonista": {
+  "ajuste": "conter",
+  "ausente": "omitir",
+  "mascara": "nenhuma",
+  "sombra": {
+   "cor": "sombra",
+   "dx": 20,
+   "dy": 30,
+   "desfoque_px": 30,
+   "opacidade": 55
+  },
+  "brilho": {
+   "cor": "destaque",
+   "dx": 0,
+   "dy": 0,
+   "desfoque_px": 60,
+   "opacidade": 45
+  }
+ },
+ "decoracao": [
+  {
+   "tipo": "circulo",
+   "caixa": {
+    "x": 0.62,
+    "y": 0.62,
+    "largura": 0.38,
+    "altura": 0.38
+   },
+   "cor": "destaque",
+   "opacidade": 12
+  },
+  {
+   "tipo": "pontos",
+   "caixa": {
+    "x": 0.06,
+    "y": 0.9,
+    "largura": 0.3,
+    "altura": 0.06
+   },
+   "cor": "destaque",
+   "opacidade": 50,
+   "espaco_px": 28,
+   "raio_px": 3,
+   "tipos_de_pagina": [
+    "capa",
+    "cta"
+   ]
+  }
+ ],
+ "marca": {
+  "posicao": "topo_esquerda",
+  "paginas": "todas"
+ },
+ "cta": {
+  "forma": "retangulo_arredondado",
+  "raio_px": 60,
+  "cor_fundo": "destaque",
+  "altura_px": 120,
+  "largura_fator": 0.7,
+  "sombra": {
+   "cor": "sombra",
+   "dx": 0,
+   "dy": 18,
+   "desfoque_px": 24,
+   "opacidade": 50
+  }
+ },
+ "itens": {
+  "marcador": "circulo",
+  "cor_marcador": "destaque",
+  "cor_numero": "fundo",
+  "superficie": true,
+  "colunas_grade": 2
+ },
+ "por_formato": {
+  "paisagem": {
+   "tipografia": {
+    "titulo": {
+     "tamanho_px": 80
+    }
+   },
+   "cta": {
+    "altura_px": 96,
+    "raio_px": 48
+   }
+  }
+ },
+ "por_tipo": {
+  "cta": {
+   "fundo": {
+    "tipo": "solido",
+    "luzes": []
+   }
+  }
+ }
+}

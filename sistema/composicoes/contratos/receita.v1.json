@@ -1,0 +1,33 @@
+{
+ "$id": "agilize-studio/receita@1",
+ "_sobre": "Receita de composição de um tipo de página (P1.3.4): quais campos de conteúdo a página aceita e VARIANTES de disposição (zonas em frações da zona segura). A receita não define cor, fonte nem tamanho; o estilo escolhe a variante. 'marca' lista as posições da assinatura que não colidem com as zonas da variante.",
+ "type": "object",
+ "required": ["esquema", "id", "campos", "variantes"],
+ "additionalProperties": false,
+ "definitions": {
+  "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
+  "fracao": {"type": "number", "minimum": 0, "maximum": 1},
+  "campo": {"type": "object", "required": ["tipo", "obrigatorio"], "additionalProperties": false,
+            "properties": {"tipo": {"type": "string", "enum": ["texto", "lista", "imagem", "cta"]}, "obrigatorio": {"type": "boolean"},
+                           "max_caracteres": {"type": "integer", "minimum": 1, "maximum": 2000}, "max_linhas": {"type": "integer", "minimum": 1, "maximum": 20},
+                           "min_itens": {"type": "integer", "minimum": 1, "maximum": 12}, "max_itens": {"type": "integer", "minimum": 1, "maximum": 12}}},
+  "zona": {"type": "object", "required": ["x", "y", "largura", "altura"], "additionalProperties": false,
+           "properties": {"x": {"$ref": "#/definitions/fracao"}, "y": {"$ref": "#/definitions/fracao"},
+                          "largura": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "altura": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+                          "alinhamento": {"type": "string", "enum": ["esquerda", "centro", "direita"]},
+                          "disposicao": {"type": "string", "enum": ["lista", "grade"]}}}
+ },
+ "properties": {
+  "esquema": {"type": "string", "enum": ["agilize-studio/receita@1"]},
+  "id": {"type": "string", "enum": ["capa", "problema", "conteudo", "metodo", "beneficios", "cta"]},
+  "descricao": {"type": "string"},
+  "campos": {"type": "object", "minProperties": 1, "additionalProperties": false,
+             "properties": {"titulo": {"$ref": "#/definitions/campo"}, "subtitulo": {"$ref": "#/definitions/campo"}, "texto": {"$ref": "#/definitions/campo"},
+                            "itens": {"$ref": "#/definitions/campo"}, "cta": {"$ref": "#/definitions/campo"}, "imagem": {"$ref": "#/definitions/campo"}}},
+  "variantes": {"type": "object", "minProperties": 1,
+                "additionalProperties": {"type": "object", "required": ["zonas", "marca"], "additionalProperties": false,
+                                         "properties": {"descricao": {"type": "string"},
+                                                        "zonas": {"type": "object", "additionalProperties": {"$ref": "#/definitions/zona"}},
+                                                        "marca": {"type": "array", "items": {"type": "string", "enum": ["topo_esquerda", "topo_centro", "topo_direita", "base_esquerda", "base_centro", "base_direita"]}}}}}
+ }
+}

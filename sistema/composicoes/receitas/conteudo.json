@@ -1,0 +1,74 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "conteudo",
+ "descricao": "Desenvolvimento: título e texto corrido.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 90,
+   "max_linhas": 3
+  },
+  "texto": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 600
+  }
+ },
+ "variantes": {
+  "coluna": {
+   "descricao": "título e texto em coluna à esquerda",
+   "zonas": {
+    "titulo": {
+     "x": 0,
+     "y": 0.12,
+     "largura": 1,
+     "altura": 0.2,
+     "alinhamento": "esquerda"
+    },
+    "texto": {
+     "x": 0,
+     "y": 0.36,
+     "largura": 1,
+     "altura": 0.54,
+     "alinhamento": "esquerda"
+    }
+   },
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ]
+  },
+  "destaque-central": {
+   "descricao": "título e texto centralizados",
+   "zonas": {
+    "titulo": {
+     "x": 0.04,
+     "y": 0.14,
+     "largura": 0.92,
+     "altura": 0.26,
+     "alinhamento": "centro"
+    },
+    "texto": {
+     "x": 0.1,
+     "y": 0.44,
+     "largura": 0.8,
+     "altura": 0.44,
+     "alinhamento": "centro"
+    }
+   },
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ]
+  }
+ }
+}

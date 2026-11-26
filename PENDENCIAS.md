@@ -18,7 +18,10 @@ Prioridade: **P0** crítico · **P1** fundação · **P2** qualidade · **P3** a
 | P-022 | P2 | FP-1: margem de 16% da média global sobre o grão real — reavaliar com mais amostras ou após o grão fixo (P1.3.8) | C | — |
 | P-024 | P2 | ~~Resolvida na P1.3.2a (2026-11-25): papéis genéricos; marca fictícia e modelo geram tudo; AGILIZE byte a byte igual~~ — texto original: Gerador de identidade (`identidade.marca_compat`) usa nomes de cor da AGILIZE (`laranja`, `preto`) → `gerar.py marcas\_modelo-de-marca` falha (KeyError). Pré-existente da P1.2; corrigir quando uma 2ª marca for gerada | D autoriza · C | multi-marca |
 | P-025 | P1 | ~~Aprovar a P1.3.2a e o commit~~ ✅ 2026-11-25; commit `7352d73` + backup `AGILIZE_2026-11-25_185722` | — | — |
-| P-029 | P1 | **Aprovar a P1.3.3** (adaptador Photoshop) e autorizar o commit dela | D | P1.3.4 |
+| P-029 | P1 | ~~Aprovar a P1.3.3~~ ✅ 2026-11-25; commit `2fcefd4` + backup `AGILIZE_2026-11-25_193509` | — | — |
+| P-032 | P1 | **Aprovar a P1.3.4** (motor de estilos) e autorizar o commit dela | D | P1.3.5 |
+| P-033 | P2 | Compositor: altura de parágrafo estimada (não medida); linhas de título ajustadas uma a uma pelo `caber`; contraste conferido contra a cor do fundo, não contra luzes ou imagem; sem textura de ruído e sem contorno (o adaptador não tem essas operações). Reavaliar na P1.3.5 com a R4 | C | P1.3.5 |
+| P-034 | P2 | O estilo `v3-campanha-cobre` precisa de grão, vinheta e anéis em contorno (R4): decidir na P1.3.5 se o adaptador ganha operações novas ou se o estilo usa as atuais | D decide · C | P1.3.5 |
 | P-030 | P2 | Adaptador Illustrator (quando liberado): implementar as 10 operações do contrato e decidir a equivalência de `efeito`/`luz` (raster no PS) | D decide · C | P1.4 |
 | P-031 | P3 | Adaptador PS: estilos mistos no mesmo texto, máscara vetorial avulsa, recorte/efeito em grupo e medição real de memória ficaram fora (sem necessidade comprovada). Reavaliar na P1.3.5 (R4 a partir de dados) | C | P1.3.5 |
 | P-027 | P2 | Executor (P1.3.6) deve seguir `sistema\nucleo\CONTRATO-DE-SEGURANCA.md`: validar tudo no Python, recusar antes de abrir o programa e, no ES3, recalcular a geometria e comparar byte a byte. Também deve fixar os limites do programa (Photoshop 300.000 px por lado, conforme a documentação da Adobe; Illustrator a medir) | C | P1.3.6 |

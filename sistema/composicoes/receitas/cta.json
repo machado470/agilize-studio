@@ -1,0 +1,94 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "cta",
+ "descricao": "Chamada para ação: título, apoio opcional e botão.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 80,
+   "max_linhas": 3
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": false,
+   "max_caracteres": 120,
+   "max_linhas": 2
+  },
+  "cta": {
+   "tipo": "cta",
+   "obrigatorio": true,
+   "max_caracteres": 40
+  }
+ },
+ "variantes": {
+  "centro": {
+   "descricao": "tudo centralizado, botão largo",
+   "zonas": {
+    "titulo": {
+     "x": 0.04,
+     "y": 0.2,
+     "largura": 0.92,
+     "altura": 0.28,
+     "alinhamento": "centro"
+    },
+    "subtitulo": {
+     "x": 0.1,
+     "y": 0.5,
+     "largura": 0.8,
+     "altura": 0.1,
+     "alinhamento": "centro"
+    },
+    "cta": {
+     "x": 0.1,
+     "y": 0.66,
+     "largura": 0.8,
+     "altura": 0.18,
+     "alinhamento": "centro"
+    }
+   },
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ]
+  },
+  "esquerda": {
+   "descricao": "alinhado à esquerda, botão menor",
+   "zonas": {
+    "titulo": {
+     "x": 0,
+     "y": 0.24,
+     "largura": 0.92,
+     "altura": 0.28,
+     "alinhamento": "esquerda"
+    },
+    "subtitulo": {
+     "x": 0,
+     "y": 0.54,
+     "largura": 0.8,
+     "altura": 0.1,
+     "alinhamento": "esquerda"
+    },
+    "cta": {
+     "x": 0,
+     "y": 0.7,
+     "largura": 0.62,
+     "altura": 0.16,
+     "alinhamento": "esquerda"
+    }
+   },
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ]
+  }
+ }
+}

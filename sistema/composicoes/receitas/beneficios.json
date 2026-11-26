@@ -1,0 +1,78 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "beneficios",
+ "descricao": "Benefícios em lista ou grade.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 90,
+   "max_linhas": 2
+  },
+  "itens": {
+   "tipo": "lista",
+   "obrigatorio": true,
+   "min_itens": 2,
+   "max_itens": 6,
+   "max_caracteres": 80
+  }
+ },
+ "variantes": {
+  "grade": {
+   "descricao": "cartões em grade",
+   "zonas": {
+    "titulo": {
+     "x": 0,
+     "y": 0.12,
+     "largura": 1,
+     "altura": 0.18,
+     "alinhamento": "esquerda"
+    },
+    "itens": {
+     "x": 0,
+     "y": 0.34,
+     "largura": 1,
+     "altura": 0.56,
+     "alinhamento": "esquerda",
+     "disposicao": "grade"
+    }
+   },
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ]
+  },
+  "lista": {
+   "descricao": "lista com marcadores",
+   "zonas": {
+    "titulo": {
+     "x": 0.04,
+     "y": 0.12,
+     "largura": 0.92,
+     "altura": 0.18,
+     "alinhamento": "centro"
+    },
+    "itens": {
+     "x": 0.06,
+     "y": 0.34,
+     "largura": 0.88,
+     "altura": 0.56,
+     "alinhamento": "esquerda",
+     "disposicao": "lista"
+    }
+   },
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ]
+  }
+ }
+}

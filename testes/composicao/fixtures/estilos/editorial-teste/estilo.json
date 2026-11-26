@@ -1,0 +1,134 @@
+{
+ "esquema": "agilize-studio/estilo@1",
+ "id": "editorial-teste",
+ "nome": "Editorial (FICTÍCIO, só para testes): papel claro, centralizado, sem luz, faixa de cor, botão retangular",
+ "marcas": [
+  "ficticia-teste"
+ ],
+ "paleta": {
+  "fundo": "{cor-osso}",
+  "texto": "{cor-carvao}",
+  "texto_apoio": "#3A4148",
+  "destaque": "{cor-menta-escura}",
+  "superficie": "#FFFFFF",
+  "texto_na_superficie": "{cor-carvao}",
+  "sombra": "#9AA3A0"
+ },
+ "fundo": {
+  "tipo": "solido"
+ },
+ "tipografia": {
+  "titulo": {
+   "fonte": "{fonte-titulo-ps-700}",
+   "tamanho_px": 84,
+   "papel_marca": "manchete",
+   "cor": "texto",
+   "entrelinha_fator": 1.15
+  },
+  "subtitulo": {
+   "fonte": "{fonte-texto-ps-400}",
+   "tamanho_px": 30,
+   "papel_marca": "apoio",
+   "cor": "texto_apoio"
+  },
+  "texto": {
+   "fonte": "{fonte-texto-ps-400}",
+   "tamanho_px": 28,
+   "papel_marca": "apoio",
+   "cor": "texto_apoio",
+   "entrelinha_fator": 1.5
+  },
+  "item": {
+   "fonte": "{fonte-texto-ps-400}",
+   "tamanho_px": 28,
+   "papel_marca": "apoio",
+   "cor": "texto"
+  },
+  "cta": {
+   "fonte": "{fonte-texto-ps-400}",
+   "tamanho_px": 30,
+   "papel_marca": "apoio",
+   "cor": "fundo"
+  },
+  "assinatura": {
+   "fonte": "{fonte-titulo-ps-700}",
+   "tamanho_px": 32,
+   "papel_marca": "assinatura",
+   "cor": "texto"
+  }
+ },
+ "espacamento": {
+  "margem_px": 120,
+  "respiro_px": 36
+ },
+ "composicao": {
+  "capa": "imagem-acima",
+  "problema": "so-texto",
+  "conteudo": "destaque-central",
+  "metodo": "grade",
+  "beneficios": "lista",
+  "cta": "centro"
+ },
+ "protagonista": {
+  "ajuste": "conter",
+  "ausente": "omitir",
+  "mascara": "elipse"
+ },
+ "decoracao": [
+  {
+   "tipo": "faixa",
+   "caixa": {
+    "x": 0,
+    "y": 0,
+    "largura": 1,
+    "altura": 0.025
+   },
+   "cor": "destaque",
+   "opacidade": 100
+  },
+  {
+   "tipo": "circulo",
+   "caixa": {
+    "x": 0.78,
+    "y": 0.06,
+    "largura": 0.16,
+    "altura": 0.16
+   },
+   "cor": "destaque",
+   "opacidade": 25,
+   "tipos_de_pagina": [
+    "capa"
+   ]
+  }
+ ],
+ "marca": {
+  "posicao": "base_centro",
+  "paginas": "capa_e_cta"
+ },
+ "cta": {
+  "forma": "retangulo",
+  "cor_fundo": "texto",
+  "altura_px": 100,
+  "largura_fator": 0.6
+ },
+ "itens": {
+  "marcador": "quadrado",
+  "cor_marcador": "destaque",
+  "cor_numero": "superficie",
+  "superficie": false,
+  "colunas_grade": 2
+ },
+ "por_formato": {
+  "paisagem": {
+   "tipografia": {
+    "titulo": {
+     "tamanho_px": 72
+    }
+   },
+   "espacamento": {
+    "margem_px": 96
+   }
+  }
+ },
+ "alinhamento": "centro"
+}

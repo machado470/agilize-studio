@@ -1,0 +1,60 @@
+{
+ "esquema": "agilize-studio/briefing@1",
+ "id": "briefing-a",
+ "marca": {
+  "tokens": "testes/identidade/fixtures/marca-ficticia/identidade/gerados/tokens.json"
+ },
+ "estilo": "noturno-teste",
+ "formatos": [
+  "quadrado"
+ ],
+ "assinatura": "Fictícia",
+ "saida": {
+  "pasta": "testes/adaptador_photoshop/resultados/composicao/SUBSTITUIR",
+  "nome": "briefing-a"
+ },
+ "paginas": [
+  {
+   "tipo": "capa",
+   "titulo": "Mesmo\nconteúdo",
+   "subtitulo": "Estilos diferentes",
+   "imagem": "testes/composicao/resultados/ativos/protagonista.png"
+  },
+  {
+   "tipo": "problema",
+   "titulo": "O problema",
+   "texto": "Texto de apoio curto que apresenta a dor do cliente fictício."
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Desenvolvimento",
+   "texto": "Conteúdo corrido em poucas linhas para explicar a ideia central da peça de teste."
+  },
+  {
+   "tipo": "metodo",
+   "titulo": "Método",
+   "itens": [
+    "Entender",
+    "Planejar",
+    "Executar",
+    "Medir"
+   ]
+  },
+  {
+   "tipo": "beneficios",
+   "titulo": "Benefícios",
+   "itens": [
+    "Mais clareza",
+    "Menos retrabalho",
+    "Decisão rápida",
+    "Marca coerente"
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Vamos testar?",
+   "subtitulo": "Chamada fictícia",
+   "cta": "Quero testar"
+  }
+ ]
+}

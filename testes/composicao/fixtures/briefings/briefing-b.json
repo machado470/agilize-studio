@@ -1,0 +1,42 @@
+{
+ "esquema": "agilize-studio/briefing@1",
+ "id": "briefing-b",
+ "marca": {
+  "tokens": "testes/identidade/fixtures/marca-ficticia/identidade/gerados/tokens.json"
+ },
+ "estilo": "noturno-teste",
+ "formatos": [
+  "quadrado",
+  "paisagem"
+ ],
+ "assinatura": "Fictícia",
+ "saida": {
+  "pasta": "testes/adaptador_photoshop/resultados/composicao/SUBSTITUIR",
+  "nome": "briefing-b"
+ },
+ "paginas": [
+  {
+   "tipo": "capa",
+   "titulo": "Outro\nassunto"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Por quê",
+   "texto": "Outro conteúdo, mesmo estilo: nada no estilo precisa mudar."
+  },
+  {
+   "tipo": "beneficios",
+   "titulo": "Ganhos",
+   "itens": [
+    "Rapidez",
+    "Consistência",
+    "Controle"
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Fale conosco",
+   "cta": "Conversar"
+  }
+ ]
+}
