@@ -24,6 +24,11 @@ function js(v) {   // serializador JSON mínimo (ExtendScript ES3 não tem JSON)
 function px(u) { return u.as("px"); }
 function caixa(b, x0) { return [px(b[0]) - x0, px(b[1]), px(b[2]) - x0, px(b[3])]; }
 function tenta(f, padrao) { try { return f(); } catch (e) { return padrao; } }
+// P1.3.5: o adaptador nomeia cada camada "<id técnico> | <nome legível>" (ex.: "p01-pagina-01 | Slide 01"). O inventário
+// usa o nome LEGÍVEL (o id fica em 'id_tecnico'), para comparar páginas, grupos e objetos com PSDs feitos de outra forma.
+// Nomes sem esse padrão (R3/R4 e PSDs manuais) ficam exatamente como estão.
+function legivel(nome) { var m = /^p\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*-\d{2} \| ([\s\S]*)$/.exec(nome); return m ? m[1] : nome; }
+function tecnico(nome) { var m = /^(p\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*-\d{2}) \| /.exec(nome); return m ? m[1] : null; }
 
 var doc = null, abertoAqui = false;
 for (var d = 0; d < app.documents.length; d++) if (tenta(function () { return app.documents[d].fullName.fsName; }, "") == PSD.fsName) doc = app.documents[d];
@@ -39,9 +44,9 @@ for (var i = 0; i < conjuntos.length; i++) {
   function caminhoUnico(base) { if (!visto[base]) { visto[base] = 1; return base; } visto[base]++; return base + "#" + visto[base]; }
   function anda(c, pref) {
     for (var k = c.layers.length - 1; k >= 0; k--) {   // de baixo para cima
-      var l = c.layers[k], cam = caminhoUnico(pref + "/" + l.name);
+      var l = c.layers[k], cam = caminhoUnico(pref + "/" + legivel(l.name));
       if (l.typename == "LayerSet") {
-        objetos.push({ caminho: cam, nome: l.name, tipo: "grupo", visivel: l.visible, caixa: caixa(l.bounds, x0) });
+        objetos.push({ caminho: cam, nome: legivel(l.name), id_tecnico: tecnico(l.name), tipo: "grupo", visivel: l.visible, caixa: caixa(l.bounds, x0) });
         anda(l, cam); continue;
       }
       total++;
@@ -52,12 +57,12 @@ for (var i = 0; i < conjuntos.length; i++) {
           rastreamento: tenta(function () { return ti.tracking; }, null), alinhamento: tenta(function () { return String(ti.justification).replace("Justification.", ""); }, null),
           opacidade: l.opacity, visivel: l.visible, caixa: caixa(l.bounds, x0) });
       } else if (l.kind == LayerKind.SMARTOBJECT) {
-        objetos.push({ caminho: cam, nome: l.name, tipo: "objeto-inteligente", visivel: l.visible, caixa: caixa(l.bounds, x0) });
+        objetos.push({ caminho: cam, nome: legivel(l.name), id_tecnico: tecnico(l.name), tipo: "objeto-inteligente", visivel: l.visible, caixa: caixa(l.bounds, x0) });
       }
     }
   }
-  anda(g, g.name);
-  paginas.push({ id: g.name, indice: i, largura: LARG, altura: px(doc.height), camadas_total: total, textos: textos, objetos: objetos });
+  anda(g, legivel(g.name));
+  paginas.push({ id: legivel(g.name), indice: i, largura: LARG, altura: px(doc.height), camadas_total: total, textos: textos, objetos: objetos });
 }
 var inv = { esquema: "agilize-studio/inventario@1", programa: "photoshop", versao_programa: app.version, origem: PSD.fsName,
   documento: { largura: px(doc.width), altura: px(doc.height), resolucao: doc.resolution }, paginas: paginas };

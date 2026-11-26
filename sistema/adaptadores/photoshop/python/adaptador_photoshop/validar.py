@@ -22,20 +22,25 @@ CAMPOS = {   # permitidos por operação (além de op e id) — mesma lista fech
     "grupo": BASE + ["pai"],
     "texto": BASE + ["pai", "pagina", "texto", "fonte", "tamanho_px", "cor", "x", "y", "caixa", "alinhamento", "rastreamento",
                      "entrelinha_px", "caber", "opacidade", "modo_mistura", "papel_tipografico"],
-    "forma": BASE + ["pai", "pagina", "tipo", "retangulo", "raio_px", "pontos", "preenchimento", "opacidade", "modo_mistura"],
-    "imagem": BASE + ["pai", "pagina", "arquivo", "caixa", "ajuste", "ampliacao_max_pct", "opacidade", "modo_mistura"],
-    "mascara": BASE + ["alvo", "pagina", "tipo", "retangulo", "suavizar_px"],
+    "forma": BASE + ["pai", "pagina", "tipo", "retangulo", "raio_px", "pontos", "partes", "contorno_px", "preenchimento", "opacidade", "modo_mistura"],
+    "imagem": BASE + ["pai", "pagina", "arquivo", "caixa", "ajuste", "ampliacao_max_pct", "desfoque_px", "opacidade", "modo_mistura"],
+    "mascara": BASE + ["alvo", "pagina", "tipo", "retangulo", "suavizar_px", "inverter"],
     "recorte": BASE + ["alvo"],
     "efeito": BASE + ["alvo", "pagina", "tipo", "cor", "dx", "dy", "desfoque_px", "opacidade", "modo_mistura", "posicao", "recortar_em"],
-    "luz": BASE + ["pai", "pagina", "retangulo", "cor", "desfoque_px", "opacidade", "modo_mistura", "recortar_em"],
+    "luz": BASE + ["pai", "pagina", "retangulo", "forma", "raio_px", "cor", "desfoque_px", "opacidade", "modo_mistura", "recortar_em", "abaixo_de"],
     "transformar": BASE + ["alvo", "pagina", "escala_pct", "rotacao_graus", "mover_para", "dx", "dy"],
-    "alinhar": BASE + ["alvo", "pagina", "referencia", "horizontal", "vertical"],
+    "alinhar": BASE + ["alvo", "pagina", "referencia", "referencia_retangulo", "horizontal", "vertical"],
+    # P1.3.5
+    "encostar": BASE + ["alvo", "em", "espaco_px"],
+    "risco": BASE + ["alvo", "cor", "espessura_px", "folga_px", "opacidade"],
 }
 OBRIGATORIOS = {"grupo": [], "texto": ["texto", "fonte", "tamanho_px", "cor"], "forma": ["tipo", "preenchimento"],
                 "imagem": ["arquivo", "caixa"], "mascara": ["alvo", "tipo", "retangulo"], "recorte": ["alvo"],
                 "efeito": ["alvo", "tipo", "cor"], "luz": ["retangulo", "cor", "desfoque_px"], "transformar": ["alvo"],
-                "alinhar": ["alvo", "referencia"]}
-TIPOS = {"forma": ["retangulo", "retangulo_arredondado", "elipse", "poligono"], "mascara": ["retangulo", "elipse"], "efeito": ["sombra", "brilho"]}
+                "alinhar": ["alvo", "referencia"], "encostar": ["alvo", "em"], "risco": ["alvo", "cor", "espessura_px"]}
+TIPOS = {"forma": ["retangulo", "retangulo_arredondado", "elipse", "poligono", "composta"], "mascara": ["retangulo", "elipse"], "efeito": ["sombra", "brilho"]}
+TIPOS_PARTE = ["retangulo", "retangulo_arredondado", "elipse", "poligono"]
+PARTES_MAX = 12
 _CONTROLE = re.compile(r"[\x00-\x09\x0b-\x1f\x7f]")
 
 
@@ -70,13 +75,17 @@ def _caminho(rel, raizes, L, nome, saida=False):
 
 def _deslocar(o, dx):
     """coordenadas locais da página → absolutas no documento horizontal."""
-    for k in ("caixa", "retangulo", "recortar_em", "mover_para"):
+    for k in ("caixa", "retangulo", "recortar_em", "mover_para", "referencia_retangulo"):
         if k in o:
             o[k] = dict(o[k]); o[k]["x"] = o[k]["x"] + dx
     if "x" in o:
         o["x"] = o["x"] + dx
     if "pontos" in o:
         o["pontos"] = [{"x": p["x"] + dx, "y": p["y"]} for p in o["pontos"]]
+    if "partes" in o:
+        o["partes"] = [dict(p) for p in o["partes"]]
+        for p in o["partes"]:
+            _deslocar(p, dx)
 
 
 def validar(dados, carimbo):
@@ -113,9 +122,6 @@ def validar(dados, carimbo):
         prob.append("documento.largura não é múltiplo de paginas")
     if len(ops) > L["operacoes_max"]:
         prob.append("operacoes: %d acima de %d" % (len(ops), L["operacoes_max"]))
-    mb = LIM.memoria_estimada_mb(d, ops)
-    if mb > L["memoria_estimada_max_mb"]:
-        prob.append("memória estimada %.0f MB acima de %d MB" % (mb, L["memoria_estimada_max_mb"]))
     if prob:
         raise erro("FORA_DO_LIMITE", "trabalho fora dos limites operacionais", {"erros": prob})
     lp = d["largura"] // paginas
@@ -198,13 +204,42 @@ def validar(dados, carimbo):
                         p["cor"] = cores.normalizar_hex(p["cor"])
                     except erros.NucleoErro:
                         prob.append("%s: cor de gradiente inválida" % onde)
-            if o.get("tipo") == "poligono":
+            if o.get("tipo") == "composta":
+                # P1.3.5: várias partes SOMADAS numa única camada de forma (ícones): uma camada editável, sem pixels
+                partes = o.get("partes")
+                if not isinstance(partes, list) or not 1 <= len(partes) <= PARTES_MAX:
+                    prob.append("%s: 'composta' precisa de 'partes' (1..%d)" % (onde, PARTES_MAX))
+                    partes = []
+                for k in ("retangulo", "pontos", "raio_px", "contorno_px"):
+                    if k in o:
+                        prob.append("%s: '%s' não vale para 'composta' (vai em cada parte)" % (onde, k))
+                for j, p in enumerate(partes):
+                    op_ = "%s.partes[%d]" % (onde, j)
+                    if not isinstance(p, dict) or p.get("tipo") not in TIPOS_PARTE:
+                        prob.append("%s: tipo de parte inválido (use %s)" % (op_, TIPOS_PARTE)); continue
+                    extra_p = sorted(set(p) - {"tipo", "retangulo", "pontos", "raio_px"})
+                    if extra_p:
+                        prob.append("%s: campo(s) %s não pertencem a uma parte" % (op_, extra_p))
+                    if p["tipo"] == "poligono":
+                        if not isinstance(p.get("pontos"), list) or not 3 <= len(p["pontos"]) <= L["pontos_poligono_max"]:
+                            prob.append("%s: polígono precisa de 3..%d 'pontos'" % (op_, L["pontos_poligono_max"]))
+                    elif not isinstance(p.get("retangulo"), dict) or not p["retangulo"].get("largura", 0) > 0 or not p["retangulo"].get("altura", 0) > 0:
+                        prob.append("%s: '%s' precisa de 'retangulo' com largura e altura > 0" % (op_, p["tipo"]))
+            elif o.get("tipo") == "poligono":
                 if "pontos" not in o:
                     prob.append("%s: polígono precisa de 'pontos'" % onde)
                 elif len(o["pontos"]) > L["pontos_poligono_max"]:
                     prob.append("%s: pontos demais" % onde)
             elif "retangulo" not in o:
                 prob.append("%s: '%s' precisa de 'retangulo'" % (onde, o.get("tipo")))
+            if "partes" in o and o.get("tipo") != "composta":
+                prob.append("%s: 'partes' só vale para tipo 'composta'" % onde)
+            if "contorno_px" in o:
+                # contorno = anel interno da própria forma (subcaminho subtraído): continua vetorial e editável
+                if o.get("tipo") not in ("retangulo", "retangulo_arredondado", "elipse"):
+                    prob.append("%s: 'contorno_px' vale para retângulo, retângulo arredondado e elipse" % onde)
+                elif "retangulo" in o and not 0 < o["contorno_px"] < min(o["retangulo"]["largura"], o["retangulo"]["altura"]) / 2:
+                    prob.append("%s: 'contorno_px' precisa ser > 0 e menor que metade do menor lado" % onde)
         if op == "imagem":
             try:
                 c = _caminho(o["arquivo"], L["raizes_entrada"], L, onde + ".arquivo")
@@ -229,6 +264,27 @@ def validar(dados, carimbo):
                 prob.append("%s: referência '%s' exige 'pagina'" % (onde, o.get("referencia")))
             if o.get("referencia") == "zona_segura" and not res:
                 prob.append("%s: 'zona_segura' exige 'marca' (margem-segura)" % onde)
+            if (o.get("referencia") == "retangulo") != ("referencia_retangulo" in o):
+                prob.append("%s: 'referencia_retangulo' vai junto (e só junto) de referencia 'retangulo'" % onde)
+        if op == "luz":
+            if o.get("forma", "elipse") not in ("elipse", "retangulo", "retangulo_arredondado"):
+                prob.append("%s: forma da luz '%s' inválida (elipse, retangulo, retangulo_arredondado)" % (onde, o.get("forma")))
+            if "raio_px" in o and o.get("forma") != "retangulo_arredondado":
+                prob.append("%s: 'raio_px' só vale para forma 'retangulo_arredondado'" % onde)
+            if "abaixo_de" in o and (o["abaixo_de"] not in vistos or o["abaixo_de"] in grupos):
+                prob.append("%s: 'abaixo_de' precisa ser uma camada (não grupo) criada antes" % onde)
+        if op == "encostar":
+            if o.get("em") not in vistos:
+                prob.append("%s: 'em' ('%s') não foi criado antes" % (onde, o.get("em")))
+            if o.get("em") == o.get("alvo"):
+                prob.append("%s: um elemento não encosta em si mesmo" % onde)
+            if abs(o.get("espaco_px", 0)) > L["deslocamento_max_px"]:
+                prob.append("%s: espaco_px acima de %s px" % (onde, L["deslocamento_max_px"]))
+        if op == "risco":
+            if vistos.get(o.get("alvo")) != "texto":
+                prob.append("%s: 'risco' só vale para um texto criado antes" % onde)
+            if not 0 < o.get("espessura_px", 0) <= 200 or not 0 <= o.get("folga_px", 0) <= 200:
+                prob.append("%s: espessura_px (0..200] e folga_px [0..200]" % onde)
         if o.get("desfoque_px", 0) > L["desfoque_max_px"]:
             prob.append("%s: desfoque acima de %s px" % (onde, L["desfoque_max_px"]))
         for k in ("dx", "dy"):
@@ -246,12 +302,19 @@ def validar(dados, carimbo):
             ref = r.pop("referencia")
             if ref == "documento":
                 r["referencia_ret"] = geometria.retangulo(0, 0, d["largura"], d["altura"])
+            elif ref == "retangulo":
+                r["referencia_ret"] = r.pop("referencia_retangulo")
             else:
                 pag = grade.pagina(pg, lp, d["altura"])
                 r["referencia_ret"] = pag if ref == "pagina" else grade.area_util(pag, res.valor("margem-segura"))
         saida_ops.append(r)
     if prob:
         raise _falha("%d problema(s) nas operações" % len(prob), prob)
+    # 4b. memória estimada (por área, sobre as operações resolvidas; mesma fórmula do ES3)
+    mb = LIM.memoria_estimada_mb(d, saida_ops)
+    if mb > L["memoria_estimada_max_mb"]:
+        raise erro("FORA_DO_LIMITE", "trabalho fora dos limites operacionais",
+                   {"erros": ["memória estimada %.0f MB acima de %d MB" % (mb, L["memoria_estimada_max_mb"])]})
     # 6. saída (sobrescrita proibida: nenhum arquivo '<nome>.*' pode existir)
     pasta = _caminho(T["saida"]["pasta"], L["raizes_saida"], L, "saida.pasta", saida=True)
     nome = T["saida"]["nome"]

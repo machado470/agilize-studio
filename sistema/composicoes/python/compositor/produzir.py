@@ -11,6 +11,7 @@ O registro '<nome>.entrega.json' é gravado por último, de forma atômica e sem
 import datetime, json, os
 from . import carregar as C
 from . import compilar as K
+from . import texturas as TX
 from nucleo.erros import erro, NucleoErro
 
 
@@ -27,6 +28,12 @@ def produzir(briefing, pastas_estilos=None, carimbo=None, executar=None):
     if os.path.exists(registro):
         raise erro("VALOR_INVALIDO", "a entrega já existe (sobrescrita proibida)", {"arquivo": registro, "motivo": "sobrescrita"})
     compilados = [(f,) + K.compilar(briefing, f, pastas_estilos) for f in briefing["formatos"]]   # 1º tudo valida
+    # P1.3.5: texturas determinísticas que o estilo pede (grão): geradas se faltarem, conferidas se já existirem
+    for _, _, rel in compilados:
+        for tx in rel.get("texturas", []):
+            caminho, _sha = TX.garantir_grao(os.path.join(C.RAIZ, os.path.dirname(tx["arquivo"])), tx["largura"], tx["altura"], tx["semente"], tx["desvio"])
+            if os.path.normcase(caminho) != os.path.normcase(os.path.join(C.RAIZ, tx["arquivo"])):
+                raise erro("VALOR_INVALIDO", "textura gerada em lugar inesperado", {"esperado": tx["arquivo"], "gerado": caminho})
     executar = executar or _executor()
     pecas = []
     for formato, trabalho, rel in compilados:

@@ -1,0 +1,244 @@
+{
+ "id": "r4_x_r4-reconstruida",
+ "descricao": "P1.3.5: R4 original (referência técnica provisória) × R4 RECONSTRUÍDA só com a arquitetura nova (briefing + estilo agilize-campanha-cobre + receitas do projeto + compositor + adaptador). Cada diferença está declarada com o motivo; qualquer outra é regressão. Tolerâncias sem alteração.",
+ "referencia": "testes/regressao/referencias/agilize-seguidores-x-clientes/r4",
+ "candidato": "testes/regressao/resultados/candidatos/r4-reconstruida",
+ "esperadas": [
+  {
+   "pagina": "Slide 01",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "FUNDO",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 01",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "ANEIS",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 01",
+   "origem": "inventario",
+   "tipo": "objeto_adicionado",
+   "alvo": "GRAO",
+   "motivo": "grão DETERMINÍSTICO (textura fixa por semente, objeto inteligente) no lugar do ruído aleatório rasterizado da R4 — duas montagens iguais dão PSD igual"
+  },
+  {
+   "pagina": "Slide 02",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "FUNDO",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 02",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "ANEIS",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 02",
+   "origem": "inventario",
+   "tipo": "objeto_adicionado",
+   "alvo": "GRAO",
+   "motivo": "grão DETERMINÍSTICO (textura fixa por semente, objeto inteligente) no lugar do ruído aleatório rasterizado da R4 — duas montagens iguais dão PSD igual"
+  },
+  {
+   "pagina": "Slide 03",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "FUNDO",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 03",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "ANEIS",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 03",
+   "origem": "inventario",
+   "tipo": "objeto_adicionado",
+   "alvo": "GRAO",
+   "motivo": "grão DETERMINÍSTICO (textura fixa por semente, objeto inteligente) no lugar do ruído aleatório rasterizado da R4 — duas montagens iguais dão PSD igual"
+  },
+  {
+   "pagina": "Slide 04",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "FUNDO",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 04",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "ANEIS",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 04",
+   "origem": "inventario",
+   "tipo": "objeto_adicionado",
+   "alvo": "GRAO",
+   "motivo": "grão DETERMINÍSTICO (textura fixa por semente, objeto inteligente) no lugar do ruído aleatório rasterizado da R4 — duas montagens iguais dão PSD igual"
+  },
+  {
+   "pagina": "Slide 05",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "FUNDO",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 05",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "ANEIS",
+   "motivo": "anéis agora são VETORES editáveis (forma com contorno) com máscara de página; a R4 apagava os pixels fora do slide. A caixa do grupo inclui o vetor oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 05",
+   "origem": "inventario",
+   "tipo": "objeto_adicionado",
+   "alvo": "GRAO",
+   "motivo": "grão DETERMINÍSTICO (textura fixa por semente, objeto inteligente) no lugar do ruído aleatório rasterizado da R4 — duas montagens iguais dão PSD igual"
+  },
+  {
+   "pagina": "Slide 01",
+   "origem": "imagem",
+   "categorias": [
+    "composicao",
+    "posicao"
+   ],
+   "regiao": [
+    90,
+    1090,
+    900,
+    1262
+   ],
+   "motivo": "CLIENTES.: 2 px para a direita (dx −6 → −4). Na R4 a tinta começava em x = 94, dentro da margem segura de 96 px (regra da marca); agora começa em 96"
+  },
+  {
+   "pagina": "Slide 02",
+   "origem": "imagem",
+   "categorias": [
+    "composicao",
+    "posicao"
+   ],
+   "regiao": [
+    440,
+    570,
+    720,
+    650
+   ],
+   "motivo": "assinatura na tela centralizada pela caixa MEDIDA no Photoshop (texto + ponto vetorial): 1 px à esquerda da conta geométrica da R4"
+  },
+  {
+   "pagina": "Slide 02",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "TELA DO APP",
+   "motivo": "o brilho da tela agora é máscara de RECORTE na forma da tela (editável); a R4 apagava os pixels fora. A caixa do grupo inclui o brilho oculto; a imagem não muda"
+  },
+  {
+   "pagina": "Slide 02",
+   "origem": "inventario",
+   "tipo": "objeto_adicionado",
+   "alvo": "ICONE CURTIDA",
+   "motivo": "ícone agora é componente do estilo: grupo com UMA forma vetorial composta (2 círculos + triângulo somados); na R4 era uma camada de pixels sem grupo"
+  },
+  {
+   "pagina": "Slide 02",
+   "origem": "inventario",
+   "tipo": "objeto_adicionado",
+   "alvo": "ICONE",
+   "motivo": "ícones das notificações agora são componentes do estilo (grupo + forma vetorial composta ou glifo '?'); na R4 eram camadas soltas"
+  },
+  {
+   "pagina": "Slide 03",
+   "origem": "imagem",
+   "categorias": [
+    "composicao",
+    "cor"
+   ],
+   "regiao": [
+    405,
+    1215,
+    540,
+    1350
+   ],
+   "motivo": "rasterização sub-pixel da assinatura: mesma caixa de texto medida (0 px), ponto vetorial no lugar da seleção poligonal"
+  },
+  {
+   "pagina": "Slide 03",
+   "origem": "inventario",
+   "tipo": "objeto_posicao",
+   "alvo": "PROTAGONISTA PESSOA",
+   "motivo": "ecos (silhuetas) agora são objetos inteligentes com máscara de página; a caixa do grupo é medida até a borda do slide"
+  },
+  {
+   "pagina": "Slide 03",
+   "origem": "inventario",
+   "tipo": "objeto_adicionado",
+   "alvo": "SILHUETA",
+   "motivo": "ecos agora são OBJETOS INTELIGENTES com desfoque como filtro inteligente (editável e reversível); na R4 eram cópias rasterizadas"
+  },
+  {
+   "pagina": "Slide 04",
+   "origem": "imagem",
+   "categorias": [
+    "cor"
+   ],
+   "regiao": [
+    0,
+    540,
+    1080,
+    1350
+   ],
+   "motivo": "números das placas (01–05) de branco para #1F0A00: branco sobre #FF6B00 dá 2,86:1, abaixo do contraste mínimo APROVADO pelo dono em 2026-11-25 (apoio 4,5:1; nem a manchete 3:1 passaria). O motor recusa a cor da R4 (REGRA_DA_MARCA_PROTEGIDA)"
+  },
+  {
+   "pagina": "Slide 04",
+   "origem": "inventario",
+   "tipo": "tipografia_cor",
+   "alvo": "0",
+   "motivo": "números das placas: branco → #1F0A00 pelo contraste mínimo aprovado (2,86:1 → 6,68:1)"
+  },
+  {
+   "pagina": "Slide 05",
+   "origem": "inventario",
+   "tipo": "texto_posicao",
+   "alvo": "@_grupoagilize",
+   "motivo": "contato 16 px acima (linha de base 1262 → 1246): na R4 a tinta ia até y = 1270, dentro da margem segura inferior de 96 px (regra da marca, medido pelo QA da P1.3.5); agora termina em 1254"
+  },
+  {
+   "pagina": "Slide 05",
+   "origem": "imagem",
+   "categorias": [
+    "composicao",
+    "posicao"
+   ],
+   "regiao": [
+    400,
+    1225,
+    680,
+    1275
+   ],
+   "motivo": "contato 16 px acima, para respeitar a margem segura inferior (ver item de inventário)"
+  },
+  {
+   "pagina": "Slide 05",
+   "origem": "imagem",
+   "categorias": [
+    "global"
+   ],
+   "motivo": "só grão: grão fixo (novo) × grão aleatório (R4). Com desfoque maior a diferença some como ruído (raio 2/4/8 px: 0,86/0,48/0,28), o mesmo padrão do controle R4 × R4-pre-qa só de grão; nenhum bloco acusa mudança. É o falso positivo FP-1 previsto na calibração (tolerância NÃO alterada)"
+  }
+ ]
+}

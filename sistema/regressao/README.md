@@ -39,3 +39,7 @@ PNG de referência ficam fora do Git (`*.png`); `inventario.json` e `manifesto.j
 
 ## Reverter a P1.3.1
 Nada fora destas pastas foi alterado. Para desfazer: remover `sistema\regressao\`, `sistema\adaptadores\photoshop\regressao\`, `testes\regressao\`, `docs\P1.3.1-CALIBRACAO.md` e `.gitattributes`, e voltar o `.gitignore` (bloco "regressão"). Os PSDs originais não são tocados em nenhum momento.
+
+## P1.3.5
+- O extrator (`inventario_psd.jsx`) usa o **nome legível** das camadas do adaptador (`"<id técnico> | <nome>"` → `<nome>`) e guarda o id em `id_tecnico`. Assim, páginas, grupos e objetos casam com PSDs feitos de outra forma. Nomes sem esse padrão (R3/R4) não mudam.
+- Caso `testes\regressao\casos\r4_x_r4-reconstruida.json`: R4 × R4 reconstruída, com cada diferença declarada. O candidato fica em `testes\regressao\resultados\candidatos\r4-reconstruida\` (regenerável: `montar.py` + `extrair_referencia.ps1`). As tolerâncias não mudaram.

@@ -73,6 +73,13 @@ PSA.saida = (function (N, P) {
         return "pixels";
     }
     function tenta(f, padrao) { try { return f(); } catch (e) { return padrao; } }
+    // P1.3.5: quantos filtros inteligentes o objeto inteligente tem (desfoque nao destrutivo)
+    function filtros(d) {
+        var k = app.stringIDToTypeID("filterFX"), so = app.stringIDToTypeID("smartObject"), o;
+        if (d.hasKey(k)) { return d.getList(k).count; }
+        if (d.hasKey(so)) { o = d.getObjectValue(so); if (o.hasKey(k)) { return o.getList(k).count; } }
+        return 0;
+    }
     function item(doc, ly, pai, prof) {
         var lid = B.id_camada(doc, ly), d = B.descritor_camada(lid), r, t, so;
         r = { "nome": ly.name, "id": P.elementos.ler_nome(ly.name), "pai": pai, "profundidade": prof, "tipo": tipo_de(ly),
@@ -91,7 +98,8 @@ PSA.saida = (function (N, P) {
         }
         if (r.tipo === "objeto_inteligente") {
             so = P.elementos.tamanho_nativo({ "doc": doc }, ly);
-            r.objeto_inteligente = { "largura_nativa": so.largura, "altura_nativa": so.altura };
+            r.objeto_inteligente = { "largura_nativa": so.largura, "altura_nativa": so.altura,
+                                     "filtros_inteligentes": tenta(function () { return filtros(d); }, 0) };
         }
         return r;
     }

@@ -95,8 +95,8 @@ class A_EstaticosELimites(unittest.TestCase):
             m = re.search(r'"%s": \[([^\]]*)\]' % op, val_es3)
             es = set(re.findall(r'"(\w+)"', m.group(1)))
             py = set(campos) - {"pagina"}
-            if "referencia" in py:
-                py = (py - {"referencia"}) | {"referencia_ret"}
+            if "referencia" in py:                            # P1.3.5: 'referencia_retangulo' também chega resolvida em 'referencia_ret'
+                py = (py - {"referencia", "referencia_retangulo"}) | {"referencia_ret"}
             self.assertEqual(es, py, op)
 
     def test_04_limites_conservadores_e_tetos_iguais_nos_dois_lados(self):
@@ -128,8 +128,14 @@ class A_EstaticosELimites(unittest.TestCase):
         exe = shutil.which("cscript") or os.path.join(os.environ.get("WINDIR", "C:\\Windows"), "System32", "cscript.exe")
         if not os.path.exists(exe):
             self.skipTest("cscript indisponível")
-        casos = [({"largura": 2400, "altura": 1200}, [{"op": "luz"}, {"op": "imagem", "ajuste": "cobrir"}, {"op": "mascara"}, {"op": "texto"}]),
-                 ({"largura": 20000, "altura": 3000}, [{"op": "efeito"}] * 7), ({"largura": 1, "altura": 1}, [{"op": "grupo"}])]
+        # P1.3.5: fórmula por área. O JScript não tem 'File' (cscript): a imagem aqui é um caminho inexistente, que os dois
+        # lados contam como o documento inteiro (a leitura do cabeçalho PNG é conferida no teste 27).
+        R = lambda x, y, w, h: {"x": x, "y": y, "largura": w, "altura": h}
+        casos = [({"largura": 2400, "altura": 1200}, [{"op": "luz", "retangulo": R(100, -50, 700, 400), "desfoque_px": 40, "recortar_em": R(0, 0, 1200, 1200)},
+                                                       {"op": "imagem", "ajuste": "cobrir", "caixa": R(1300, 100, 500, 500), "arquivo": "Z:/nao/existe.png"},
+                                                       {"op": "mascara"}, {"op": "texto"}, {"op": "luz", "retangulo": R(-500, -500, 4000, 3000), "desfoque_px": 10}]),
+                 ({"largura": 20000, "altura": 3000}, [{"op": "efeito"}] * 7 + [{"op": "efeito", "recortar_em": R(0, 0, 1000, 3000)}]),
+                 ({"largura": 1, "altura": 1}, [{"op": "grupo"}])]
         d = tempfile.mkdtemp()
         try:
             with open(os.path.join(RAIZ, "sistema", "nucleo", "jsx", "ordem.txt"), encoding="ascii") as f:
@@ -201,7 +207,8 @@ class B_ValidacaoPython(_Base):
             self.falha(t, "FORA_DO_LIMITE", trecho)
         t = self.demo(); t["documento"].update(largura=7000, altura=7000, paginas=1)
         t["operacoes"] = [o for o in t["operacoes"] if not o["id"].startswith("p02")] + \
-            [{"op": "luz", "id": "p01-luz-%02d" % i, "retangulo": {"x": 0, "y": 0, "largura": 10, "altura": 10}, "cor": "#000000", "desfoque_px": 1} for i in range(2, 8)]
+            [{"op": "luz", "id": "p01-luz-%02d" % i, "retangulo": {"x": 0, "y": 0, "largura": 7000, "altura": 7000}, "cor": "#000000", "desfoque_px": 1} for i in range(2, 8)]
+        # (P1.3.5: a memória conta a ÁREA de cada camada; 6 luzes do tamanho do documento ainda passam do limite)
         self.falha(t, "FORA_DO_LIMITE", "memória")
         t = self.demo(); t["operacoes"] += [{"op": "grupo", "id": "p01-g-%02d" % (i % 100), "nome": str(i)} for i in range(401)]
         self.falha(t)
@@ -283,7 +290,9 @@ class B_ValidacaoPython(_Base):
         self.falha(t)                                            # sem marca, '{cor-...}' não resolve e o contrato recusa
         t = self.demo()
         t2 = VAL.validar(t, CARIMBO)[0]
-        self.assertEqual({o["op"] for o in t2["operacoes"]}, set(VAL.CAMPOS))   # a demonstração cobre as 10 operações
+        t3 = VAL.validar(apoio.trabalho_demo_p135(self.rel, "demo-p135", self.rel + "/objeto.png"), CARIMBO)[0]
+        cobertas = {o["op"] for o in t2["operacoes"]} | {o["op"] for o in t3["operacoes"]}
+        self.assertEqual(cobertas, set(VAL.CAMPOS))                # as duas demonstrações (P1.3.3 + P1.3.5) cobrem as 12 operações
 
 
 # ====================================================================== C · reais no Photoshop
@@ -368,7 +377,8 @@ class C_PhotoshopReal(unittest.TestCase):
             self.assertEqual(cam[i]["tipo"], "forma"); self.assertTrue(cam[i]["mascara_vetorial"])   # forma vetorial editável
         so = cam["p01-objeto-01"]
         self.assertEqual(so["tipo"], "objeto_inteligente")
-        self.assertEqual(so["objeto_inteligente"], {"largura_nativa": 600, "altura_nativa": 600})
+        self.assertEqual({k: so["objeto_inteligente"][k] for k in ("largura_nativa", "altura_nativa")}, {"largura_nativa": 600, "altura_nativa": 600})
+        self.assertEqual(so["objeto_inteligente"]["filtros_inteligentes"], 0)    # P1.3.5: sem desfoque, sem filtro
         self.assertLessEqual(so["caixa"]["largura"], 420 + 1)                     # 'conter' na caixa de 420, sem ampliar
         self.assertTrue(so["mascara_de_camada"])
         self.assertTrue(cam["p01-detalhe-01"]["recorte"])
@@ -478,6 +488,142 @@ class C_PhotoshopReal(unittest.TestCase):
         self.assertAlmostEqual(cam["p01-texto-01"]["texto"]["tamanho_px"], 50, delta=0.01)
         self.assertAlmostEqual(cam["p01-texto-02"]["texto"]["tamanho_px"], 30, delta=0.01)
         self.assertEqual(r["inventario"]["documento"]["resolucao"], 144)
+
+
+# ====================================================================== P1.3.5 · operações novas (sem Photoshop)
+class B2_OperacoesP135(_Base):
+    def p135(self, nome="demo-p135"):
+        return apoio.trabalho_demo_p135(self.rel, nome, self.rel + "/objeto.png")
+
+    def falha(self, t, codigo="CONFIG_INVALIDA", trecho=None):
+        c, ctx = cod(VAL.validar, t, CARIMBO)
+        self.assertEqual(c, codigo, ctx)
+        if trecho:
+            self.assertIn(trecho, json.dumps(ctx, ensure_ascii=False))
+
+    def op(self, t, oid):
+        return next(o for o in t["operacoes"] if o["id"] == oid)
+
+    def test_31_demonstracao_valida_e_resolvida(self):
+        r, rel = VAL.validar(self.p135(), CARIMBO)
+        ops = {o["id"]: o for o in r["operacoes"]}
+        self.assertEqual(ops["p01-alinhar-01"]["referencia_ret"]["x"], ops["p01-alinhar-01"]["referencia_ret"]["x"])
+        self.assertNotIn("referencia_retangulo", ops["p01-alinhar-01"])        # resolvido para o ES3
+        self.assertEqual(len(ops["p01-icone-01"]["partes"]), 3)
+        self.assertEqual(rel["avisos"], [])
+
+    def test_32_cabecalho_png_e_memoria_por_area(self):
+        self.assertEqual(LIM.tamanho_png(os.path.join(self.tmp, "objeto.png")), (64, 64))
+        self.assertIsNone(LIM.tamanho_png(os.path.join(self.tmp, "nao-existe.png")))
+        d = {"largura": 1000, "altura": 1000}
+        base = LIM.memoria_estimada_mb(d, [])
+        um = LIM.memoria_estimada_mb(d, [{"op": "luz", "retangulo": {"x": 0, "y": 0, "largura": 100, "altura": 100}, "desfoque_px": 0}])
+        self.assertAlmostEqual(um - base, 100 * 100 * 4 * 2 / 1048576)          # só a área da luz
+        recortada = LIM.memoria_estimada_mb(d, [{"op": "luz", "retangulo": {"x": -500, "y": -500, "largura": 3000, "altura": 3000}, "desfoque_px": 50,
+                                                 "recortar_em": {"x": 0, "y": 0, "largura": 200, "altura": 200}}])
+        self.assertAlmostEqual(recortada - base, 200 * 200 * 4 * 2 / 1048576)   # o recorte limita a área
+
+    def test_33_recusas_das_operacoes_novas(self):
+        casos = [
+            (lambda t: self.op(t, "p01-icone-01").pop("partes"), "partes"),
+            (lambda t: self.op(t, "p01-icone-01")["partes"].append({"tipo": "estrela", "retangulo": {"x": 0, "y": 0, "largura": 1, "altura": 1}}), "estrela"),
+            (lambda t: self.op(t, "p01-icone-01")["partes"][0].update(codigo="app.quit()"), "codigo"),
+            (lambda t: self.op(t, "p01-icone-01").update(contorno_px=3), "composta"),
+            (lambda t: self.op(t, "p01-anel-01").update(contorno_px=400), "metade"),
+            (lambda t: self.op(t, "p01-base-01").update(partes=[]), "partes"),
+            (lambda t: self.op(t, "p01-faixa-01").update(forma="estrela"), "estrela"),
+            (lambda t: self.op(t, "p01-faixa-01").update(raio_px=10), "raio_px"),
+            (lambda t: self.op(t, "p01-sombra-01").update(abaixo_de="p01-fundo-01"), "abaixo_de"),
+            (lambda t: self.op(t, "p01-sombra-01").update(abaixo_de="p01-zzz-01"), "abaixo_de"),
+            (lambda t: self.op(t, "p01-encostar-01").update(em="p01-zzz-01"), "'em'"),
+            (lambda t: self.op(t, "p01-encostar-01").update(em="p01-palavra-02"), "si mesmo"),
+            (lambda t: self.op(t, "p01-risco-01").update(alvo="p01-base-01"), "risco"),
+            (lambda t: self.op(t, "p01-risco-01").update(espessura_px=0), None),
+            (lambda t: self.op(t, "p01-alinhar-01").pop("referencia_retangulo"), "referencia_retangulo"),
+            (lambda t: self.op(t, "p01-vinheta-02").update(inverter="sim"), None),
+            (lambda t: self.op(t, "p01-objeto-01").update(desfoque_px=999), "desfoque"),
+        ]
+        for mexer, trecho in casos:
+            t = self.p135(); mexer(t)
+            c, ctx = cod(VAL.validar, t, CARIMBO)
+            self.assertIn(c, ("CONFIG_INVALIDA", "TIPO_INVALIDO", "VALOR_INVALIDO", "FORA_DO_LIMITE"), (trecho, c, ctx))
+            if trecho:
+                self.assertIn(trecho, json.dumps(ctx, ensure_ascii=False), ctx)
+
+
+# ====================================================================== P1.3.5 · REAIS no Photoshop
+@unittest.skipUnless(os.environ.get("AGILIZE_SEM_PHOTOSHOP") != "1" and apoio.photoshop_disponivel(), "Photoshop 22 indisponível por COM")
+class D_PhotoshopRealP135(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        os.makedirs(RESULTADOS, exist_ok=True)
+        cls.dir = tempfile.mkdtemp(prefix="p135_", dir=RESULTADOS)
+        cls.rel = REL_RESULTADOS + "/" + os.path.basename(cls.dir)
+        apoio.png(os.path.join(cls.dir, "objeto.png"), 600, 600)
+        cls.runs = {}
+        for nome in ("a", "b"):
+            os.makedirs(os.path.join(cls.dir, nome))
+            cls.runs[nome] = EXE.executar(apoio.trabalho_demo_p135(cls.rel + "/" + nome, "p135", cls.rel + "/objeto.png"), CARIMBO)
+        cls.inv = json.loads(_ler(os.path.join(cls.dir, "a", "p135.inventario.json")))
+        cls.cam = {c["id"]: c for c in cls.inv["camadas"]}
+        cls.ordem = [c["id"] for c in cls.inv["camadas"]]
+        from PIL import Image
+        cls.img = Image.open(os.path.join(cls.dir, "a", "p135.previa.jpg")).convert("RGB")
+
+    def test_40_execucao_ok(self):
+        for nome in ("a", "b"):
+            m, r = self.runs[nome]
+            self.assertEqual(m["status"], "ok", r.get("erro"))
+            self.assertEqual(m["parciais"], [])
+
+    def test_41_forma_composta_e_uma_unica_camada_vetorial(self):
+        c = self.cam["p01-icone-01"]
+        self.assertEqual(c["tipo"], "forma"); self.assertTrue(c["mascara_vetorial"])
+        self.assertAlmostEqual(c["caixa"]["x"], 120, delta=1); self.assertAlmostEqual(c["caixa"]["largura"], 180, delta=1)   # partes SOMADAS
+        self.assertAlmostEqual(c["caixa"]["altura"], 200, delta=1)
+
+    def test_42_contorno_e_anel_vetorial_vazado(self):
+        c = self.cam["p01-anel-01"]
+        self.assertEqual(c["tipo"], "forma"); self.assertTrue(c["mascara_vetorial"])
+        W = self.img.size[0]
+        centro, anel = self.img.getpixel((W // 2, W // 2)), self.img.getpixel((W // 2 - 297, W // 2))
+        self.assertGreater(sum(anel), sum(centro) + 60)                          # o miolo é vazado: aparece o fundo
+
+    def test_43_mascara_invertida_vinheta(self):
+        self.assertTrue(self.cam["p01-vinheta-01"]["mascara_de_camada"])
+        W = self.img.size[0]
+        canto, meio = self.img.getpixel((20, W // 2)), self.img.getpixel((W // 2 - 150, W // 2 + 150))
+        self.assertLess(sum(canto), sum(meio))                                   # escurece fora, preserva dentro
+
+    def test_44_desfoque_e_filtro_inteligente(self):
+        so = self.cam["p01-objeto-01"]
+        self.assertEqual(so["tipo"], "objeto_inteligente")
+        self.assertGreaterEqual(so["objeto_inteligente"]["filtros_inteligentes"], 1)
+
+    def test_45_luz_retangular_abaixo_do_alvo(self):
+        self.assertEqual(self.ordem.index("p01-sombra-01"), self.ordem.index("p01-objeto-01") + 1)
+        self.assertEqual(self.cam["p01-sombra-01"]["tipo"], "pixels")
+
+    def test_46_encostar_e_risco_medidos(self):
+        a, b = self.cam["p01-palavra-01"]["caixa"], self.cam["p01-palavra-02"]["caixa"]
+        self.assertAlmostEqual(b["y"], a["y"], delta=1)                          # mesma linha (topo das maiúsculas; o Q tem cauda)
+        self.assertTrue(20 <= b["x"] - (a["x"] + a["largura"]) <= 40)             # origem encostada a 28 px da tinta anterior
+        n, r = self.cam["p01-negado-01"]["caixa"], self.cam["p01-risco-01"]["caixa"]
+        self.assertEqual(self.cam["p01-risco-01"]["tipo"], "forma")
+        self.assertAlmostEqual(r["y"] + r["altura"] / 2, n["y"] + n["altura"] / 2, delta=1)
+        self.assertAlmostEqual(r["largura"], n["largura"] + 16, delta=1)
+        self.assertEqual(self.ordem.index("p01-risco-01") + 1, self.ordem.index("p01-negado-01"))   # logo acima do texto
+        self.assertAlmostEqual(n["x"] + n["largura"] / 2, self.img.size[0] / 2, delta=1)            # alinhado ao retângulo
+
+    def test_47_repetivel_entre_execucoes(self):
+        ia = json.loads(_ler(os.path.join(self.dir, "a", "p135.inventario.json")))
+        ib = json.loads(_ler(os.path.join(self.dir, "b", "p135.inventario.json")))
+        tira = lambda inv: [{k: v for k, v in c.items() if k != "layer_id"} for c in inv["camadas"]]
+        self.assertEqual(tira(ia), tira(ib))
+        from PIL import Image, ImageChops
+        a = Image.open(os.path.join(self.dir, "a", "p135.previa.jpg")).convert("RGB")
+        b = Image.open(os.path.join(self.dir, "b", "p135.previa.jpg")).convert("RGB")
+        self.assertIsNone(ImageChops.difference(a, b).getbbox())                 # prévias idênticas pixel a pixel
 
 
 if __name__ == "__main__":

@@ -65,9 +65,15 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-056 | 2026-11-25 | Texto que não cabe é recusado (compilação + `caber` do adaptador), nunca reduzido abaixo do mínimo; imagem ausente: o estilo escolhe `omitir` ou `falhar` | Tratamento seguro e explícito |
 | D-057 | 2026-11-25 | Entrega: `saida_tecnica_concluida` só com todas as peças ok; qualquer falha → `incompleta`; `aprovada_para_publicacao` sempre false (aprovação é do dono, fora do motor) | Separar saída técnica de peça aprovada |
 | D-058 | 2026-11-25 | Estilos da P1.3.4 só fictícios e de teste (`testes\composicao\fixtures`); `sistema\estilos\` recebe o estilo da R4 na P1.3.5 | Escopo definido pelo dono |
+| D-059 | 2026-11-26 | Composição precisa = **cena** em variante de receita do PROJETO (px num formato-base) + **componentes** do estilo (camadas com coordenadas lineares `[cw, ch, px, cs]`, sem código, ciclo recusado). As receitas genéricas não recebem variante da campanha | Comportamento particular fica na configuração, nunca no motor |
+| D-060 | 2026-11-26 | Operações novas do adaptador só as comprovadas pela R4 e genéricas: forma composta, contorno, luz retangular/arredondada + `abaixo_de`, máscara invertida, desfoque como filtro inteligente, `encostar`, `risco`, alinhar a retângulo | Reaproveitar o que existe; editabilidade |
+| D-061 | 2026-11-26 | Grão = textura PNG **RGB** gerada por semente (xorshift64* + Box–Muller), conferida por SHA-256, não versionada; nunca 'Adicionar ruído' | Montagens repetíveis pixel a pixel; PNG em cinza clareava o fundo ~13% |
+| D-062 | 2026-11-26 | Memória estimada por ÁREA ocupada (luz/efeito/imagem/máscara), mesma fórmula no Python e no ES3; limite de 1536 MB mantido | A fórmula antiga contava cada camada como o documento inteiro e recusava a R4 |
+| D-063 | 2026-11-26 | A reconstrução corrige o que a R4 violava nas regras aprovadas (números a 2,86:1; margem em 2 slides) e declara cada mudança no caso de regressão; tolerâncias não mudam | Nenhum estilo sobrescreve a marca; regressão honesta |
+| D-064 | 2026-11-26 | O teste 13 da P1.3.4 passa a conferir que os estilos de teste usam só operações/campos da P1.3.3 (o adaptador cresceu de propósito); núcleo, identidade e marcas seguem com diff vazio | Mesma propriedade, prova adequada |
 
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
 - PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
-- Aprovação da P1.3.4 e do commit dela — PENDENCIAS P-032.
+- Avaliação técnica e visual da P1.3.5 e commit dela — PENDENCIAS P-035.
 - Regularização do software Adobe (ver PENDENCIAS P-004).

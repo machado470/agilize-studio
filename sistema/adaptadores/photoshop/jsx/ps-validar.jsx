@@ -13,15 +13,18 @@ PSA.validar = (function (N, P) {
     var CAMPOS = {
         "grupo": ["nome", "pai"],
         "texto": ["nome", "pai", "texto", "fonte", "tamanho_px", "cor", "x", "y", "caixa", "alinhamento", "rastreamento", "entrelinha_px", "caber", "opacidade", "modo_mistura", "papel_tipografico"],
-        "forma": ["nome", "pai", "tipo", "retangulo", "raio_px", "pontos", "preenchimento", "opacidade", "modo_mistura"],
-        "imagem": ["nome", "pai", "arquivo", "caixa", "ajuste", "ampliacao_max_pct", "opacidade", "modo_mistura"],
-        "mascara": ["nome", "alvo", "tipo", "retangulo", "suavizar_px"],
+        "forma": ["nome", "pai", "tipo", "retangulo", "raio_px", "pontos", "partes", "contorno_px", "preenchimento", "opacidade", "modo_mistura"],
+        "imagem": ["nome", "pai", "arquivo", "caixa", "ajuste", "ampliacao_max_pct", "desfoque_px", "opacidade", "modo_mistura"],
+        "mascara": ["nome", "alvo", "tipo", "retangulo", "suavizar_px", "inverter"],
         "recorte": ["nome", "alvo"],
         "efeito": ["nome", "alvo", "tipo", "cor", "dx", "dy", "desfoque_px", "opacidade", "modo_mistura", "posicao", "recortar_em"],
-        "luz": ["nome", "pai", "retangulo", "cor", "desfoque_px", "opacidade", "modo_mistura", "recortar_em"],
+        "luz": ["nome", "pai", "retangulo", "forma", "raio_px", "cor", "desfoque_px", "opacidade", "modo_mistura", "recortar_em", "abaixo_de"],
         "transformar": ["nome", "alvo", "escala_pct", "rotacao_graus", "mover_para", "dx", "dy"],
-        "alinhar": ["nome", "alvo", "referencia_ret", "horizontal", "vertical"]
+        "alinhar": ["nome", "alvo", "referencia_ret", "horizontal", "vertical"],
+        "encostar": ["nome", "alvo", "em", "espaco_px"],
+        "risco": ["nome", "alvo", "cor", "espessura_px", "folga_px", "opacidade"]
     };
+    var PARTES_MAX = 12;
     function lim(L, k) { return N.base.tem(TETO, k) ? Math.min(L[k], TETO[k]) : L[k]; }
     function carregar_limites(pasta_adaptador) {
         var L = N.json.analisar(B.ler_texto(pasta_adaptador + "/limites.json"));
@@ -30,15 +33,42 @@ PSA.validar = (function (N, P) {
                                 "imagem_bytes_max", "imagem_extensoes", "raizes_saida", "raizes_entrada", "protegidas"]);
         return L;
     }
-    // mesma formula do Python (adaptador_photoshop.limites.memoria_estimada_mb): camadas de pixels x RGBA x 2 (historico)
+    // mesma formula do Python (adaptador_photoshop.limites.memoria_estimada_mb, P1.3.5): por AREA ocupada, x 2 (historico)
+    function inter(a, b) { return Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1])); }
+    function r4(r) { return [r.x, r.y, r.x + r.largura, r.y + r.altura]; }
+    // largura x altura do cabecalho IHDR de um PNG (leitura binaria de 24 bytes); null para outro formato
+    function tamanho_png(caminho) {
+        var f, s, i, b = [];
+        try {
+            f = new File(caminho);
+            f.encoding = "BINARY";
+            if (!f.open("r")) { return null; }
+            s = f.read(24); f.close();
+        } catch (e) { return null; }
+        if (s.length !== 24) { return null; }
+        for (i = 0; i < 24; i++) { b.push(s.charCodeAt(i) & 255); }
+        if (b[0] !== 137 || b[1] !== 80 || b[2] !== 78 || b[3] !== 71 || b[12] !== 73 || b[13] !== 72 || b[14] !== 68 || b[15] !== 82) { return null; }
+        return [((b[16] * 256 + b[17]) * 256 + b[18]) * 256 + b[19], ((b[20] * 256 + b[21]) * 256 + b[22]) * 256 + b[23]];
+    }
     function memoria_estimada_mb(doc, ops) {
-        var n_px = 0, n_masc = 0, i, t;
+        var D = [0, 0, doc.largura, doc.altura], ad = doc.largura * doc.altura, px = ad, masc = 0, i, o, t, r, b, a, n;
         for (i = 0; i < ops.length; i++) {
-            t = ops[i].op;
-            if (t === "luz" || t === "efeito" || t === "imagem") { n_px++; }
-            if (t === "mascara" || (t === "imagem" && op_(ops[i], "ajuste", "conter") === "cobrir")) { n_masc++; }
+            o = ops[i]; t = o.op;
+            if (t === "luz") {
+                r = r4(o.retangulo); b = 3 * op_(o, "desfoque_px", 0);
+                r = [r[0] - b, r[1] - b, r[2] + b, r[3] + b];
+                a = op_(o, "recortar_em", null) !== null ? inter(r, r4(o.recortar_em)) : inter(r, D);
+                px += Math.min(a, inter(r, D));
+            } else if (t === "efeito") {
+                px += op_(o, "recortar_em", null) !== null ? inter(r4(o.recortar_em), D) : ad;
+            } else if (t === "imagem") {
+                px += inter(r4(o.caixa), D);
+                n = tamanho_png(o.arquivo);
+                px += n ? Math.min(n[0] * n[1], ad * 4) : ad;
+            }
+            if (t === "mascara" || (t === "imagem" && op_(o, "ajuste", "conter") === "cobrir")) { masc += ad; }
         }
-        return doc.largura * doc.altura * (4 * (1 + n_px) + n_masc) * 2 / 1048576;
+        return (4 * px + masc) * 2 / 1048576;
     }
     function caminho_normal(s) { return String(s).replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase(); }
     function absoluta(raiz, rel) {
@@ -128,9 +158,24 @@ PSA.validar = (function (N, P) {
                 if (!N.base.contem(L.imagem_extensoes, ext)) { throw E("VALOR_INVALIDO", "extens\u00e3o n\u00e3o permitida: " + ext, { "id": o.id }); }
                 if (fi.length > L.imagem_bytes_max) { throw E("FORA_DO_LIMITE", "imagem grande demais", { "id": o.id, "bytes": fi.length }); }
             }
+            if (o.op === "forma" && o.tipo === "composta") {
+                V.lista(o.partes, o.id + ".partes", 1);
+                if (o.partes.length > PARTES_MAX) { throw E("FORA_DO_LIMITE", "partes demais", { "id": o.id }); }
+                for (k = 0; k < o.partes.length; k++) { V.um_de(o.partes[k].tipo, o.id + ".partes.tipo", ["retangulo", "retangulo_arredondado", "elipse", "poligono"]); }
+            }
+            if (op_(o, "contorno_px", null) !== null) { V.numero(o.contorno_px, o.id + ".contorno_px", 0.01, 500); }
+            if (o.op === "luz") { V.um_de(op_(o, "forma", "elipse"), o.id + ".forma", ["elipse", "retangulo", "retangulo_arredondado"]); }
+            if (op_(o, "abaixo_de", null) !== null && (!N.base.tem(vistos, o.abaixo_de) || N.base.tem(grupos, o.abaixo_de))) {
+                throw E("ELEMENTO_INEXISTENTE", "abaixo_de inv\u00e1lido: " + o.abaixo_de, { "id": o.id });
+            }
+            if (o.op === "encostar" && !N.base.tem(vistos, o.em)) { throw E("ELEMENTO_INEXISTENTE", "em inv\u00e1lido: " + o.em, { "id": o.id }); }
+            if (o.op === "risco") {
+                if (vistos[o.alvo] !== "texto") { throw E("VALOR_INVALIDO", "risco s\u00f3 vale para texto", { "id": o.id }); }
+                V.numero(o.espessura_px, o.id + ".espessura_px", 0.01, 200); V.numero(op_(o, "folga_px", 0), o.id + ".folga_px", 0, 200);
+            }
             if (op_(o, "desfoque_px", 0) > L.desfoque_max_px) { throw E("FORA_DO_LIMITE", "desfoque acima do limite", { "id": o.id }); }
             if (op_(o, "cor", null) !== null) { N.cores.normalizar_hex(o.cor); }
-            vistos[o.id] = true;
+            vistos[o.id] = o.op;
             if (o.op === "grupo") { grupos[o.id] = true; }
         }
         return { "memoria_estimada_mb": N.geometria.arredondar(mb, 1), "arquivos_de_saida": f };

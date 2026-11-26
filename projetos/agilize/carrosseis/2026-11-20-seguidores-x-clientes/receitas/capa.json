@@ -1,0 +1,122 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "capa",
+ "descricao": "Capa da campanha cobre (R4 · slide 1): objeto protagonista no alto à direita, selo da marca no topo e manchete de 5 linhas na base.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 90,
+   "max_linhas": 5
+  },
+  "imagem": {
+   "tipo": "imagem",
+   "obrigatorio": true
+  }
+ },
+ "variantes": {
+  "cobre-ima-sobre-manchete": {
+   "descricao": "protagonista no alto, manchete em escada de 5 linhas alinhada à esquerda, selo da marca no topo",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {
+     "foco": [
+      770,
+      320
+     ],
+     "aneis": {
+      "centro": [
+       700,
+       500
+      ],
+      "raios": [
+       130,
+       220,
+       320,
+       430,
+       550
+      ]
+     }
+    },
+    "elementos": [
+     {
+      "tipo": "protagonista",
+      "campo": "imagem",
+      "nome": "PROTAGONISTA ÍMÃ (objeto inteligente)",
+      "nome_camada": "ÍMÃ CROMADO (IA, limpo)",
+      "centro": [
+       768,
+       318
+      ],
+      "largura": 650
+     },
+     {
+      "tipo": "componente",
+      "componente": "selo-marca",
+      "nome": "SELO AGILIZE (topo)",
+      "ancora": {
+       "x": 96,
+       "y": 158,
+       "alinhamento": "esquerda"
+      }
+     },
+     {
+      "tipo": "luz",
+      "grupo": "MANCHETE",
+      "nome": "BRILHO CLIENTES",
+      "forma": "elipse",
+      "ret": [
+       -100,
+       1030,
+       820,
+       1290
+      ],
+      "cor": "laranja",
+      "desfoque_px": 130,
+      "opacidade": 18,
+      "modo": "normal"
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "titulo",
+      "papel": "titulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 788
+       },
+       {
+        "y": 880
+       },
+       {
+        "y": 972
+       },
+       {
+        "y": 1082
+       },
+       {
+        "y": 1250,
+        "dx": -4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

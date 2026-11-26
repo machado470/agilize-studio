@@ -13,6 +13,7 @@ Ordem das proteções (todas antes de qualquer chamada ao Photoshop):
 """
 import math, os, re
 from . import carregar as C
+from . import cena as CENA
 from nucleo import config, tokens, tipografia, cores, grade, geometria, log, jsonc
 from nucleo.erros import erro, NucleoErro
 
@@ -79,6 +80,8 @@ def validar_estilo_na_marca(E, res, regras, receita, tipo, P):
     """estilo efetivo de UM tipo de página contra a marca; devolve o 'resolvido' (cores hex, fontes PostScript)."""
     pal = {}
     for k, ref in sorted(E["paleta"].items()):
+        if not re.match(r"^[a-z][a-z0-9_]*$", k):
+            P.config.append("paleta: nome de cor '%s' inválido (minúsculas, números e _)" % k); continue
         pal[k] = _cor(ref, res, "paleta.%s" % k, P)
     def chave(k, onde):
         if k not in pal or pal[k] is None:
@@ -110,9 +113,14 @@ def validar_estilo_na_marca(E, res, regras, receita, tipo, P):
     fundos = [x for x in (pal.get("fundo"), pal.get("fundo_2") if E["fundo"]["tipo"] == "gradiente" else None) if x]
     if E["fundo"]["tipo"] == "gradiente" and not pal.get("fundo_2"):
         P.config.append("fundo: gradiente exige paleta.fundo_2")
-    for papel, t in tip.items():
-        if t["cor_hex"] and fundos and papel != "cta" and not (papel == "item" and E["itens"].get("superficie")):
-            _contraste(P, res, t["cor_hex"], fundos, "contraste-manchete-min" if papel == "titulo" else "contraste-apoio-min", "tipografia.%s" % papel)
+    for papel, t in sorted(tip.items()):
+        limiar = "contraste-manchete-min" if papel == "titulo" or t["papel_marca"] in ("manchete", "destaque") else "contraste-apoio-min"
+        if t.get("sobre"):                                   # P1.3.5: o papel declara a superfície onde fica (ex.: cartão branco)
+            sup = chave(t["sobre"], "tipografia.%s.sobre" % papel)
+            if sup and t["cor_hex"]:
+                _contraste(P, res, t["cor_hex"], [sup], limiar, "tipografia.%s (sobre %s)" % (papel, t["sobre"]))
+        elif t["cor_hex"] and fundos and papel != "cta" and not (papel == "item" and E["itens"].get("superficie")):
+            _contraste(P, res, t["cor_hex"], fundos, limiar, "tipografia.%s" % papel)
     for i, l in enumerate(E["fundo"].get("luzes", [])):
         chave(l["cor"], "fundo.luzes[%d]" % i)
     for i, d in enumerate(E.get("decoracao", [])):
@@ -139,6 +147,8 @@ def validar_estilo_na_marca(E, res, regras, receita, tipo, P):
         sup, ts = chave("superficie", "itens.superficie"), chave("texto_na_superficie", "itens.superficie")
         if sup and ts:
             _contraste(P, res, ts, [sup], "contraste-apoio-min", "itens (texto × superfície)")
+    CENA.validar_fundo_e_tratamentos(E, pal, tip, P, res)
+    CENA.validar_componentes(E, pal, tip, P)
     variante = E["composicao"].get(tipo)
     if variante is None:
         P.config.append("composicao.%s: o estilo não escolheu variante para este tipo de página" % tipo); v = None
@@ -148,18 +158,23 @@ def validar_estilo_na_marca(E, res, regras, receita, tipo, P):
         v = receita["variantes"][variante]
         if E["marca"]["paginas"] != "nenhuma" and E["marca"]["posicao"] not in v["marca"]:
             P.config.append("marca.posicao '%s' colide com a variante '%s' de %s" % (E["marca"]["posicao"], variante, tipo))
-    return {"paleta": pal, "tipografia": tip, "margem": margem, "variante": variante, "zonas": v["zonas"] if v else {}}
+    return {"paleta": pal, "tipografia": tip, "margem": margem, "variante": variante, "zonas": v["zonas"] if v else {},
+            "cena": v.get("cena") if v else None}
 
 
 # ---------------------------------------------------------------- conteúdo × receita
-def validar_conteudo(pg, i, receita, S, E, P):
+def validar_conteudo(pg, i, receita, S, E, P, briefing=None):
     onde = "paginas[%d] (%s)" % (i, pg["tipo"])
+    if S.get("cena"):
+        CENA.validar_conteudo_cena(pg, onde, S["cena"], E, S, briefing or {}, P)
+    elif "enfase" in pg or "icones" in pg:
+        P.config.append("%s: 'enfase' e 'icones' só valem em variante com cena (elemento incompatível)" % onde)
     for k in sorted(pg):
-        if k == "tipo":
+        if k in ("tipo", "enfase", "icones"):
             continue
         if k not in receita["campos"]:
             P.config.append("%s: campo '%s' não existe na receita '%s' (elemento incompatível)" % (onde, k, receita["id"])); continue
-        if k not in S["zonas"] and S["variante"]:
+        if k not in S["zonas"] and S["variante"] and not S.get("cena"):
             P.config.append("%s: a variante '%s' não tem lugar para '%s' (elemento incompatível)" % (onde, S["variante"], k))
     for k, c in sorted(receita["campos"].items()):
         v = pg.get(k)
@@ -243,6 +258,8 @@ def _efeito(G, pag, alvo, nome, e, pal, recorte, tipo):
 
 def _pagina(G, n, pg, E, S, pagina, regras, assinatura, P, raiz):
     pal, tip = S["paleta"], S["tipografia"]
+    if S.get("cena"):                                       # P1.3.5: composição detalhada (posições da cena + componentes do estilo)
+        return CENA.pagina(G, n, pg, E, S, pagina, regras, P.briefing, P, raiz, P.ampliacao)
     sz = grade.area_util(pagina, S["margem"])
     resp = E.get("espacamento", {}).get("respiro_px", 24)
     onde = "página %d (%s)" % (n, pg["tipo"])
@@ -386,19 +403,29 @@ def compilar(briefing, formato, pastas_estilos=None):
     fmt = grade.montar_formato({"id": briefing["id"], "formato_marca": formato, "paginas": len(paginas)}, res)
     P = _Problemas()
     P.ampliacao = res.valor("ampliacao-max-pct") if res.existe("ampliacao-max-pct") else 100
-    receitas, estados = {}, []
+    P.briefing = briefing
+    estados = []
     for i, pg in enumerate(paginas):
         t = pg["tipo"]
-        receitas.setdefault(t, C.carregar_receita(t))
         E = estilo_efetivo(base, formato, t)
-        S = validar_estilo_na_marca(E, res, regras, receitas[t], t, P)
-        validar_conteudo(pg, i, receitas[t], S, E, P)
+        receita = C.receita_com_variante(t, E["composicao"].get(t), briefing.get("receitas"))
+        S = validar_estilo_na_marca(E, res, regras, receita, t, P)
+        validar_conteudo(pg, i, receita, S, E, P, briefing)
+        if S.get("cena"):
+            b, pr = S["cena"]["base"], fmt["paginas"][i]["pagina"]
+            if (b["largura"], b["altura"]) != (pr["largura"], pr["altura"]):
+                P.config.append("paginas[%d] (%s): a cena '%s' foi composta para %dx%d; o formato '%s' tem %dx%d (elemento incompatível — escolha outra variante para este formato)"
+                                % (i, t, S["variante"], b["largura"], b["altura"], formato, pr["largura"], pr["altura"]))
         estados.append((E, S))
     P.lancar()                                              # nada é gerado com estilo/conteúdo inválido
     G = _Gerador(len(paginas))
+    texturas = []
     for i, pg in enumerate(paginas):
         E, S = estados[i]
-        _pagina(G, i + 1, pg, E, S, fmt["paginas"][i]["pagina"], regras, briefing.get("assinatura"), P, C.RAIZ)
+        tx = _pagina(G, i + 1, pg, E, S, fmt["paginas"][i]["pagina"], regras, briefing.get("assinatura"), P, C.RAIZ)
+        for x in tx or []:
+            if x not in texturas:
+                texturas.append(x)
     P.lancar()
     trabalho = {"esquema": "agilize-studio/trabalho-photoshop@1", "id": "%s-%s" % (briefing["id"], formato), "marca": dict(briefing["marca"]),
                 "saida": {"pasta": briefing["saida"]["pasta"], "nome": "%s-%s" % (briefing["saida"]["nome"], formato)},
@@ -406,5 +433,5 @@ def compilar(briefing, formato, pastas_estilos=None):
                 "previa": {"largura_max": 1600, "por_pagina": True}, "operacoes": G.ops}
     relatorio = {"estilo": base["id"], "heranca": cadeia, "formato": formato, "marca": res.marca(),
                  "variantes": [{"pagina": i + 1, "tipo": pg["tipo"], "variante": estados[i][1]["variante"]} for i, pg in enumerate(paginas)],
-                 "operacoes": len(G.ops), "avisos": list(dict.fromkeys(P.avisos)), "assinatura_trabalho": log.hash_curto(jsonc.serializar(trabalho))}
+                 "operacoes": len(G.ops), "avisos": list(dict.fromkeys(P.avisos)), "texturas": texturas, "assinatura_trabalho": log.hash_curto(jsonc.serializar(trabalho))}
     return trabalho, relatorio

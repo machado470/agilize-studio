@@ -267,8 +267,30 @@ class A_EstilosEConteudo(_ComEstilosTemporarios):
                             self.assertEqual(o["retangulo"]["largura"], o["retangulo"]["altura"], (est, fm))
 
     def test_13_adaptador_e_nucleo_intocados(self):
-        r = subprocess.run(["git", "-C", RAIZ, "diff", "--quiet", "HEAD", "--", "sistema/adaptadores", "sistema/nucleo", "sistema/identidade", "marcas"])
-        self.assertEqual(r.returncode, 0)                                        # estilo novo não exige mudança no adaptador
+        # P1.3.5: a P1.3.5 AMPLIOU o adaptador de propósito (operações para a R4), então "git diff vazio" deixou de ser a
+        # prova certa. A propriedade continua a mesma e é conferida direto: os estilos desta suíte geram SÓ operações e
+        # campos que o adaptador da P1.3.3 (commit 2fcefd4) já aceitava — estilo novo não exigiu adaptador novo.
+        BASE = ["nome"]
+        P133 = {"grupo": BASE + ["pai"],
+                "texto": BASE + ["pai", "pagina", "texto", "fonte", "tamanho_px", "cor", "x", "y", "caixa", "alinhamento", "rastreamento",
+                                 "entrelinha_px", "caber", "opacidade", "modo_mistura", "papel_tipografico"],
+                "forma": BASE + ["pai", "pagina", "tipo", "retangulo", "raio_px", "pontos", "preenchimento", "opacidade", "modo_mistura"],
+                "imagem": BASE + ["pai", "pagina", "arquivo", "caixa", "ajuste", "ampliacao_max_pct", "opacidade", "modo_mistura"],
+                "mascara": BASE + ["alvo", "pagina", "tipo", "retangulo", "suavizar_px"], "recorte": BASE + ["alvo"],
+                "efeito": BASE + ["alvo", "pagina", "tipo", "cor", "dx", "dy", "desfoque_px", "opacidade", "modo_mistura", "posicao", "recortar_em"],
+                "luz": BASE + ["pai", "pagina", "retangulo", "cor", "desfoque_px", "opacidade", "modo_mistura", "recortar_em"],
+                "transformar": BASE + ["alvo", "pagina", "escala_pct", "rotacao_graus", "mover_para", "dx", "dy"],
+                "alinhar": BASE + ["alvo", "pagina", "referencia", "horizontal", "vertical"]}
+        for letra in ("a", "b"):
+            for est in ("noturno-teste", "editorial-teste", "noturno-variacao-teste"):
+                b = briefing(letra, est)
+                for fm in b["formatos"]:
+                    t, _ = K.compilar(b, fm, ESTILOS)
+                    for o in t["operacoes"]:
+                        self.assertIn(o["op"], P133, (est, o["op"]))
+                        self.assertTrue(set(o) - {"op", "id"} <= set(P133[o["op"]]), (est, o["op"], set(o) - set(P133[o["op"]])))
+        r = subprocess.run(["git", "-C", RAIZ, "diff", "--quiet", "HEAD", "--", "sistema/nucleo", "sistema/identidade", "marcas"])
+        self.assertEqual(r.returncode, 0)                                        # núcleo, identidade e marcas continuam intocados
 
 
 class A_Entrega(unittest.TestCase):

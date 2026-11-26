@@ -2,32 +2,519 @@
  "$id": "agilize-studio/receita@1",
  "_sobre": "Receita de composição de um tipo de página (P1.3.4): quais campos de conteúdo a página aceita e VARIANTES de disposição (zonas em frações da zona segura). A receita não define cor, fonte nem tamanho; o estilo escolhe a variante. 'marca' lista as posições da assinatura que não colidem com as zonas da variante.",
  "type": "object",
- "required": ["esquema", "id", "campos", "variantes"],
+ "required": [
+  "esquema",
+  "id",
+  "campos",
+  "variantes"
+ ],
  "additionalProperties": false,
  "definitions": {
-  "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
-  "fracao": {"type": "number", "minimum": 0, "maximum": 1},
-  "campo": {"type": "object", "required": ["tipo", "obrigatorio"], "additionalProperties": false,
-            "properties": {"tipo": {"type": "string", "enum": ["texto", "lista", "imagem", "cta"]}, "obrigatorio": {"type": "boolean"},
-                           "max_caracteres": {"type": "integer", "minimum": 1, "maximum": 2000}, "max_linhas": {"type": "integer", "minimum": 1, "maximum": 20},
-                           "min_itens": {"type": "integer", "minimum": 1, "maximum": 12}, "max_itens": {"type": "integer", "minimum": 1, "maximum": 12}}},
-  "zona": {"type": "object", "required": ["x", "y", "largura", "altura"], "additionalProperties": false,
-           "properties": {"x": {"$ref": "#/definitions/fracao"}, "y": {"$ref": "#/definitions/fracao"},
-                          "largura": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "altura": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
-                          "alinhamento": {"type": "string", "enum": ["esquerda", "centro", "direita"]},
-                          "disposicao": {"type": "string", "enum": ["lista", "grade"]}}}
+  "slug": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "maxLength": 64
+  },
+  "fracao": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1
+  },
+  "campo": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "obrigatorio"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "tipo": {
+     "type": "string",
+     "enum": [
+      "texto",
+      "lista",
+      "imagem",
+      "cta"
+     ]
+    },
+    "obrigatorio": {
+     "type": "boolean"
+    },
+    "max_caracteres": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2000
+    },
+    "max_linhas": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "min_itens": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    },
+    "max_itens": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    }
+   }
+  },
+  "zona": {
+   "type": "object",
+   "required": [
+    "x",
+    "y",
+    "largura",
+    "altura"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "x": {
+     "$ref": "#/definitions/fracao"
+    },
+    "y": {
+     "$ref": "#/definitions/fracao"
+    },
+    "largura": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 1
+    },
+    "altura": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 1
+    },
+    "alinhamento": {
+     "type": "string",
+     "enum": [
+      "esquerda",
+      "centro",
+      "direita"
+     ]
+    },
+    "disposicao": {
+     "type": "string",
+     "enum": [
+      "lista",
+      "grade"
+     ]
+    }
+   }
+  },
+  "par": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 2,
+   "items": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+   }
+  },
+  "ret4": {
+   "type": "array",
+   "minItems": 4,
+   "maxItems": 4,
+   "items": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+   }
+  },
+  "chave": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_]*$",
+   "maxLength": 40
+  },
+  "nome": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 80
+  },
+  "alinh": {
+   "type": "string",
+   "enum": [
+    "esquerda",
+    "centro",
+    "direita"
+   ]
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "maxLength": 40
+   }
+  },
+  "params_num": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+   }
+  },
+  "slot": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "y": {
+     "type": "number",
+     "minimum": -10000,
+     "maximum": 10000
+    },
+    "dx": {
+     "type": "number",
+     "minimum": -2000,
+     "maximum": 2000
+    },
+    "papel": {
+     "$ref": "#/definitions/chave"
+    },
+    "nome": {
+     "$ref": "#/definitions/nome"
+    },
+    "caixa": {
+     "$ref": "#/definitions/ret4"
+    },
+    "componente": {
+     "$ref": "#/definitions/slug"
+    },
+    "parametros": {
+     "$ref": "#/definitions/params"
+    },
+    "parametros_numericos": {
+     "$ref": "#/definitions/params_num"
+    }
+   }
+  },
+  "elemento_cena": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "additionalProperties": false,
+   "_sobre": "P1.3.5: um elemento da CENA (px no formato-base da cena). 'linhas' = texto de um campo em linhas posicionadas; 'protagonista' = imagem do campo + tratamento do ESTILO; 'componente' / 'lista' = elemento gráfico do ESTILO numa caixa (lista: um por item); 'luz' = brilho/sombra suave com cor da paleta do estilo. Cor, fonte e tamanho nunca ficam aqui.",
+   "properties": {
+    "tipo": {
+     "type": "string",
+     "enum": [
+      "linhas",
+      "protagonista",
+      "componente",
+      "lista",
+      "luz"
+     ]
+    },
+    "campo": {
+     "type": "string",
+     "enum": [
+      "titulo",
+      "subtitulo",
+      "texto",
+      "itens",
+      "cta",
+      "imagem",
+      "contato",
+      "assinatura"
+     ]
+    },
+    "grupo": {
+     "$ref": "#/definitions/nome"
+    },
+    "nome": {
+     "$ref": "#/definitions/nome"
+    },
+    "nome_camada": {
+     "$ref": "#/definitions/nome"
+    },
+    "papel": {
+     "$ref": "#/definitions/chave"
+    },
+    "x": {
+     "type": "number",
+     "minimum": -10000,
+     "maximum": 10000
+    },
+    "alinhamento": {
+     "$ref": "#/definitions/alinh"
+    },
+    "largura_max": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 20000
+    },
+    "slots": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "$ref": "#/definitions/slot"
+     }
+    },
+    "centro": {
+     "$ref": "#/definitions/par"
+    },
+    "topo_esquerda": {
+     "$ref": "#/definitions/par"
+    },
+    "largura": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 20000
+    },
+    "altura": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 20000
+    },
+    "mascara_pagina": {
+     "type": "boolean"
+    },
+    "componente": {
+     "$ref": "#/definitions/slug"
+    },
+    "caixa": {
+     "$ref": "#/definitions/ret4"
+    },
+    "ancora": {
+     "type": "object",
+     "required": [
+      "x",
+      "y",
+      "alinhamento"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "x": {
+       "type": "number",
+       "minimum": -10000,
+       "maximum": 10000
+      },
+      "y": {
+       "type": "number",
+       "minimum": -10000,
+       "maximum": 10000
+      },
+      "alinhamento": {
+       "$ref": "#/definitions/alinh"
+      }
+     }
+    },
+    "parametros": {
+     "$ref": "#/definitions/params"
+    },
+    "parametros_numericos": {
+     "$ref": "#/definitions/params_num"
+    },
+    "forma": {
+     "type": "string",
+     "enum": [
+      "elipse",
+      "retangulo",
+      "retangulo_arredondado"
+     ]
+    },
+    "ret": {
+     "$ref": "#/definitions/ret4"
+    },
+    "raio_px": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 2000
+    },
+    "cor": {
+     "$ref": "#/definitions/chave"
+    },
+    "desfoque_px": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 400
+    },
+    "opacidade": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "modo": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "multiplicar",
+      "tela",
+      "sobrepor",
+      "luz_suave",
+      "escurecer",
+      "clarear"
+     ]
+    }
+   }
+  },
+  "cena": {
+   "type": "object",
+   "required": [
+    "base",
+    "fundo",
+    "elementos"
+   ],
+   "additionalProperties": false,
+   "_sobre": "P1.3.5: composição DETALHADA de uma variante (posições em px num formato-base). Vale só para formatos com a mesma proporção; outro formato é recusado (elemento incompatível).",
+   "properties": {
+    "base": {
+     "type": "object",
+     "required": [
+      "largura",
+      "altura"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "largura": {
+       "type": "integer",
+       "minimum": 100,
+       "maximum": 20000
+      },
+      "altura": {
+       "type": "integer",
+       "minimum": 100,
+       "maximum": 20000
+      }
+     }
+    },
+    "fundo": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "foco": {
+       "$ref": "#/definitions/par"
+      },
+      "aneis": {
+       "type": "object",
+       "required": [
+        "centro",
+        "raios"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "centro": {
+         "$ref": "#/definitions/par"
+        },
+        "raios": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 12,
+         "items": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 5000
+         }
+        }
+       }
+      }
+     }
+    },
+    "elementos": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 40,
+     "items": {
+      "$ref": "#/definitions/elemento_cena"
+     }
+    }
+   }
+  }
  },
  "properties": {
-  "esquema": {"type": "string", "enum": ["agilize-studio/receita@1"]},
-  "id": {"type": "string", "enum": ["capa", "problema", "conteudo", "metodo", "beneficios", "cta"]},
-  "descricao": {"type": "string"},
-  "campos": {"type": "object", "minProperties": 1, "additionalProperties": false,
-             "properties": {"titulo": {"$ref": "#/definitions/campo"}, "subtitulo": {"$ref": "#/definitions/campo"}, "texto": {"$ref": "#/definitions/campo"},
-                            "itens": {"$ref": "#/definitions/campo"}, "cta": {"$ref": "#/definitions/campo"}, "imagem": {"$ref": "#/definitions/campo"}}},
-  "variantes": {"type": "object", "minProperties": 1,
-                "additionalProperties": {"type": "object", "required": ["zonas", "marca"], "additionalProperties": false,
-                                         "properties": {"descricao": {"type": "string"},
-                                                        "zonas": {"type": "object", "additionalProperties": {"$ref": "#/definitions/zona"}},
-                                                        "marca": {"type": "array", "items": {"type": "string", "enum": ["topo_esquerda", "topo_centro", "topo_direita", "base_esquerda", "base_centro", "base_direita"]}}}}}
+  "esquema": {
+   "type": "string",
+   "enum": [
+    "agilize-studio/receita@1"
+   ]
+  },
+  "id": {
+   "type": "string",
+   "enum": [
+    "capa",
+    "problema",
+    "conteudo",
+    "metodo",
+    "beneficios",
+    "cta"
+   ]
+  },
+  "descricao": {
+   "type": "string"
+  },
+  "campos": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": false,
+   "properties": {
+    "titulo": {
+     "$ref": "#/definitions/campo"
+    },
+    "subtitulo": {
+     "$ref": "#/definitions/campo"
+    },
+    "texto": {
+     "$ref": "#/definitions/campo"
+    },
+    "itens": {
+     "$ref": "#/definitions/campo"
+    },
+    "cta": {
+     "$ref": "#/definitions/campo"
+    },
+    "imagem": {
+     "$ref": "#/definitions/campo"
+    },
+    "contato": {
+     "$ref": "#/definitions/campo"
+    }
+   }
+  },
+  "variantes": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "zonas",
+     "marca"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "descricao": {
+      "type": "string"
+     },
+     "zonas": {
+      "type": "object",
+      "additionalProperties": {
+       "$ref": "#/definitions/zona"
+      }
+     },
+     "marca": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "topo_esquerda",
+        "topo_centro",
+        "topo_direita",
+        "base_esquerda",
+        "base_centro",
+        "base_direita"
+       ]
+      }
+     },
+     "cena": {
+      "$ref": "#/definitions/cena"
+     }
+    }
+   }
+  }
  }
 }

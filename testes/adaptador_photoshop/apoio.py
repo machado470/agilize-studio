@@ -96,6 +96,53 @@ def trabalho_demo(pasta_rel, nome, imagem_rel, tokens_rel=TOKENS_FICTICIA, campa
             "previa": {"largura_max": 1200, "por_pagina": True}, "operacoes": ops}
 
 
+def trabalho_demo_p135(pasta_rel, nome, imagem_rel, tokens_rel=TOKENS_FICTICIA):
+    """P1.3.5 · 1 página com CADA capacidade nova do adaptador: forma 'composta' (ícone numa camada), 'contorno_px' (anel
+    vetorial), luz retangular e arredondada com 'abaixo_de', máscara invertida (vinheta), desfoque no objeto inteligente
+    (filtro inteligente), 'encostar' (palavra depois de outra), 'risco' (tachado) e alinhar a um 'retangulo' arbitrário."""
+    res = tokens.criar_resolvedor(config.ler_json(os.path.join(RAIZ, tokens_rel)))
+    fm = grade.montar_formato({"id": "demo", "formato_marca": "quadrado", "paginas": 1}, res)
+    W, H = fm["largura"], fm["altura"]
+    pg = {"x": 0, "y": 0, "largura": W, "altura": H}
+    ops = [
+        {"op": "grupo", "id": "p01-fundo-01", "nome": "FUNDO"},
+        {"op": "forma", "id": "p01-base-01", "pai": "p01-fundo-01", "tipo": "retangulo", "retangulo": pg, "preenchimento": {"cor": "{cor-carvao}"}, "nome": "BASE"},
+        {"op": "forma", "id": "p01-anel-01", "pai": "p01-fundo-01", "tipo": "elipse", "contorno_px": 6, "nome": "ANEL",
+         "retangulo": {"x": W / 2 - 300, "y": H / 2 - 300, "largura": 600, "altura": 600}, "preenchimento": {"cor": "{cor-menta}"}, "opacidade": 80},
+        {"op": "forma", "id": "p01-moldura-01", "pai": "p01-fundo-01", "tipo": "retangulo_arredondado", "raio_px": 40, "contorno_px": 4, "nome": "MOLDURA",
+         "retangulo": {"x": 80, "y": 80, "largura": W - 160, "altura": H - 160}, "preenchimento": {"cor": "{cor-osso}"}},
+        {"op": "forma", "id": "p01-vinheta-01", "pai": "p01-fundo-01", "tipo": "retangulo", "retangulo": pg, "preenchimento": {"cor": "#000000"}, "opacidade": 60, "nome": "VINHETA"},
+        {"op": "mascara", "id": "p01-vinheta-02", "alvo": "p01-vinheta-01", "tipo": "elipse", "inverter": True, "suavizar_px": 120,
+         "retangulo": {"x": W * 0.1, "y": H * 0.1, "largura": W * 0.8, "altura": H * 0.8}},
+        {"op": "grupo", "id": "p01-conteudo-01", "nome": "CONTEUDO"},
+        {"op": "forma", "id": "p01-icone-01", "pai": "p01-conteudo-01", "tipo": "composta", "nome": "ICONE (2 partes somadas)", "preenchimento": {"cor": "{cor-menta}"},
+         "partes": [{"tipo": "elipse", "retangulo": {"x": 120, "y": 120, "largura": 120, "altura": 120}},
+                    {"tipo": "elipse", "retangulo": {"x": 180, "y": 120, "largura": 120, "altura": 120}},
+                    {"tipo": "poligono", "pontos": [{"x": 120, "y": 200}, {"x": 300, "y": 200}, {"x": 210, "y": 320}]}]},
+        {"op": "imagem", "id": "p01-objeto-01", "pai": "p01-conteudo-01", "arquivo": imagem_rel, "desfoque_px": 6, "opacidade": 70, "nome": "OBJETO DESFOCADO",
+         "caixa": {"x": W - 420, "y": 120, "largura": 300, "altura": 300}},
+        {"op": "luz", "id": "p01-sombra-01", "pai": "p01-conteudo-01", "forma": "retangulo_arredondado", "raio_px": 30, "abaixo_de": "p01-objeto-01",
+         "retangulo": {"x": W - 410, "y": 150, "largura": 300, "altura": 300}, "cor": "#000000", "desfoque_px": 20, "opacidade": 50, "modo_mistura": "normal",
+         "recortar_em": pg, "nome": "SOMBRA SUAVE (abaixo do objeto)"},
+        {"op": "luz", "id": "p01-faixa-01", "pai": "p01-conteudo-01", "forma": "retangulo", "retangulo": {"x": -100, "y": H - 200, "largura": W + 200, "altura": 300},
+         "cor": "#000000", "desfoque_px": 40, "opacidade": 70, "modo_mistura": "normal", "recortar_em": pg, "nome": "FAIXA ESCURA"},
+        {"op": "texto", "id": "p01-palavra-01", "pai": "p01-conteudo-01", "texto": "PALAVRA", "fonte": "{fonte-titulo-ps-700}", "tamanho_px": 96,
+         "cor": "{cor-osso}", "x": 120, "y": H * 0.62, "nome": "PALAVRA"},
+        {"op": "texto", "id": "p01-palavra-02", "pai": "p01-conteudo-01", "texto": "DESTAQUE", "fonte": "{fonte-titulo-ps-700}", "tamanho_px": 96,
+         "cor": "{cor-menta}", "x": 0, "y": H * 0.62, "nome": "DESTAQUE"},
+        {"op": "encostar", "id": "p01-encostar-01", "alvo": "p01-palavra-02", "em": "p01-palavra-01", "espaco_px": 28},
+        {"op": "texto", "id": "p01-negado-01", "pai": "p01-conteudo-01", "texto": "NEGADO", "fonte": "{fonte-titulo-ps-700}", "tamanho_px": 96,
+         "cor": "{cor-osso}", "opacidade": 60, "x": 120, "y": H * 0.76, "nome": "NEGADO"},
+        {"op": "alinhar", "id": "p01-alinhar-01", "alvo": "p01-negado-01", "referencia": "retangulo", "horizontal": "centro",
+         "referencia_retangulo": {"x": W / 2, "y": 0, "largura": 0.001, "altura": H}},
+        {"op": "risco", "id": "p01-risco-01", "alvo": "p01-negado-01", "cor": "{cor-menta}", "espessura_px": 10, "folga_px": 8, "nome": "RISCO"},
+    ]
+    return {"esquema": "agilize-studio/trabalho-photoshop@1", "id": "demo-adaptador-p135", "marca": {"tokens": tokens_rel},
+            "saida": {"pasta": pasta_rel, "nome": nome},
+            "documento": {"largura": W, "altura": H, "resolucao": 72, "paginas": 1, "fundo": "transparente"},
+            "previa": {"largura_max": 1200, "por_pagina": False}, "operacoes": ops}
+
+
 def rodar_jsx_de_teste(nome, *args):
     """roda um script de APOIO de teste (testes\\adaptador_photoshop\\es3) no Photoshop e devolve o texto."""
     jsx = os.path.join(ES3, nome)

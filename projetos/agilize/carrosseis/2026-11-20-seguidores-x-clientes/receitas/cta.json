@@ -1,0 +1,163 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "cta",
+ "descricao": "Contracapa da campanha cobre (R4 · slide 5): manchete centralizada, botão 3D com clique, marca protagonista e contato.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 90,
+   "max_linhas": 3
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 60,
+   "max_linhas": 1
+  },
+  "cta": {
+   "tipo": "cta",
+   "obrigatorio": true,
+   "max_caracteres": 30
+  },
+  "imagem": {
+   "tipo": "imagem",
+   "obrigatorio": true
+  }
+ },
+ "variantes": {
+  "cobre-botao-clique": {
+   "descricao": "manchete + apoio centralizados; botão 3D com anéis de clique e cursor; assinatura grande e contato na base",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {
+     "foco": [
+      540,
+      880
+     ],
+     "aneis": {
+      "centro": [
+       660,
+       900
+      ],
+      "raios": [
+       140,
+       230,
+       330,
+       440,
+       560
+      ]
+     }
+    },
+    "elementos": [
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "titulo",
+      "papel": "titulo",
+      "x": 540,
+      "alinhamento": "centro",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 214,
+        "papel": "titulo_compacto"
+       },
+       {
+        "y": 340
+       },
+       {
+        "y": 528
+       }
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "subtitulo",
+      "papel": "subtitulo",
+      "x": 540,
+      "alinhamento": "centro",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 610
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "botao-3d",
+      "campo": "cta",
+      "caixa": [
+       160,
+       700,
+       760,
+       132
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "aneis-clique",
+      "caixa": [
+       790,
+       720,
+       144,
+       144
+      ]
+     },
+     {
+      "tipo": "protagonista",
+      "campo": "imagem",
+      "nome": "PROTAGONISTA CURSOR (objeto inteligente)",
+      "nome_camada": "CURSOR CROMADO (IA)",
+      "topo_esquerda": [
+       862,
+       792
+      ],
+      "altura": 230
+     },
+     {
+      "tipo": "componente",
+      "componente": "selo-marca",
+      "nome": "MARCA AGILIZE (protagonista)",
+      "ancora": {
+       "x": 540,
+       "y": 1170,
+       "alinhamento": "centro"
+      },
+      "parametros": {
+       "papel": "assinatura_grande"
+      }
+     },
+     {
+      "tipo": "linhas",
+      "campo": "contato",
+      "papel": "contato",
+      "x": 540,
+      "alinhamento": "centro",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 1246,
+        "nome": "HANDLE"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

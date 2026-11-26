@@ -1,0 +1,134 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "conteudo",
+ "descricao": "Virada da campanha cobre (R4 · slide 3): manchete centralizada, pessoa protagonista com halo e assinatura na base.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 90,
+   "max_linhas": 3
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 60,
+   "max_linhas": 1
+  },
+  "imagem": {
+   "tipo": "imagem",
+   "obrigatorio": true
+  }
+ },
+ "variantes": {
+  "cobre-pessoa-escolhida": {
+   "descricao": "manchete e apoio centralizados no alto; pessoa na base com ecos laterais; assinatura sobre a base escurecida",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {
+     "foco": [
+      600,
+      820
+     ],
+     "aneis": {
+      "centro": [
+       600,
+       820
+      ],
+      "raios": [
+       200,
+       300,
+       410,
+       540,
+       680
+      ]
+     }
+    },
+    "elementos": [
+     {
+      "tipo": "protagonista",
+      "campo": "imagem",
+      "nome": "PROTAGONISTA PESSOA (objeto inteligente)",
+      "nome_camada": "PESSOA P&B (IA)",
+      "topo_esquerda": [
+       233,
+       600
+      ],
+      "largura": 814
+     },
+     {
+      "tipo": "luz",
+      "nome": "ESCURECER BASE (leitura da assinatura)",
+      "forma": "retangulo",
+      "ret": [
+       -200,
+       1120,
+       1280,
+       1600
+      ],
+      "cor": "preto",
+      "desfoque_px": 90,
+      "opacidade": 96,
+      "modo": "normal"
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "titulo",
+      "papel": "titulo",
+      "x": 540,
+      "alinhamento": "centro",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 196
+       },
+       {
+        "y": 290
+       },
+       {
+        "y": 442
+       }
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "subtitulo",
+      "papel": "subtitulo",
+      "x": 540,
+      "alinhamento": "centro",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 512
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "selo-marca",
+      "nome": "ASSINATURA AGILIZE (protagonista)",
+      "ancora": {
+       "x": 540,
+       "y": 1286,
+       "alinhamento": "centro"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

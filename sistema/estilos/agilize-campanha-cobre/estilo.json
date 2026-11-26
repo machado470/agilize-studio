@@ -1,0 +1,247 @@
+{
+ "esquema": "agilize-studio/estilo@1",
+ "id": "agilize-campanha-cobre",
+ "nome": "AGILIZE · campanha cobre (V3): luz em foco, anéis, grão, vinheta, manchete condensada e objetos cromados",
+ "_sobre": "Escolha CRIATIVA da campanha 'v3-campanha-cobre' (PA-03: não é padrão da marca). Só configuração: cores e fontes vêm dos tokens da marca/campanha ou de hex próprios do estilo (sombra, tela, cartões); nenhuma regra da marca é afrouxada (tamanhos, margem, contraste aprovado são conferidos pelo compositor). Medidas extraídas da R4 (previa_r4.jsx, somente leitura) — ver projetos\\agilize\\carrosseis\\2026-11-20-seguidores-x-clientes\\MIGRACAO.md.",
+ "marcas": ["agilize"],
+ "paleta": {
+  "fundo": "{cor-base}",
+  "texto": "{cor-branco}",
+  "texto_apoio": "{cor-creme}",
+  "destaque": "{cor-laranja-2}",
+  "superficie": "{cor-branco}",
+  "texto_na_superficie": "{cor-texto-escuro}",
+  "sombra": "#0E0500",
+  "luz_1": "{cor-luz-1}",
+  "luz_2": "{cor-luz-2}",
+  "laranja": "{cor-laranja}",
+  "laranja_2": "{cor-laranja-2}",
+  "branco": "{cor-branco}",
+  "creme": "{cor-creme}",
+  "cobre_claro": "{cor-cobre-claro}",
+  "texto_escuro": "{cor-texto-escuro}",
+  "lateral_3d": "{cor-lateral-3d}",
+  "preto": "#000000",
+  "tela": "#120804",
+  "post": "#2A1608",
+  "cartao_escuro": "#1A0A02",
+  "icone_escuro": "#3A1A08"
+ },
+ "fundo": {
+  "tipo": "solido",
+  "foco": {
+   "luzes": [
+    {"nome": "LUZ #672706", "largura": 1640, "altura": 1800, "cor": "luz_1", "desfoque_px": 260, "opacidade": 100, "modo": "normal"},
+    {"nome": "LUZ #853509", "largura": 940, "altura": 1040, "cor": "luz_2", "desfoque_px": 220, "opacidade": 100, "modo": "normal"},
+    {"nome": "LUZ #FF6B00", "largura": 420, "altura": 460, "cor": "laranja", "desfoque_px": 180, "opacidade": 30, "modo": "normal"},
+    {"nome": "LUZ DE TOPO (névoa quente)", "largura": 1520, "altura": 600, "cor": "laranja_2", "desfoque_px": 220, "opacidade": 14, "modo": "normal", "y_px": -120, "depois_dos_aneis": true}
+   ],
+   "aneis": {"cor": "laranja_2", "espessura_px": 2, "opacidade_inicial": 22, "passo": -3, "opacidade_minima": 6}
+  },
+  "grao": {"nome": "GRAO", "semente": 20261120, "desvio": 28.3, "opacidade": 55, "modo": "sobrepor"},
+  "vinheta": {"nome": "VINHETA", "cor": "preto", "opacidade": 64, "cx": 0.5, "cy": 0.48, "rx": 0.6, "ry": 0.58, "suavizar_px": 280}
+ },
+ "tipografia": {
+  "titulo": {"fonte": "{fonte-display-ps-800}", "tamanho_px": 98, "papel_marca": "manchete", "cor": "texto", "rastreamento": -10},
+  "subtitulo": {"fonte": "{fonte-texto-ps-600}", "tamanho_px": 42, "papel_marca": "apoio", "cor": "texto_apoio", "rastreamento": 0},
+  "texto": {"fonte": "{fonte-texto-ps-600}", "tamanho_px": 38, "papel_marca": "apoio", "cor": "texto_apoio", "rastreamento": 0},
+  "item": {"fonte": "{fonte-display-ps-800}", "tamanho_px": 54, "papel_marca": "rotulo", "cor": "texto_na_superficie", "rastreamento": 0, "sobre": "laranja"},
+  "cta": {"fonte": "{fonte-display-ps-900}", "tamanho_px": 64, "papel_marca": "rotulo", "cor": "texto_escuro", "rastreamento": 10, "sobre": "laranja"},
+  "assinatura": {"fonte": "{fonte-titulo-ps-700}", "tamanho_px": 64, "papel_marca": "assinatura", "cor": "branco", "rastreamento": 0},
+  "destaque": {"fonte": "{fonte-display-ps-900}", "tamanho_px": 214, "papel_marca": "destaque", "cor": "destaque", "rastreamento": -5},
+  "titulo_forte": {"fonte": "{fonte-display-ps-900}", "tamanho_px": 132, "papel_marca": "manchete", "cor": "texto", "rastreamento": -5},
+  "titulo_forte_destaque": {"fonte": "{fonte-display-ps-900}", "tamanho_px": 132, "papel_marca": "manchete", "cor": "destaque", "rastreamento": -5},
+  "titulo_compacto": {"fonte": "{fonte-display-ps-800}", "tamanho_px": 90, "papel_marca": "manchete", "cor": "texto", "rastreamento": -16},
+  "rotulo": {"fonte": "{fonte-texto-ps-600}", "tamanho_px": 36, "papel_marca": "rotulo", "cor": "texto_escuro", "rastreamento": 0, "sobre": "branco"},
+  "alerta": {"fonte": "{fonte-display-ps-900}", "tamanho_px": 52, "papel_marca": "rotulo", "cor": "laranja_2", "rastreamento": 0, "sobre": "cartao_escuro"},
+  "icone_glifo": {"fonte": "{fonte-display-ps-900}", "tamanho_px": 52, "papel_marca": "rotulo", "cor": "branco", "rastreamento": 0, "sobre": "icone_escuro"},
+  "numero": {"fonte": "{fonte-display-ps-900}", "tamanho_px": 58, "papel_marca": "rotulo", "cor": "texto_escuro", "rastreamento": 0, "sobre": "laranja"},
+  "assinatura_tela": {"fonte": "{fonte-titulo-ps-700}", "tamanho_px": 60, "papel_marca": "assinatura", "cor": "branco", "rastreamento": 0, "sobre": "tela"},
+  "assinatura_grande": {"fonte": "{fonte-titulo-ps-700}", "tamanho_px": 112, "papel_marca": "assinatura", "cor": "branco", "rastreamento": 0},
+  "contato": {"fonte": "{fonte-texto-ps-500}", "tamanho_px": 36, "papel_marca": "rotulo", "cor": "creme", "rastreamento": 20}
+ },
+ "enfase": {
+  "destaque": {"papel": "destaque"},
+  "negado": {"papel": "titulo", "cor": "cobre_claro", "opacidade": 60, "risco": {"cor": "laranja", "espessura_px": 10, "folga_px": 8}},
+  "espaco_palavra_px": 28
+ },
+ "espacamento": {"margem_px": 96, "respiro_px": 24},
+ "composicao": {
+  "capa": "cobre-ima-sobre-manchete",
+  "problema": "cobre-celular-notificacoes",
+  "conteudo": "cobre-pessoa-escolhida",
+  "metodo": "cobre-escada-alvo",
+  "cta": "cobre-botao-clique"
+ },
+ "protagonista": {"ajuste": "conter", "ausente": "falhar", "efeitos": []},
+ "marca": {"posicao": "topo_esquerda", "paginas": "nenhuma"},
+ "cta": {"forma": "retangulo_arredondado", "cor_fundo": "laranja", "altura_px": 132, "largura_fator": 0.86},
+ "itens": {"marcador": "nenhum"},
+ "componentes": {
+  "selo-marca": {
+   "_sobre": "assinatura em texto + ponto laranja (provisória até o logotipo oficial, PA-01). Âncora = início da linha de base; cs = corpo do papel.",
+   "nome": "MARCA AGILIZE",
+   "parametros": {"papel": "assinatura"},
+   "camadas": [
+    {"nome": "AGILIZE", "texto": "$assinatura", "papel": "$papel", "x": [0, 0, 0], "y": [0, 0, 0]},
+    {"nome": "PONTO", "forma": "elipse", "cor": "laranja", "ret": [[0, 0, 0, 0], [0, 0, 0, -0.28], [0, 0, 0, 0.28], [0, 0, 0, 0]], "encostar": {"em": "AGILIZE", "espaco": [0, 0, 0, 0.1]}}
+   ]
+  },
+  "aneis-clique": {
+   "nome": "CLIQUE (anéis)",
+   "camadas": [
+    {"nome": "ANEL CLIQUE 1", "forma": "elipse", "contorno_px": 3, "cor": "branco", "opacidade": 70, "ret": [[0.5, 0, -24], [0, 0.5, -24], [0.5, 0, 24], [0, 0.5, 24]]},
+    {"nome": "ANEL CLIQUE 2", "forma": "elipse", "contorno_px": 3, "cor": "branco", "opacidade": 45, "ret": [[0.5, 0, -46], [0, 0.5, -46], [0.5, 0, 46], [0, 0.5, 46]]},
+    {"nome": "ANEL CLIQUE 3", "forma": "elipse", "contorno_px": 3, "cor": "branco", "opacidade": 22, "ret": [[0.5, 0, -72], [0, 0.5, -72], [0.5, 0, 72], [0, 0.5, 72]]}
+   ]
+  },
+  "icone-curtida": {
+   "nome": "ICONE CURTIDA",
+   "parametros": {"cor": "branco"},
+   "camadas": [
+    {"nome": "ICONE CURTIDA", "forma": "composta", "cor": "$cor", "partes": [
+     {"forma": "elipse", "ret": [[0.5, -0.52, 0], [0, 0.15, -2], [0.5, 0.02, 0], [0, 0.69, -2]]},
+     {"forma": "elipse", "ret": [[0.5, -0.02, 0], [0, 0.15, -2], [0.5, 0.52, 0], [0, 0.69, -2]]},
+     {"forma": "poligono", "pontos": [[[0.5, -0.5, 0], [0, 0.52, -2]], [[0.5, 0.5, 0], [0, 0.52, -2]], [[0.5, 0, 0], [0, 1.02, -2]]]}
+    ]}
+   ]
+  },
+  "icone-seguidor": {
+   "nome": "ICONE SEGUIDOR",
+   "parametros": {"cor": "branco"},
+   "camadas": [
+    {"nome": "ICONE SEGUIDOR", "forma": "composta", "cor": "$cor", "partes": [
+     {"forma": "elipse", "ret": [[0.5, -0.2, 0], [0, 0.08, -4], [0.5, 0.2, 0], [0, 0.48, -4]]},
+     {"forma": "elipse", "ret": [[0.5, -0.38, 0], [0, 0.62, -4], [0.5, 0.38, 0], [0, 1.22, -4]]}
+    ]}
+   ]
+  },
+  "icone-comentario": {
+   "nome": "ICONE COMENTARIO",
+   "parametros": {"cor": "branco"},
+   "camadas": [
+    {"nome": "ICONE COMENTARIO", "forma": "composta", "cor": "$cor", "partes": [
+     {"forma": "retangulo_arredondado", "ret": [[0.5, -0.5, 0], [0, 0.144444, -2], [0.5, 0.5, 0], [0, 0.744444, -2]], "raio": [0, 0.177778, 0]},
+     {"forma": "poligono", "pontos": [[[0.5, -0.222222, 0], [0, 0.7, -2]], [[0.5, 0.022222, 0], [0, 0.7, -2]], [[0.5, -0.266667, 0], [0, 1.0, -2]]]}
+    ]}
+   ]
+  },
+  "icone-venda": {
+   "nome": "ICONE ?",
+   "camadas": [
+    {"nome": "ICONE ?", "texto": "?", "papel": "icone_glifo", "x": [0.5, 0, 0], "y": [0, 1, 0], "alinhamento": "centro"}
+   ]
+  },
+  "notificacao": {
+   "nome": "NOTIFICAÇÃO $texto",
+   "parametros_numericos": {"opacidade": 96},
+   "camadas": [
+    {"nome": "SOMBRA", "luz": "retangulo_arredondado", "cor": "sombra", "ret": [[0, 0, 0], [0, 0, 22], [1, 0, 0], [0, 1, 22]], "raio": [0, 0.28, 0], "desfoque_px": 26, "opacidade": 45, "modo": "normal", "recortar": "pagina"},
+    {"nome": "CARD", "forma": "retangulo_arredondado", "cor": "branco", "opacidade_de": "opacidade", "ret": [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 1, 0]], "raio": [0, 0.28, 0]},
+    {"nome": "ICONE FUNDO", "forma": "elipse", "cor": "laranja", "ret": [[0, 0.22, 0], [0, 0.17, 0], [0, 0.88, 0], [0, 0.83, 0]]},
+    {"nome": "ICONE", "componente": "icone-$icone", "ret": [[0, 0.37, 0], [0, 0.32, 0], [0, 0.73, 0], [0, 0.68, 0]]},
+    {"nome": "TEXTO $texto", "texto": "$texto", "papel": "rotulo", "x": [0, 1.05, 0], "y": [0, 0.5, 0, 0.36], "caber": [1, -1.05, -24]}
+   ]
+  },
+  "notificacao-alerta": {
+   "nome": "NOTIFICAÇÃO $texto",
+   "parametros_numericos": {"opacidade": 92},
+   "camadas": [
+    {"nome": "SOMBRA", "luz": "retangulo_arredondado", "cor": "sombra", "ret": [[0, 0, 0], [0, 0, 22], [1, 0, 0], [0, 1, 22]], "raio": [0, 0.28, 0], "desfoque_px": 26, "opacidade": 60, "modo": "normal", "recortar": "pagina"},
+    {"nome": "CARD", "forma": "retangulo_arredondado", "cor": "cartao_escuro", "opacidade_de": "opacidade", "ret": [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 1, 0]], "raio": [0, 0.28, 0]},
+    {"nome": "BORDA", "forma": "retangulo_arredondado", "contorno_px": 3, "cor": "laranja_2", "ret": [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 1, 0]], "raio": [0, 0.28, 0]},
+    {"nome": "ICONE FUNDO", "forma": "elipse", "cor": "icone_escuro", "ret": [[0, 0.22, 0], [0, 0.17, 0], [0, 0.88, 0], [0, 0.83, 0]]},
+    {"nome": "ICONE", "componente": "icone-$icone", "ret": [[0, 0.37, 0], [0, 0.32, 0], [0, 0.73, 0], [0, 0.68, 0]]},
+    {"nome": "TEXTO $texto", "texto": "$texto", "papel": "alerta", "x": [0, 1.05, 0], "y": [0, 0.5, 0, 0.36], "caber": [1, -1.05, -24]}
+   ]
+  },
+  "placa-3d": {
+   "nome": "$numero $texto",
+   "camadas": [
+    {"nome": "SOMBRA", "luz": "retangulo_arredondado", "cor": "sombra", "ret": [[0, 0, 10], [0, 0, 34], [1, 0, 10], [0, 1, 34]], "raio": [0, 0, 16], "desfoque_px": 30, "opacidade": 55, "modo": "normal", "recortar": "pagina"},
+    {"nome": "LATERAL 3D", "forma": "retangulo_arredondado", "cor": "lateral_3d", "ret": [[0, 0, 10], [0, 0, 12], [1, 0, 10], [0, 1, 14]], "raio": [0, 0, 16]},
+    {"nome": "FACE", "forma": "retangulo_arredondado", "cor": "laranja", "ret": [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 1, 0]], "raio": [0, 0, 16]},
+    {"nome": "BRILHO FACE", "forma": "retangulo_arredondado", "cor": "branco", "opacidade": 14, "ret": [[0, 0, 6], [0, 0, 4], [1, 0, -6], [0, 0.42, 0]], "raio": [0, 0, 14]},
+    {"nome": "NUMERO", "texto": "$numero", "papel": "numero", "x": [0, 0, 28], "y": [0, 0, 76]},
+    {"nome": "PILAR", "texto": "$texto", "papel": "item", "x": [0, 0, 112], "y": [0, 0, 74], "caber": [1, 0, -140]}
+   ]
+  },
+  "botao-3d": {
+   "nome": "BOTÃO CTA",
+   "camadas": [
+    {"nome": "BRILHO BOTÃO", "luz": "retangulo_arredondado", "cor": "laranja", "ret": [[0, 0, 30], [0, 0, 30], [1, 0, -30], [0, 1, 40]], "raio": [0, 0.5, 0], "desfoque_px": 48, "opacidade": 55, "modo": "normal", "recortar": "pagina"},
+    {"nome": "SOMBRA", "luz": "retangulo_arredondado", "cor": "sombra", "ret": [[0, 0, 0], [0, 0, 30], [1, 0, 0], [0, 1, 30]], "raio": [0, 0.5, 0], "desfoque_px": 30, "opacidade": 60, "modo": "normal", "recortar": "pagina"},
+    {"nome": "LATERAL 3D", "forma": "retangulo_arredondado", "cor": "lateral_3d", "ret": [[0, 0, 0], [0, 0, 14], [1, 0, 0], [0, 1, 14]], "raio": [0, 0.5, 0]},
+    {"nome": "FACE", "forma": "retangulo_arredondado", "cor": "laranja", "ret": [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 1, 0]], "raio": [0, 0.5, 0]},
+    {"nome": "BRILHO FACE", "forma": "retangulo_arredondado", "cor": "branco", "opacidade": 16, "ret": [[0, 0, 12], [0, 0, 6], [1, 0, -12], [0, 0.45, 0]], "raio": [0, 0.5, -8]},
+    {"nome": "TEXTO CTA", "texto": "$texto", "papel": "cta", "x": [0.5, 0, 0], "y": [0, 0.5, 23], "alinhamento": "centro", "caber": [1, 0, -80]}
+   ]
+  },
+  "tela-app": {
+   "nome": "TELA DO APP (editável)",
+   "camadas": [
+    {"nome": "FUNDO DA TELA", "forma": "retangulo_arredondado", "cor": "tela", "ret": [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 1, 0]], "raio": [0, 0, 34]},
+    {"nome": "BRILHO DA TELA", "luz": "elipse", "cor": "laranja", "ret": [[0.5, 0, -260], [0, 0, -20], [0.5, 0, 260], [0, 0, 300]], "desfoque_px": 90, "opacidade": 30, "modo": "normal", "recortar": "camada_abaixo"},
+    {"nome": "MARCA NA TELA (app AGILIZE)", "componente": "selo-marca", "ancora": {"x": [0.5, 0, 0], "y": [0, 0, 96], "alinhamento": "centro"}, "parametros": {"papel": "assinatura_tela"}},
+    {"nome": "FIO", "forma": "retangulo", "cor": "branco", "opacidade": 20, "ret": [[0, 0, 30], [0, 0, 124], [1, 0, -30], [0, 0, 126]]},
+    {"nome": "POST", "forma": "retangulo_arredondado", "cor": "post", "ret": [[0, 0, 30], [0, 0, 150], [0.5, 0, -5], [0, 0, 282]], "raio": [0, 0, 14]},
+    {"nome": "ICONE CURTIDA", "componente": "icone-curtida", "parametros": {"cor": "laranja_2"}, "ret": [[0, 0, 51], [0, 0, 243], [0, 0, 77], [0, 0, 269]]},
+    {"nome": "POST", "forma": "retangulo_arredondado", "cor": "post", "ret": [[0.5, 0, 5], [0, 0, 150], [1, 0, -30], [0, 0, 282]], "raio": [0, 0, 14]},
+    {"nome": "ICONE CURTIDA", "componente": "icone-curtida", "parametros": {"cor": "laranja_2"}, "ret": [[0.5, 0, 26], [0, 0, 243], [0.5, 0, 52], [0, 0, 269]]},
+    {"nome": "POST", "forma": "retangulo_arredondado", "cor": "post", "ret": [[0, 0, 30], [0, 0, 300], [0.5, 0, -5], [0, 0, 432]], "raio": [0, 0, 14]},
+    {"nome": "ICONE CURTIDA", "componente": "icone-curtida", "parametros": {"cor": "laranja_2"}, "ret": [[0, 0, 51], [0, 0, 393], [0, 0, 77], [0, 0, 419]]},
+    {"nome": "POST", "forma": "retangulo_arredondado", "cor": "post", "ret": [[0.5, 0, 5], [0, 0, 300], [1, 0, -30], [0, 0, 432]], "raio": [0, 0, 14]},
+    {"nome": "ICONE CURTIDA", "componente": "icone-curtida", "parametros": {"cor": "laranja_2"}, "ret": [[0.5, 0, 26], [0, 0, 393], [0.5, 0, 52], [0, 0, 419]]},
+    {"nome": "POST", "forma": "retangulo_arredondado", "cor": "post", "ret": [[0, 0, 30], [0, 0, 450], [0.5, 0, -5], [0, 0, 582]], "raio": [0, 0, 14]},
+    {"nome": "ICONE CURTIDA", "componente": "icone-curtida", "parametros": {"cor": "laranja_2"}, "ret": [[0, 0, 51], [0, 0, 543], [0, 0, 77], [0, 0, 569]]},
+    {"nome": "POST", "forma": "retangulo_arredondado", "cor": "post", "ret": [[0.5, 0, 5], [0, 0, 450], [1, 0, -30], [0, 0, 582]], "raio": [0, 0, 14]},
+    {"nome": "ICONE CURTIDA", "componente": "icone-curtida", "parametros": {"cor": "laranja_2"}, "ret": [[0.5, 0, 26], [0, 0, 543], [0.5, 0, 52], [0, 0, 569]]}
+   ]
+  }
+ },
+ "por_tipo": {
+  "capa": {
+   "protagonista": {"efeitos": [
+    {"tipo": "sombra", "nome": "SOMBRA ÍMÃ", "cor": "sombra", "dx": 16, "dy": 50, "desfoque_px": 40, "opacidade": 58, "modo": "normal"},
+    {"tipo": "brilho", "nome": "BRILHO ATRÁS DO ÍMÃ", "cor": "laranja", "dx": 0, "dy": 0, "desfoque_px": 80, "opacidade": 32, "modo": "tela"}
+   ]}
+  },
+  "problema": {
+   "tipografia": {"titulo": {"tamanho_px": 104}, "destaque": {"tamanho_px": 178}},
+   "protagonista": {"efeitos": [
+    {"tipo": "sombra", "nome": "SOMBRA CELULAR", "cor": "sombra", "dx": 16, "dy": 40, "desfoque_px": 40, "opacidade": 55, "modo": "normal"},
+    {"tipo": "brilho", "nome": "LUZ DE CONTORNO", "cor": "laranja", "dx": 10, "dy": -6, "desfoque_px": 30, "opacidade": 30, "modo": "tela"}
+   ]}
+  },
+  "conteudo": {
+   "tipografia": {"titulo": {"tamanho_px": 100}, "destaque": {"tamanho_px": 166}, "subtitulo": {"tamanho_px": 38}},
+   "protagonista": {"efeitos": [
+    {"tipo": "eco", "nome": "SILHUETA 1", "escala_pct": 86, "dx": -330, "dy": 40, "desfoque_px": 9, "opacidade": 16},
+    {"tipo": "eco", "nome": "SILHUETA 2", "escala_pct": 86, "dx": 300, "dy": 40, "desfoque_px": 9, "opacidade": 16},
+    {"tipo": "brilho", "nome": "LUZ DE CONTORNO", "cor": "laranja_2", "dx": 7, "dy": -3, "desfoque_px": 3, "opacidade": 82, "modo": "normal"},
+    {"tipo": "brilho", "nome": "LUZ DE CONTORNO (halo)", "cor": "laranja", "dx": 14, "dy": -6, "desfoque_px": 34, "opacidade": 32, "modo": "tela"},
+    {"tipo": "brilho", "nome": "LUZ NOS OMBROS (halo largo)", "cor": "laranja", "dx": 0, "dy": -14, "desfoque_px": 60, "opacidade": 22, "modo": "tela"},
+    {"tipo": "luz_recortada", "nome": "LUZ LARANJA NOS OMBROS (máscara de recorte)", "cor": "laranja", "desfoque_px": 70, "opacidade": 40, "modo": "tela",
+     "elipses": [{"cx": 1.015971, "cy": 0.495448, "rx": 0.171990, "ry": 0.265419}, {"cx": -0.003686, "cy": 0.530837, "rx": 0.110565, "ry": 0.212335}]}
+   ]}
+  },
+  "metodo": {
+   "tipografia": {"titulo": {"tamanho_px": 90}},
+   "enfase": {"destaque": {"papel": "titulo_forte_destaque"}},
+   "protagonista": {"efeitos": [
+    {"tipo": "sombra", "nome": "SOMBRA ALVO", "cor": "sombra", "dx": 16, "dy": 26, "desfoque_px": 22, "opacidade": 48, "modo": "normal"},
+    {"tipo": "brilho", "nome": "BRILHO ATRÁS DO ALVO", "cor": "laranja", "dx": 0, "dy": 0, "desfoque_px": 70, "opacidade": 26, "modo": "tela"},
+    {"tipo": "sombra_contato", "nome": "SOMBRA DE CONTATO (no degrau)", "cor": "sombra", "desfoque_px": 10, "opacidade": 60,
+     "cx": 0.52, "cy": 0.973817, "rx": 0.393333, "ry": 0.042544}
+   ]}
+  },
+  "cta": {
+   "tipografia": {"titulo": {"tamanho_px": 104}, "destaque": {"tamanho_px": 200}, "subtitulo": {"tamanho_px": 40}},
+   "protagonista": {"efeitos": [
+    {"tipo": "sombra", "nome": "SOMBRA CURSOR", "cor": "sombra", "dx": 14, "dy": 18, "desfoque_px": 10, "opacidade": 55, "modo": "normal"},
+    {"tipo": "luz_recortada", "nome": "REFLEXO LARANJA NO CURSOR (máscara de recorte)", "cor": "laranja", "desfoque_px": 40, "opacidade": 35, "modo": "tela",
+     "elipses": [{"cx": 1.0, "cy": 0.75, "rx": 0.593120, "ry": 0.521739}]}
+   ]}
+  }
+ }
+}

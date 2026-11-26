@@ -1,0 +1,115 @@
+{
+ "esquema": "agilize-studio/briefing@1",
+ "id": "seguidores-x-clientes-v3",
+ "marca": {
+  "tokens": "marcas/agilize/identidade/gerados/tokens.json",
+  "campanha": "v3-campanha-cobre"
+ },
+ "estilo": "agilize-campanha-cobre",
+ "receitas": [
+  "projetos/agilize/carrosseis/2026-11-20-seguidores-x-clientes/receitas"
+ ],
+ "formatos": [
+  "feed-retrato"
+ ],
+ "assinatura": "AGILIZE",
+ "contato": "@_grupoagilize",
+ "saida": {
+  "pasta": "projetos/agilize/carrosseis/2026-11-20-seguidores-x-clientes/psd",
+  "nome": "seguidores-x-clientes-r5"
+ },
+ "paginas": [
+  {
+   "tipo": "capa",
+   "titulo": "SUA EMPRESA NÃO\nPRECISA DE MAIS\nSEGUIDORES.\nPRECISA DE\nCLIENTES.",
+   "enfase": [
+    {
+     "campo": "titulo",
+     "linha": 3,
+     "tipo": "negado"
+    },
+    {
+     "campo": "titulo",
+     "linha": 5,
+     "tipo": "destaque"
+    }
+   ],
+   "imagem": "projetos/agilize/carrosseis/2026-11-20-seguidores-x-clientes/ativos/ima-cromado_v1_limpo.png"
+  },
+  {
+   "tipo": "problema",
+   "titulo": "POSTAR MUITO NÃO É\nESTRATÉGIA.",
+   "enfase": [
+    {
+     "campo": "titulo",
+     "linha": 2,
+     "tipo": "destaque"
+    }
+   ],
+   "subtitulo": "Curtida não é cliente.",
+   "itens": [
+    "Nova curtida",
+    "Novo seguidor",
+    "Novo comentário",
+    "Nova venda?"
+   ],
+   "icones": [
+    "curtida",
+    "seguidor",
+    "comentario",
+    "venda"
+   ],
+   "imagem": "projetos/agilize/carrosseis/2026-11-20-seguidores-x-clientes/ativos/mao-celular_v1_trab.png"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "APARECER NÃO É\nO MESMO QUE SER\nESCOLHIDO.",
+   "enfase": [
+    {
+     "campo": "titulo",
+     "linha": 3,
+     "tipo": "destaque"
+    }
+   ],
+   "subtitulo": "Estratégia transforma presença em escolha.",
+   "imagem": "projetos/agilize/carrosseis/2026-11-20-seguidores-x-clientes/ativos/pessoa-escolhida_v1_trab.png"
+  },
+  {
+   "tipo": "metodo",
+   "titulo": "MÉTODO AGILIZE",
+   "enfase": [
+    {
+     "campo": "titulo",
+     "linha": 1,
+     "palavras": [
+      2
+     ],
+     "tipo": "destaque"
+    }
+   ],
+   "subtitulo": "DO PERFIL À VENDA.",
+   "itens": [
+    "POSICIONAMENTO",
+    "PRESENÇA DIGITAL",
+    "CONTEÚDO ESTRATÉGICO",
+    "TRÁFEGO E ALCANCE",
+    "CONVERSÃO"
+   ],
+   "imagem": "projetos/agilize/carrosseis/2026-11-20-seguidores-x-clientes/ativos/alvo-cromado_v1_trab.png"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "PARE DE APENAS APARECER.\nCOMECE A\nVENDER.",
+   "enfase": [
+    {
+     "campo": "titulo",
+     "linha": 3,
+     "tipo": "destaque"
+    }
+   ],
+   "subtitulo": "Transforme presença em resultado.",
+   "cta": "FALE COM A AGILIZE",
+   "imagem": "projetos/agilize/carrosseis/2026-11-20-seguidores-x-clientes/ativos/cursor-cromado_v1_trab.png"
+  }
+ ]
+}

@@ -71,9 +71,36 @@ def carregar_estilo(eid, pastas=None):
     return efetivo, cadeia
 
 
-def carregar_receita(tipo):
-    r = config.ler_json(os.path.join(RECEITAS, tipo + ".json"))
+def carregar_receita(tipo, pasta=None):
+    r = config.ler_json(os.path.join(pasta or RECEITAS, tipo + ".json"))
     validar(r, "receita.v1")
     if r["id"] != tipo:
         raise erro("CONFIG_INVALIDA", "receita '%s' declara id '%s'" % (tipo, r["id"]), {})
     return r
+
+
+def receita_com_variante(tipo, variante, pastas_projeto=None):
+    """P1.3.5: a variante escolhida pelo estilo pode vir da receita GENÉRICA (sistema\\composicoes\\receitas) ou de uma
+    receita do PROJETO (pastas do briefing). Devolve a receita que contém a variante (com os campos DELA). Nome de
+    variante repetido em duas receitas é ambíguo e recusado; variante inexistente devolve a genérica (o compositor
+    então explica quais variantes existem)."""
+    fontes = []
+    for p in pastas_projeto or []:
+        if os.path.isabs(p) or ".." in p.replace("\\", "/").split("/"):
+            raise erro("VALOR_INVALIDO", "pasta de receitas do projeto deve ser relativa à raiz, sem '..'", {"pasta": p})
+        c = os.path.join(RAIZ, p, tipo + ".json")
+        if os.path.isfile(c):
+            fontes.append(carregar_receita(tipo, os.path.join(RAIZ, p)))
+    generica = carregar_receita(tipo)
+    fontes.append(generica)
+    donas = [r for r in fontes if variante in r["variantes"]]
+    if len(donas) > 1:
+        raise erro("CONFIG_INVALIDA", "variante '%s' de '%s' existe em mais de uma receita (ambígua)" % (variante, tipo),
+                   {"variante": variante, "tipo": tipo, "motivo": "variante_ambigua"})
+    if donas:
+        return donas[0]
+    todas = dict(generica)
+    todas["variantes"] = {}
+    for r in fontes:
+        todas["variantes"].update(r["variantes"])
+    return todas

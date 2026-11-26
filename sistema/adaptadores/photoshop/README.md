@@ -119,3 +119,21 @@ Apague:
 - `testes\adaptador_photoshop\`.
 
 Desfaça também a linha do `.gitignore` e as linhas da P1.3.3 nos documentos de continuidade. O núcleo, a identidade, a regressão, os PSDs e a skill não foram alterados.
+
+## P1.3.5 · operações novas (só as que a R4 exigiu, todas genéricas)
+| Campo / operação | Faz | Por quê |
+|---|---|---|
+| `forma.tipo = "composta"` + `partes` | várias formas SOMADAS numa única camada vetorial | ícones editáveis numa camada só |
+| `forma.contorno_px` | a forma menos ela recuada (subcaminho subtraído) | anéis e bordas vetoriais |
+| `luz.forma` (`elipse`, `retangulo`, `retangulo_arredondado`) + `raio_px` | brilho/sombra suave com outras formas | sombras de cartões e faixas escuras |
+| `luz.abaixo_de` | coloca a luz logo abaixo de outra camada | sombra de contato sob o objeto |
+| `mascara.inverter` | esconde DENTRO da forma | vinheta |
+| `imagem.desfoque_px` | desfoque gaussiano como FILTRO INTELIGENTE | ecos desfocados, reversíveis |
+| `encostar` (`alvo`, `em`, `espaco_px`) | põe o alvo depois da borda direita medida de outro elemento (textos: pela origem tipográfica) | palavra em destaque na mesma linha; ponto da assinatura |
+| `risco` (`alvo`, `cor`, `espessura_px`, `folga_px`) | tachado medido sobre o texto, em camada de forma própria | ênfase "negado" |
+| `alinhar.referencia = "retangulo"` + `referencia_retangulo` | alinha a um retângulo qualquer | centralizar componentes num ponto |
+| memória estimada | por ÁREA ocupada (mesma fórmula no Python e no ES3) | a fórmula antiga recusava um carrossel real |
+
+O inventário passou a informar `filtros_inteligentes` dos objetos inteligentes.
+
+**Reverter só a P1.3.5 no adaptador:** `git checkout 86806c0 -- sistema/adaptadores/photoshop testes/adaptador_photoshop`.

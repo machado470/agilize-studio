@@ -78,3 +78,17 @@ Apague:
 - `testes\composicao\`.
 
 Desfaça também a linha do `.gitignore` e as linhas da P1.3.4 nos documentos de continuidade. Núcleo, identidade, adaptador, regressão, PSDs e skills não foram alterados.
+
+## P1.3.5 · cena e componentes (composição precisa por dados)
+- **Cena** (`receita.variantes.<v>.cena`): `base` (formato em px), `fundo` (foco da luz e anéis) e `elementos`. Os elementos são `linhas` (texto do campo em lugares exatos), `protagonista` (imagem + tratamento do estilo), `componente`, `lista` (um componente por item) e `luz`. Cor, fonte e tamanho nunca ficam na receita. Uma cena só vale para o formato-base; outro formato é recusado.
+- **Componentes** (`estilo.componentes`): elementos gráficos em camadas `forma` / `luz` / `texto` / `componente`, com coordenadas lineares `[cw, ch, px, cs]` (largura, altura, px fixos, corpo do papel). O conteúdo entra por `$texto`, `$numero`, `$icone` e `$assinatura`, e os parâmetros são declarados. Componente, papel, cor ou parâmetro inexistente é recusado, assim como dependência circular (inclusive por `icone-$icone`).
+- **Conteúdo novo no briefing:** `enfase` (linha ou palavras; o estilo define a aparência de `destaque` e `negado`), `icones` (um por item, semântico), `contato` e `receitas` (pastas de receitas do PROJETO; nome de variante repetido é ambíguo e recusado).
+- **Grão:** `compositor.texturas`. Um PNG RGB é gerado por semente e conferido por SHA-256; o `produzir` gera o arquivo se faltar, e nada é sobrescrito.
+- **Exemplo real:** `projetos\agilize\carrosseis\2026-11-20-seguidores-x-clientes\` (R4 reconstruída), com `MIGRACAO.md`.
+
+**Reverter a P1.3.5:**
+1. Rode `git checkout 86806c0 -- sistema/composicoes sistema/adaptadores testes/adaptador_photoshop testes/composicao/test_composicao.py`.
+2. Apague `sistema\composicoes\python\compositor\cena.py`, `texturas.py`, `sistema\estilos\agilize-campanha-cobre\`, `testes\composicao\test_cena.py`, `testes\regressao\casos\r4_x_r4-reconstruida.json` e `projetos\agilize\carrosseis\2026-11-20-seguidores-x-clientes\`.
+3. Desfaça as linhas da P1.3.5 nos documentos de continuidade.
+
+R3, R4, núcleo, identidade e skills não foram alterados.

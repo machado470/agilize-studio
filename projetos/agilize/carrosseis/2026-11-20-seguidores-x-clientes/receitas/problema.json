@@ -1,0 +1,170 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "problema",
+ "descricao": "Problema da campanha cobre (R4 · slide 2): manchete no alto, mão com celular e notificações empilhadas.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 90,
+   "max_linhas": 2
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 60,
+   "max_linhas": 1
+  },
+  "itens": {
+   "tipo": "lista",
+   "obrigatorio": true,
+   "min_itens": 4,
+   "max_itens": 4,
+   "max_caracteres": 24
+  },
+  "imagem": {
+   "tipo": "imagem",
+   "obrigatorio": true
+  }
+ },
+ "variantes": {
+  "cobre-celular-notificacoes": {
+   "descricao": "manchete + apoio no alto; protagonista (mão + celular) à direita; tela de app editável; 3 notificações e 1 alerta",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {
+     "foco": [
+      720,
+      760
+     ],
+     "aneis": {
+      "centro": [
+       720,
+       760
+      ],
+      "raios": [
+       220,
+       330,
+       450,
+       580
+      ]
+     }
+    },
+    "elementos": [
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "titulo",
+      "papel": "titulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 214
+       },
+       {
+        "y": 380,
+        "dx": -4
+       }
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "subtitulo",
+      "papel": "subtitulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 452
+       }
+      ]
+     },
+     {
+      "tipo": "protagonista",
+      "campo": "imagem",
+      "nome": "PROTAGONISTA MÃO + CELULAR (objeto inteligente)",
+      "nome_camada": "MÃO + CELULAR (IA)",
+      "topo_esquerda": [
+       330,
+       520
+      ],
+      "largura": 760
+     },
+     {
+      "tipo": "componente",
+      "componente": "tela-app",
+      "caixa": [
+       416.98,
+       533.27,
+       325.82,
+       679.65
+      ]
+     },
+     {
+      "tipo": "lista",
+      "campo": "itens",
+      "grupo": "NOTIFICAÇÕES",
+      "componente": "notificacao",
+      "slots": [
+       {
+        "caixa": [
+         136,
+         700,
+         520,
+         96
+        ],
+        "parametros_numericos": {
+         "opacidade": 88
+        }
+       },
+       {
+        "caixa": [
+         116,
+         816,
+         540,
+         96
+        ],
+        "parametros_numericos": {
+         "opacidade": 92
+        }
+       },
+       {
+        "caixa": [
+         96,
+         932,
+         560,
+         96
+        ]
+       },
+       {
+        "caixa": [
+         96,
+         1060,
+         560,
+         104
+        ],
+        "componente": "notificacao-alerta"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

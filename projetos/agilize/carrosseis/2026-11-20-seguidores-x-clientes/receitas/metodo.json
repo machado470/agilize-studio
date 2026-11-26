@@ -1,0 +1,158 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "metodo",
+ "descricao": "Método da campanha cobre (R4 · slide 4): título com a marca, escada de 5 pilares e objeto no último degrau.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 1
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 1
+  },
+  "itens": {
+   "tipo": "lista",
+   "obrigatorio": true,
+   "min_itens": 5,
+   "max_itens": 5,
+   "max_caracteres": 24
+  },
+  "imagem": {
+   "tipo": "imagem",
+   "obrigatorio": true
+  }
+ },
+ "variantes": {
+  "cobre-escada-alvo": {
+   "descricao": "título de uma linha (ênfase por palavra) + subtítulo; placas em escada da esquerda-baixo para a direita-cima; objeto sobre a última placa",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {
+     "foco": [
+      860,
+      470
+     ],
+     "aneis": {
+      "centro": [
+       880,
+       480
+      ],
+      "raios": [
+       150,
+       240,
+       340,
+       450
+      ]
+     }
+    },
+    "elementos": [
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "titulo",
+      "papel": "titulo_forte",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 250
+       }
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "subtitulo",
+      "papel": "titulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 352
+       }
+      ]
+     },
+     {
+      "tipo": "lista",
+      "campo": "itens",
+      "grupo": "ESCADA · PILARES",
+      "componente": "placa-3d",
+      "slots": [
+       {
+        "caixa": [
+         96,
+         1150,
+         620,
+         108
+        ]
+       },
+       {
+        "caixa": [
+         162,
+         1014,
+         620,
+         108
+        ]
+       },
+       {
+        "caixa": [
+         228,
+         878,
+         620,
+         108
+        ]
+       },
+       {
+        "caixa": [
+         294,
+         742,
+         620,
+         108
+        ]
+       },
+       {
+        "caixa": [
+         360,
+         606,
+         620,
+         108
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "protagonista",
+      "campo": "imagem",
+      "nome": "PROTAGONISTA ALVO (objeto inteligente)",
+      "nome_camada": "ALVO CROMADO (IA)",
+      "centro": [
+       885,
+       467.2173
+      ],
+      "largura": 300,
+      "mascara_pagina": true
+     }
+    ]
+   }
+  }
+ }
+}
