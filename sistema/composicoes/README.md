@@ -93,3 +93,54 @@ Desfaça também a linha do `.gitignore` e as linhas da P1.3.4 nos documentos de
 3. Desfaça as linhas da P1.3.5 nos documentos de continuidade.
 
 R3, R4, núcleo, identidade e skills não foram alterados.
+
+## P1.3.7 · montagem por slide e reconstrução incremental
+Atualiza só o que uma alteração afeta, reutilizando núcleo, compositor, adaptador, executor e regressão.
+
+**Fluxo** (`compositor.incremental.produzir_incremental`):
+1. **Validação.** `compilar.preparar` valida o briefing INTEIRO, como antes; nada é montado com estilo ou conteúdo inválido.
+2. **Operações por slide.** `compilar.compilar_slide` gera as operações de UM slide:
+   - posição canônica: ids `p01-`, grupo `Slide 01`;
+   - documento próprio, com uma página de folga de cada lado que tem vizinha. As luzes são pintadas e desfocadas na tela, então o 1º e o último slide veem a borda do documento e os do meio veem a página vizinha, exatamente como na montagem completa.
+   - Teste 02: as operações são as da montagem completa, só deslocadas e com outro prefixo.
+3. **Dependências e chave** (`dependencias.py`). Cada slide ganha um manifesto `agilize-studio/dependencias-slide@1`.
+   - **Categorias registradas:** conteúdo, imagens (SHA-256), estilo efetivo, receita/variante, identidade, componentes usados, fontes (arquivo instalado), texturas, formato/resolução/contexto da tela, contratos, motor e operações.
+   - **O que entra na chave:**
+     - isolamento (marca, projeto, formato);
+     - contexto da tela;
+     - operações canônicas;
+     - documento e prévia;
+     - SHA-256 das imagens, texturas e fontes;
+     - identidade inteira (conservador: uma regra global da marca refaz tudo);
+     - motor relevante (cada arquivo do adaptador e do núcleo ES3, contrato e limites).
+   - Conteúdo, estilo, receita e componentes chegam ao Photoshop só pelas operações. Por isso uma mudança que não altera as operações de um slide não o refaz. As outras categorias servem para explicar o porquê de cada reconstrução.
+4. **Cache** (`cache.py`, em `<cache>\<marca>\<formato>\<chave>\`):
+   - a entrada só vale com o **selo**, gravado por último, uma única vez, depois de o executor concluir tecnicamente;
+   - antes de reutilizar, tudo é conferido de novo: selo, chave, isolamento, manifesto, SHA-256 de cada arquivo e estrutura do PSD;
+   - uma entrada sem selo (montagem interrompida), corrompida, adulterada ou de outro isolamento é **movida** para `_invalidas\` (nunca apagada) e o slide é montado de novo.
+5. **Montagem dos slides que faltam:** cada um é um trabalho normal do adaptador, pelo executor (trava, tempo, verificação, registro).
+6. **Recomposição** (trabalho `agilize-studio/recomposicao-photoshop@1`, pelo executor):
+   - as camadas de cima de cada slide são **duplicadas** para o PSD panorâmico, deslocadas e renomeadas (`p01-` → `pNN-`, `Slide 01` → `Slide NN`);
+   - nada é achatado: texto, forma, máscara, objeto inteligente e filtro inteligente continuam editáveis;
+   - os PSDs de slide só são lidos. Um slide aberto pelo usuário é recusado, porque fechar o documento dele seria perder trabalho.
+7. **Prévias:**
+   - geradas de novo só as das páginas cujo slide ou vizinho mudou;
+   - as outras são copiadas da entrega anterior e conferidas por SHA-256.
+8. **Registro:** `<nome>-<formato>.incremental.json` (slides reutilizados e reconstruídos, motivo e categorias alteradas, tempos) + `<nome>.entrega.json` (`modo: incremental`, `aprovada_para_publicacao: false`).
+
+**Outras formas de uso:**
+- `montar_slides(briefing, formato, cache, paginas=[3])`: um slide ou um subconjunto.
+- `reutilizar=False`: remonta tudo (as entradas antigas vão para `_invalidas\`).
+- `produzir.produzir`: montagem completa num único documento, sem mudança. É a alternativa e a referência de equivalência.
+
+**Limitações:**
+- **Folga de uma página:** um efeito que passe de uma página inteira além da borda não seria visto. Os limites atuais (desfoque ≤ 400 px, páginas ≥ 1080 px) cabem nela.
+- **Fontes:** conferidas pelo arquivo instalado com o nome PostScript; sem o arquivo, só o nome entra na chave, com aviso.
+- **Versão do Photoshop:** registrada, mas fora da chave. O executor avisa quando a versão não foi testada.
+- **Identidade:** entra inteira na chave (conservador).
+- **Reordenação:** reutiliza só os slides do meio; o 1º e o último mudam de contexto de tela e são refeitos.
+
+**Reverter a P1.3.7:**
+1. Apague `incremental.py`, `dependencias.py` e `cache.py` de `compositor\`.
+2. Volte `compilar.py` e `cena.py` ao commit da P1.3.6.
+3. Os caches ficam nas pastas escolhidas, fora do Git; não precisam ser apagados.

@@ -402,9 +402,9 @@ class C_PhotoshopReal(unittest.TestCase):
     def test_24_salvar_e_reabrir_psd(self):
         """reabertura pelo extrator da regressão (P1.3.1): confere o SHA-256 antes/depois e lê textos e objetos do PSD salvo."""
         psd = os.path.join(self.dir, "a", "demo.psd"); saida = os.path.join(self.dir, "reaberto")
-        r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-                            os.path.join(ADP, "regressao", "extrair_referencia.ps1"), "-Psd", psd, "-Saida", saida, "-LarguraSlide", "1200", "-SemRender"],
-                           capture_output=True, timeout=600)
+        r = apoio._exclusao().rodar(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",   # P1.3.7: sob a trava
+                                     os.path.join(ADP, "regressao", "extrair_referencia.ps1"), "-Psd", psd, "-Saida", saida, "-LarguraSlide", "1200", "-SemRender"],
+                                    "teste_extrair_referencia", 600)
         self.assertEqual(r.returncode, 0, r.stdout.decode("utf-8", "replace"))
         inv = json.loads(_ler(os.path.join(saida, "inventario.json")))
         textos = {t["conteudo"] for p in inv["paginas"] for t in p["textos"]}

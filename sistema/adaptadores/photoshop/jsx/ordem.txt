@@ -3,4 +3,5 @@ ps-base.jsx
 ps-validar.jsx
 ps-elementos.jsx
 ps-saida.jsx
+ps-recompor.jsx
 ps-executar.jsx

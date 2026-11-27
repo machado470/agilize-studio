@@ -42,3 +42,46 @@
 ## 7. Continuidade
 - Ao concluir qualquer etapa: atualizar **PROGRESSO.md**, **PENDENCIAS.md** e, se houve escolha, **DECISOES.md**.
 - Antes de mudanças grandes: novo backup datado (ver `backups\README.md`).
+
+## 8. Validação, desenvolvimento paralelo e Photoshop (dono, 2026-11-26 — DECISOES D-070)
+Definidas pelo dono em 2026-11-26 (DECISOES D-070), depois do incidente da bateria pré-commit da P1.3.6 (ver PROGRESSO, "Validação P1.3.7"). Valem para todas as etapas. Só o dono muda esta lista.
+
+### Bateria pré-commit
+1. **Repositório congelado.** Enquanto uma bateria pré-commit roda, nada no repositório em validação é criado, alterado, movido ou apagado.
+   - Vale também para arquivos de etapas futuras e documentos.
+   - A exceção são os resultados que os próprios testes geram, em pastas ignoradas pelo Git.
+2. **Assinatura antes e depois.** O estado dos arquivos é registrado antes e depois da bateria:
+   - SHA-256 de cada arquivo novo ou alterado;
+   - SHA-256 do `git diff`.
+3. **Alteração inesperada invalida a bateria.** Qualquer diferença de assinatura, ou qualquer escrita fora dos resultados dos testes:
+   - invalida a rodada inteira;
+   - exige restaurar o estado anterior a partir de uma cópia verificada;
+   - exige refazer a bateria do zero.
+
+### Desenvolvimento
+4. **Desenvolvimento paralelo só em ambiente isolado.** Durante uma bateria ou antes do commit da etapa anterior, o trabalho novo acontece só em um clone descartável fora do repositório principal.
+5. **Scripts de aplicação.** Exigem um destino explícito: não existe destino padrão. Antes de escrever, conferem a identidade do ambiente:
+   - o destino é um repositório Git;
+   - o commit atual (HEAD) é o esperado;
+   - a árvore está limpa, quando o destino é o repositório principal;
+   - o caminho do destino é mostrado antes de qualquer escrita.
+6. **Ordem das etapas.** Nenhuma implementação da etapa seguinte entra no repositório principal antes do **commit e do backup verificado** da etapa anterior.
+
+### Photoshop e Windows
+7. **Exclusão mútua.** Todo processo que usa o Photoshop passa pela trava do executor (`sistema\executar`):
+   - execuções do executor;
+   - chamadas diretas do adaptador;
+   - scripts de apoio dos testes;
+   - extrator da regressão.
+
+   Para rodar à mão um comando que usa o Photoshop:
+
+   ```powershell
+   py sistema\executar\python\executar.py exclusivo -- <comando>
+   ```
+8. **Comprimento de caminho.** O comprimento dos caminhos é conferido ANTES de gravar. O limite do Windows é de 260 caracteres, e o motor recusa a partir de 240. O motor usa nomes curtos nas pastas que ele mesmo cria.
+
+### Incidentes
+9. **Evidências preservadas.** Todo incidente é registrado no PROGRESSO com o que aconteceu, como foi recuperado e a evidência.
+   - O que entra no registro: execuções e travas recuperadas, cópias e hashes.
+   - Nada da evidência é apagado. Travas e execuções recuperadas ficam em `.execucoes\`, e as entradas de cache invalidadas ficam em `_invalidas\`.

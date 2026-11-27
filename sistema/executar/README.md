@@ -105,3 +105,20 @@ O compositor (`produzir`) já usa o executor; cada peça da entrega registra `ex
 3. Reverter os trechos P1.3.6 do adaptador (`git revert` do commit), que funcionam sem o executor.
 
 A pasta `.execucoes\` (ignorada pelo Git) pode ser arquivada.
+
+## P1.3.7
+- **`executor\exclusao.py`.** Coloca toda chamada DIRETA ao Photoshop sob a mesma trava do executor, com a mesma recuperação. Essas chamadas incluem:
+  - a chamada direta do adaptador;
+  - os scripts de apoio dos testes;
+  - o extrator da regressão nos testes.
+
+  Cada sessão tem pasta própria em `.execucoes\<id>\`, do tipo `sessao_exclusiva`, e é reentrante no mesmo processo.
+- **Comandos manuais.** Para rodar um comando à mão sob a trava:
+
+  ```powershell
+  py sistema\executar\python\executar.py exclusivo -- powershell -File sistema\adaptadores\photoshop\regressao\extrair_referencia.ps1 ...
+  ```
+- **Correção (D-075).** `Trava.pulsar`, `marcar_intervencao` e `liberar` passaram a ser mutuamente exclusivos, e uma trava liberada nunca mais é gravada.
+  - O defeito: na P1.3.6, o pulso podia regravar a trava logo depois da liberação; a trava "ressuscitava" e as execuções seguintes eram recusadas.
+  - A prova: teste `testes\incremental` 22, com 300 voltas.
+- **Recomposição.** O programa Photoshop aceita também o trabalho `recomposicao-photoshop@1`, e `esperados` respeita `previa.paginas`.

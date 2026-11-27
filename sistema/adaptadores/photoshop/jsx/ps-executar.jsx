@@ -31,7 +31,7 @@ PSA.executar = (function (N, P) {
     // O ES3 so faz tres coisas nela: grava o pulso (etapa atual), olha se existe 'cancelar' e, so em teste, le
     // 'simular_falha.txt' (prefixo de etapa em que deve falhar). Sem a pasta, o comportamento e o da P1.3.5.
     function controle_abrir(dir, raiz) {
-        var c = { "dir": null, "seq": 0, "simular": null, "t0": new Date().getTime() }, f, a, b, s;
+        var c = { "dir": null, "seq": 0, "simular": null, "t0": new Date().getTime(), "ultima": null, "t_ultima": 0, "etapas": {} }, f, a, b, s;
         if (dir === null || typeof dir === "undefined" || String(dir) === "" || String(dir) === "undefined") { return c; }
         f = new Folder(String(dir));
         a = String(f.fsName).replace(/\\/g, "/").toLowerCase();
@@ -51,9 +51,16 @@ PSA.executar = (function (N, P) {
         p = new File(c.dir + "/pulso.txt"); p.encoding = "UTF-8";
         if (p.open("w")) { p.write(c.seq + "|" + new Date().getTime() + "|" + texto); p.close(); }
     }
+    // P1.3.7: tempo por TIPO de etapa (1a palavra: operacao, recompor, inventario, psd, previas, ...)
+    function marcar(c, nome) {
+        var agora = new Date().getTime(), k = c.ultima;
+        if (k !== null) { c.etapas[k] = (N.base.tem(c.etapas, k) ? c.etapas[k] : 0) + (agora - c.t_ultima); }
+        c.ultima = nome === null ? null : nome.split(" ")[0]; c.t_ultima = agora;
+    }
     function etapa(c, r, nome) {
         r.etapa = nome;
         if (c === null || c.dir === null) { return; }
+        marcar(c, nome);
         pulso(c, nome);
         if (new File(c.dir + "/cancelar").exists) {
             throw E("ERRO_EXTERNO", "execu\u00e7\u00e3o cancelada pelo executor", { "motivo": "cancelado", "etapa": nome });
@@ -63,7 +70,7 @@ PSA.executar = (function (N, P) {
         }
     }
     function executar(texto, hash_esperado, raiz, pasta_adaptador, dir_controle) {
-        var r = { "ok": false, "programa": "Photoshop " + app.version, "etapa": "inicio" }, prefs, antes, ativo, T, L, ctx = null, i, o, val, inicial = null, C = null, t1;
+        var r = { "ok": false, "programa": "Photoshop " + app.version, "etapa": "inicio" }, prefs, antes, ativo, T, L, ctx = null, i, o, val, inicial = null, C = null, t1, RC = false;
         prefs = { "reguas": app.preferences.rulerUnits, "tipo": app.preferences.typeUnits, "dialogos": app.displayDialogs, "aspas": app.preferences.smartQuotes };
         antes = abertos();
         ativo = app.documents.length > 0 ? app.activeDocument : null;
@@ -81,7 +88,8 @@ PSA.executar = (function (N, P) {
             etapa(C, r, "validacao_es3");
             T = N.json.analisar(texto);
             L = P.validar.carregar_limites(pasta_adaptador);
-            val = P.validar.validar(T, raiz, L);
+            RC = T !== null && typeof T === "object" && T.esquema === P.recompor.ESQUEMA;   // P1.3.7: recomposicao de slides
+            val = RC ? P.recompor.validar(T, raiz, L) : P.validar.validar(T, raiz, L);
             r.execucao = T.execucao; r.memoria_estimada_mb = val.memoria_estimada_mb;
             etapa(C, r, "documento");
             ctx = { "doc": null, "doc_id": null, "mapa": {}, "ordem": [], "escalas": {}, "parciais": [], "execucao": T.execucao,
@@ -94,7 +102,8 @@ PSA.executar = (function (N, P) {
             inicial = ctx.doc.layers.length === 1 && ctx.doc.layers[0].typename === "ArtLayer" && !ctx.doc.layers[0].isBackgroundLayer ? ctx.doc.layers[0] : null;
             ctx.pulso = function (t) { etapa(C, r, t); };
             r.tempos_ms = [];                                 // P1.3.6: duracao de cada operacao (rastreabilidade)
-            for (i = 0; i < T.operacoes.length; i++) {
+            if (RC) { r.recomposicao = P.recompor.montar(ctx, T, ctx.pulso); }
+            for (i = 0; !RC && i < T.operacoes.length; i++) {
                 o = T.operacoes[i];
                 etapa(C, r, "operacao " + (i + 1) + " (" + o.op + " " + o.id + ")");
                 app.activeDocument = ctx.doc;
@@ -109,7 +118,8 @@ PSA.executar = (function (N, P) {
             r.escalas_de_imagem = ctx.escalas;
             etapa(C, r, "psd"); P.saida.salvar_psd(ctx);
             etapa(C, r, "previas"); P.saida.previas(ctx, T);
-            r.etapa = "fechar"; fechar_da_execucao(ctx); ctx.doc_id = null;
+            r.etapa = "fechar"; if (C !== null && C.dir !== null) { marcar(C, "fechar"); }
+            fechar_da_execucao(ctx); ctx.doc_id = null;
             etapa(C, r, "finalizar"); r.arquivos = P.saida.finalizar(ctx);
             r.ok = true; r.etapa = "concluido";
         } catch (e) {
@@ -130,6 +140,7 @@ PSA.executar = (function (N, P) {
         }
         try { if (ativo) { app.activeDocument = ativo; } } catch (e4) { r.documentos_preexistentes_intactos = false; }
         r.documentos_abertos_depois = app.documents.length;
+        if (C !== null && C.dir !== null) { marcar(C, null); r.etapas_ms = C.etapas; }
         if (C !== null) { r.duracao_ms = new Date().getTime() - C.t0; try { pulso(C, "fim " + (r.ok ? "ok" : "falha")); } catch (e5) { r.erro_pulso = true; } }
         return r;
     }

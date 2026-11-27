@@ -95,7 +95,9 @@ class A_ContratosEReceitas(unittest.TestCase):
             with open(p, encoding="utf-8") as f:
                 s = f.read()
             self.assertIsNone(re.search(r"\b(eval|exec)\s*\(|__import__|importlib|getattr\(", s), p)
-            self.assertIsNone(re.search(r"#[0-9A-Fa-f]{6}|laranja|menta|carvao|georgia|verdana|agilize(?!-studio/)", s, re.I), p)
+            # P1.3.7: nomes de cor/fonte como PALAVRA inteira ('menta' casava com 'incremental', sem valor de marca nenhum)
+            self.assertIsNone(re.search(r"#[0-9A-Fa-f]{6}|\b(laranja|menta|carvao|georgia|verdana)\b|agilize(?!-studio/)", s, re.I), p)
+        self.assertIsNotNone(re.search(r"\b(laranja|menta)\b", "cor menta", re.I))           # a regra ainda pega a cor
         for p in glob.glob(os.path.join(C.RECEITAS, "*.json")):
             with open(p, encoding="utf-8") as f:
                 s = f.read()

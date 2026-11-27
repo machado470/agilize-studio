@@ -16,6 +16,7 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 | 2026-11-24 | P0.3 (montagem) | **R4** com os 5 ativos reais, QA automático e visual, 3 correções | `...\V3\V3_r4_seguidores-x-clientes.psd`, `qa_r4.txt`, prévias `previa_r4_*` |
 | 2026-11-24 | **P1.1** | raiz AGILIZE STUDIO, 56 pastas, 7 documentos permanentes, `.gitignore` planejado, pontos de extensão | esta pasta; ver seção "Validação P1.1" abaixo |
 | 2026-11-25 | Commit inicial | `e4bbcd1` (P1.1 + P1.2, identidade Git só local) + backup `AGILIZE_2026-11-25_003459` (262/262, restauração do histórico testada) | `git log` |
+| 2026-11-26 | **P1.3.6** aprovada (técnica) + commit | `76abb34` (30 arquivos; bateria pré-commit refeita do zero depois do incidente 1: 199/199 em sequência, 563 vetores, assinatura igual antes/depois). Backup `AGILIZE_2026-11-26_185353` (4678/4678; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-26 | **P1.3.5** aprovada (técnica) + commit | `85e5913` (40 arquivos; 168/168 testes em sequência; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos; regressão R4 × R5 refeita: 0 regressões). R5 **não** homologada visualmente. Backup `AGILIZE_2026-11-26_080642` (1830/1830; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-25 | **P1.3.4** aprovada (técnica) + commit | `86806c0` (27 arquivos; 141/141 testes; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos) + backup `AGILIZE_2026-11-25_225320` (1119/1119, com histórico Git; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-25 | **P1.3.3** aprovada + commit | `2fcefd4` (25 arquivos; 119/119 testes; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos) + backup `AGILIZE_2026-11-25_193509` (715/715, com histórico Git; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
@@ -27,11 +28,11 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 - **P0.3** — R4 aguardando **aprovação visual** do dono → depois exportar PNGs finais e registrar no `historico.md`.
 
 - **Encerramento P1.2 (2026-11-25)** — decisões de identidade aplicadas ao `marca.json` (fontes oficiais confirmadas; V3 = campanha; contraste 4,5:1 / 3:1 **aprovado e bloqueante**; metadados de origem preservados; neutros provisórios; CTA preferencial) · gerador 1.1.0 · **17/17 testes** · hooks versionados em `sistema\git-hooks` (`core.hooksPath`) e retestados · varredura de credenciais: 42 arquivos, 0 achados, nenhum > 1 MB · backups 96/96 e 182/182 íntegros.
-- **P1.3.6** — executor profissional e recuperação segura, **aguardando aprovação do dono e autorização do commit** (ver "Validação P1.3.6"). Nada da P1.3.6 foi commitado.
+- **P1.3.7** — montagem por slide e reconstrução incremental, **aguardando aprovação do dono e autorização do commit** (ver "Validação P1.3.7"). Nada da P1.3.7 foi commitado.
 - **R5** (P1.3.5) — aprovada tecnicamente; **homologação visual pendente** (P-035).
 
 ## Próxima etapa (aguarda autorização)
-- **P1.3.7** — montagem por slide + incremental. **Não iniciada**; aguarda autorização.
+- **P1.3.8** — reprodutível (R4-ouro). **Não iniciada**; aguarda autorização.
 
 ## Validação P1.2 (2026-11-24)
 - Git: `winget show Git.Git` → fornecedor The Git Development Community, instalador de github.com/git-for-windows, SHA-256 verificado pelo winget; instalado em `C:\Program Files\Git` (o instalador pediu elevação); assinatura Authenticode **válida** (CN=Johannes Schindelin). `git init -b main` local, sem remotos.
@@ -198,3 +199,56 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
   - sonda em ~0,6 s.
 - **Testes:** nucleo 41 · identidade 26 · adaptador 37 · composição 22 · cena 16 · regressão 26 · executor 31 (22 sintéticos + 9 reais no Photoshop) = **199/199**, em sequência; inclui duas montagens completas da R5 pelo executor (267 operações, ~440 s cada, 20 verificações próprias, `concluido_tecnicamente`).
 - **Restrições:** R3/R4/R5 intactas; identidade oficial inalterada; skills antigas intocadas; Illustrator não aberto (a sonda nunca abre programas); nada instalado; API travada; nenhum crédito; Cachurrasco intocado; nada publicado; nenhuma peça exportada; P1.3.7 não iniciada; **P1.3.6 sem commit**.
+
+## Validação P1.3.7 (2026-11-26) — montagem por slide e reconstrução incremental
+- **Encerramento da P1.3.6:** commit `76abb34` (30 arquivos). Bateria pré-commit refeita do zero: 199/199 em sequência; 563 vetores; assinatura dos arquivos igual antes e depois; PSDs protegidos intactos; nenhuma execução órfã nem trava ativa. Backup `AGILIZE_2026-11-26_185353` (4678/4678, 3,1 GB, `git fsck --full` OK); restauração por clone testada (todas as suítes OK sem Photoshop).
+- **Incidente 1 — bateria pré-commit da P1.3.6 contaminada (registrado):**
+  - **O que houve:** durante a 1ª rodada, eu apliquei por engano o patch da P1.3.7 no repositório principal, e não no clone descartável. O script de aplicação tinha destino padrão.
+  - **Recuperação:**
+    - o repositório foi restaurado em ~40 s a partir do clone feito antes do patch; diff e hashes foram conferidos com o retrato pré-bateria;
+    - a ponte que estava rodando tinha começado antes do patch;
+    - só os processos de teste foram encerrados (o Photoshop não);
+    - a trava abandonada foi recuperada pelo executor (`recuperar` + `liberar`, evidência em `.execucoes\20261125-120000-af0cb792` e `_travas\abandonadas`);
+    - a bateria foi refeita do zero.
+  - **Consequência:** as regras operacionais da seção 8 de `REGRAS-OPERACIONAIS.md` (D-070).
+- **Incidente 2 — trava "ressuscitada" (defeito da P1.3.6, corrigido):**
+  - **Sintoma:** depois de uma execução concluída, a linha de pulso regravou a trava no mesmo milissegundo da liberação (pulso 19:39:51,127 × liberação 19:39:51,128). As execuções seguintes foram RECUSADAS como "sem resposta" (falha segura, nada inseguro).
+  - **Reprodução no clone isolado:** a versão da P1.3.6 ressuscita a trava em 300 de 300 voltas.
+  - **Correção:** `trava.py` tem um mutex, e a trava liberada nunca mais é gravada. Teste 22 (300 voltas, 0 falhas). Trava preservada em `_travas\abandonadas\photoshop.20261126-150000-82c323a5.*`.
+- **Achado — comparação de pixels cega (corrigido):**
+  - **Sintoma:** a 1ª comparação "exata" usava `getbbox()` em RGBA, que só olha o canal alfa, e dava "igual" para diferenças de cor.
+  - **Correção:** a comparação passou a ser byte a byte, com a contagem por canal. O relatório antigo fica como evidência, ao lado do corrigido.
+- **Arquitetura:**
+  - **Compilação por slide:** `compilar.preparar` / `compilar_slide`. Cada slide fica em posição canônica `p01`, num documento próprio, com uma página de folga de cada lado que tem vizinha.
+  - **Dependências:** `dependencias.py`, 12 categorias. A chave reúne operações canônicas, isolamento, contexto da tela, documento, SHA-256 de imagens, texturas e fontes, identidade inteira e motor.
+  - **Cache:** `cache.py`, com selo gravado por último. Toda reutilização é reconferida; uma entrada inválida é MOVIDA para `_invalidas`, e o caminho é conferido antes de gravar.
+  - **Orquestração:** `incremental.py` (`montar_slides`, `produzir_incremental`).
+  - **Recomposição:** trabalho `recomposicao-photoshop@1` (`ps-recompor.jsx`). Duplica as camadas sem achatar, desloca, renomeia e recusa um slide aberto pelo usuário.
+  - **Prévias:** `previa.paginas` gera só as afetadas; as outras são copiadas e conferidas.
+  - **Tempos:** `etapas_ms` por tipo de etapa.
+  - **Exclusão mútua:** `executor.exclusao` põe todas as chamadas diretas ao Photoshop sob a trava; o comando `executar.py exclusivo` cobre os comandos manuais.
+- **Equivalência (incremental × completa), da mais forte para a mais fraca:**
+  1. **Operações:** as operações de cada slide = as da montagem completa, deslocadas (teste 02: R5 e briefing de teste).
+  2. **Testes pequenos:** 3 slides de 1200 px, marca fictícia. Pixels idênticos byte a byte; regressão APROVADA; inventário (tipos, textos, máscaras, objetos inteligentes, ordem do painel) idêntico.
+  3. **Cópia de teste da R5:**
+     - inventário idêntico (0 diferenças em ~250 camadas) e regressão APROVADA (inc1×A, inc2×A, inc3×B);
+     - pixels: slides 1 e 5 idênticos; nos slides 2, 3 e 4, de 7 a 17 pixels de 1 458 000 diferem, na borda de traços de texto (máximo de 2 níveis nos slides 2 e 4 e de 46 numa coluna de uma letra do slide 3);
+     - origem: a montagem por slide (duas montagens completas saem idênticas entre si); a causa exata dentro do Photoshop não foi isolada (P-041).
+- **Demonstração R5 (cópia de teste, R5 original intacta por SHA-256):** alteração controlada do subtítulo do slide 3 ("escolha" → "decisão"):
+  - **Reconstruído:** só o slide 3, com as categorias `conteudo` e `operacoes` registradas como alteradas.
+  - **Reutilizados:** os slides 1, 2, 4 e 5.
+  - **Prévias:** geradas de novo só as das páginas 2, 3 e 4; as das páginas 1 e 5 foram copiadas.
+- **Desempenho medido (R5, 5 slides de 1080×1350):**
+
+  | Montagem | Tempo |
+  |---|---|
+  | Completa | 312 s (operações 213 s; inventário 42 s; prévias 5 a 7 s; PSD 3 a 5 s; executor +4 s) |
+  | Incremental a frio | 402 s (+29 %) |
+  | Sem alteração | 134 s (−57 %) |
+  | Um slide alterado | 178 s (−43 %) |
+
+  - **Recomposição:** ~115 s (cópia das camadas 60 s; inventário 40 s; prévias 1 a 5 s; PSD 2,6 s; executor +6 a 7 s).
+  - **Por slide:** montagem de 42 a 70 s; compilação de ~3,7 s por slide (mesmo quando reutilizado); dependências de 0,02 a 0,07 s; validação do briefing 0,08 s.
+  - **Trabalho pequeno:** completa 99 s · a frio 146 s · sem alteração 42 s · uma frase 58 s.
+- **Testes:** núcleo 41 · identidade 26 · adaptador 37 · composição 22 · cena 16 · regressão 26 · executor 31 · **incremental 28** (22 sem Photoshop + 6 reais) = **227/227** em sequência, com o repositório congelado e assinatura igual antes/depois. A composição falhou na 1ª rodada (falso positivo do teste 02: 'menta' casava com 'incremental'); o teste passou a exigir palavra inteira e a suíte foi refeita: 22/22. Demonstração R5 (`testes\incremental\demonstrar_r5.py`, ~25 min) à parte.
+- **Restrições:** R3/R4/R5 originais intactas; identidade oficial inalterada; skills antigas intocadas; Illustrator não aberto; nada instalado; API travada; nenhum crédito; Cachurrasco intocado; nada publicado; nenhum trabalho anterior excluído (entradas inválidas são movidas); P1.3.8 não iniciada; **P1.3.7 sem commit**; aprovação visual e publicação pendentes.

@@ -149,3 +149,21 @@ O inventário passou a informar `filtros_inteligentes` dos objetos inteligentes.
 - **Python:** `executar.py` foi separado em `gravar_trabalho`, `comando`, `interpretar` e `classificar`, que o executor usa. `executar()` continua sendo a chamada direta, sem trava; a produção passa por `sistema\executar\`.
 
 **Reverter só a P1.3.6 no adaptador:** `git checkout 85e5913 -- sistema/adaptadores/photoshop`.
+
+## P1.3.7 · recomposição e prévias por página
+- **Novo trabalho `agilize-studio/recomposicao-photoshop@1`** (contrato `contratos\recomposicao-photoshop.v1.json`; Python em `adaptador_photoshop\recompor.py`; ES3 em `jsx\ps-recompor.jsx`).
+  - Monta o PSD panorâmico a partir de PSDs de slide já montados.
+  - Para cada slide, o Python confere o caminho (raízes de entrada), o SHA-256, a altura e o deslocamento que leva a página ao lugar dela.
+  - Para cada slide, o ES3:
+    1. recusa o slide se o usuário estiver com o PSD aberto;
+    2. abre o PSD (só leitura);
+    3. duplica as camadas de cima para o panorama e fecha o PSD sem salvar;
+    4. desloca e renomeia o prefixo do id.
+  - Nada é achatado.
+  - Inventário, PSD, prévias e finalização são os mesmos de um trabalho normal; os dois tipos passam pelo `executar()`.
+- **`previa.paginas`** (trabalho e recomposição): gera só as prévias das páginas listadas. Sem o campo, gera todas, como antes.
+- **Tempos por tipo de etapa** (`etapas_ms`: operacao, recompor, inventario, psd, previas, fechar, finalizar): registrados só nas execuções do executor.
+- **Chamada direta** (`executar.executar` / `chamar_photoshop` sem pasta de controle): passa pela **trava do executor** (`executor.exclusao`). O mesmo vale para os scripts de apoio dos testes e o extrator da regressão nos testes.
+- **Reverter:**
+  1. Apague `ps-recompor.jsx` (e a linha dele no `ordem.txt`), `recompor.py` e o contrato da recomposição.
+  2. Rode `git checkout <commit da P1.3.6> -- sistema/adaptadores/photoshop testes/adaptador_photoshop`.

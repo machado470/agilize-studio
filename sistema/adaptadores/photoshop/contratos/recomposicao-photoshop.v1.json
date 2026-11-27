@@ -1,0 +1,34 @@
+{
+ "$id": "agilize-studio/recomposicao-photoshop@1",
+ "_sobre": "P1.3.7: recomposição do PSD panorâmico EDITÁVEL a partir de PSDs de slide já montados e conferidos (cache do compositor). Só dados: não há campo que aceite código. Cada slide declara o SHA-256 do PSD (o Python confere antes de chamar o Photoshop) e o deslocamento que leva a página ao lugar dela; o ES3 duplica as camadas de cima do slide (nada é achatado), desloca e renomeia o prefixo do id ('p01-' → 'pNN-').",
+ "type": "object",
+ "required": ["esquema", "id", "saida", "documento", "slides"],
+ "additionalProperties": false,
+ "definitions": {
+  "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
+  "prefixo": {"type": "string", "pattern": "^p[0-9]{2}$"}
+ },
+ "properties": {
+  "esquema": {"type": "string", "enum": ["agilize-studio/recomposicao-photoshop@1"]},
+  "id": {"$ref": "#/definitions/slug"},
+  "marca": {"type": "object", "additionalProperties": false, "properties": {"id": {"type": "string", "maxLength": 64}, "campanha": {"type": "string", "maxLength": 64}}},
+  "saida": {"type": "object", "required": ["pasta", "nome"], "additionalProperties": false,
+            "properties": {"pasta": {"type": "string", "minLength": 1, "maxLength": 300}, "nome": {"$ref": "#/definitions/slug"}}},
+  "documento": {"type": "object", "required": ["largura", "altura", "resolucao", "paginas"], "additionalProperties": false,
+                "properties": {"largura": {"type": "integer", "minimum": 1}, "altura": {"type": "integer", "minimum": 1},
+                               "resolucao": {"type": "number", "exclusiveMinimum": 0}, "paginas": {"type": "integer", "minimum": 1},
+                               "fundo": {"type": "string", "enum": ["transparente", "branco"]}}},
+  "previa": {"type": "object", "additionalProperties": false,
+             "properties": {"largura_max": {"type": "integer", "minimum": 16}, "por_pagina": {"type": "boolean"},
+                            "paginas": {"type": "array", "items": {"type": "integer", "minimum": 1}, "maxItems": 100}}},
+  "slides": {"type": "array", "minItems": 1, "maxItems": 100,
+             "items": {"type": "object", "additionalProperties": false,
+                       "required": ["pagina", "arquivo", "sha256", "largura", "altura", "origem_x", "deslocamento_x", "id_de", "id_para", "nome_de", "nome_para"],
+                       "properties": {"pagina": {"type": "integer", "minimum": 1}, "arquivo": {"type": "string", "minLength": 1, "maxLength": 300},
+                                      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                                      "largura": {"type": "integer", "minimum": 1}, "altura": {"type": "integer", "minimum": 1},
+                                      "origem_x": {"type": "integer", "minimum": 0}, "deslocamento_x": {"type": "integer"},
+                                      "id_de": {"$ref": "#/definitions/prefixo"}, "id_para": {"$ref": "#/definitions/prefixo"},
+                                      "nome_de": {"type": "string", "minLength": 1, "maxLength": 80}, "nome_para": {"type": "string", "minLength": 1, "maxLength": 80}}}}
+ }
+}

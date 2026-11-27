@@ -471,6 +471,8 @@ def _instanciar(cx, nome_comp, pai, caixa, ancora, vars_, params_s, params_n, no
     if prof > PROFUNDIDADE_MAX:
         cx.P.config.append("página %d: componentes aninhados demais (máximo %d)" % (cx.n, PROFUNDIDADE_MAX)); return None
     comp = comps[nome_comp]
+    if hasattr(cx.P, "componentes_usados"):              # P1.3.7: dependências do slide
+        cx.P.componentes_usados.add(nome_comp)
     ps = dict(comp.get("parametros", {})); pn = dict(comp.get("parametros_numericos", {}))
     for k, v in (params_s or {}).items():
         if k not in ps:

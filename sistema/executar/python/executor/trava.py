@@ -12,7 +12,7 @@ Avaliação de uma trava existente (nunca se toma a trava de quem está vivo):
   · controlador e ponte mortos                  → ABANDONADA: a trava é movida (não apagada) para _travas\abandonadas
                                                    e devolvida ao executor, que marca a execução órfã como interrompida.
 Uma trava ilegível (corrompida) só é considerada abandonada depois de 'trava_sem_pulso_s' sem modificação."""
-import json, os, time
+import json, os, threading, time
 from nucleo.erros import erro
 from . import sistema as S
 
@@ -36,38 +36,50 @@ def _gravar_atomico(caminho, dados):
 
 
 class Trava:
+    """P1.3.7: pulsar, marcar e liberar são mutuamente exclusivos (mutex) e, depois de liberada, a trava NUNCA mais é
+    gravada. Antes, o pulso (outra linha de execução) podia conferir 'é minha', a liberação apagar o arquivo e o
+    pulso regravá-lo logo em seguida — a trava 'ressuscitava' com o dono vivo e sem pulso (achado da P1.3.7)."""
     def __init__(self, caminho, dados):
         self.caminho, self.dados = caminho, dados
+        self._mutex = threading.Lock()
+        self._liberada = False
 
     def _minha(self):
         d = _ler(self.caminho)
         return d is not None and d.get("execucao") == self.dados["execucao"]
 
     def pulsar(self, agora=None):
-        if not self._minha():
-            return False
-        self.dados["pulso"] = agora if agora is not None else time.time()
-        _gravar_atomico(self.caminho, self.dados)
-        return True
+        with self._mutex:
+            if self._liberada or not self._minha():
+                return False
+            self.dados["pulso"] = agora if agora is not None else time.time()
+            _gravar_atomico(self.caminho, self.dados)
+            return True
 
     def definir_ponte(self, pid):
         p = S.processo(pid)
-        self.dados["pid_ponte"], self.dados["pid_ponte_criado"] = pid, p["criado"]
+        with self._mutex:
+            self.dados["pid_ponte"], self.dados["pid_ponte_criado"] = pid, p["criado"]
         return self.pulsar()
 
     def marcar_intervencao(self, motivo):
         """a trava fica PRESA até uma pessoa conferir o programa e liberar (nunca é recuperada sozinha)."""
-        if not self._minha():
-            return False
-        self.dados.update(estado="intervencao_humana", motivo=motivo, pulso=time.time())
-        _gravar_atomico(self.caminho, self.dados)
-        return True
+        with self._mutex:
+            if self._liberada or not self._minha():
+                return False
+            self.dados.update(estado="intervencao_humana", motivo=motivo, pulso=time.time())
+            _gravar_atomico(self.caminho, self.dados)
+            return True
 
     def liberar(self):
-        if self._minha() and self.dados.get("estado") == "ativa":
-            os.remove(self.caminho)
-            return True
-        return False
+        with self._mutex:
+            if self._liberada:
+                return False
+            if self._minha() and self.dados.get("estado") == "ativa":
+                self._liberada = True                     # antes de apagar: nenhum pulso grava depois daqui
+                os.remove(self.caminho)
+                return True
+            return False
 
 
 def caminho_trava(dir_travas, programa):

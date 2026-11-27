@@ -7,6 +7,9 @@ r"""Linha de comando do executor (P1.3.6). Na raiz AGILIZE:
   py sistema\executar\python\executar.py sondar [programa]               o programa está aberto e respondendo? (só leitura)
   py sistema\executar\python\executar.py recuperar                       marca como interrompidas as execuções órfãs
   py sistema\executar\python\executar.py liberar <programa> --motivo "..."  (pessoa) libera uma trava presa em intervenção humana
+  py sistema\executar\python\executar.py exclusivo [--motivo M] [--tempo-max S] -- <comando...>
+                                                                        (P1.3.7) roda um comando manual que usa o Photoshop
+                                                                        (ex.: extrair_referencia.ps1) sob a trava do executor
 
 Saída 0 = concluído tecnicamente (ou comando ok) · 1 = falhou/recusado · 2 = uso · 3 = cancelado/interrompido.
 Concluído tecnicamente NÃO é aprovação visual nem autorização de publicação."""
@@ -56,6 +59,12 @@ def main(argv):
             _p(PG.obter(resto[0] if resto else "photoshop").sondar(CF.carregar())); return 0
         if cmd == "recuperar":
             _p(EX.recuperar_orfas("manual")); return 0
+        if cmd == "exclusivo" and "--" in resto and resto.index("--") + 1 < len(resto):
+            from executor import exclusao
+            r = exclusao.rodar(resto[resto.index("--") + 1:], _opt(resto[:resto.index("--")], "--motivo", "comando_manual"),
+                               float(_opt(resto[:resto.index("--")], "--tempo-max", "1800")))
+            sys.stdout.flush(); sys.stdout.buffer.write(r.stdout or b""); sys.stdout.buffer.write(r.stderr or b"")
+            return r.returncode
         if cmd == "liberar" and resto and _opt(resto, "--motivo"):
             _p({"trava_movida_para": TR.liberar_manual(EX.dir_travas(), resto[0], _opt(resto, "--motivo"))}); return 0
         print(__doc__); return 2

@@ -72,3 +72,5 @@ __pycache__/
 .vscode/
 Thumbs.db
 desktop.ini
+# montagem incremental (P1.3.7): cache de slides montados (PSD + selo) dentro dos projetos — regenerável, arquivado no backup
+**/cache-slides/

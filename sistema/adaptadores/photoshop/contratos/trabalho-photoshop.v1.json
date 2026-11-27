@@ -28,7 +28,7 @@
                                "resolucao": {"type": "number", "exclusiveMinimum": 0}, "paginas": {"type": "integer", "minimum": 1},
                                "fundo": {"type": "string", "enum": ["transparente", "branco"]}}},
   "previa": {"type": "object", "additionalProperties": false,
-             "properties": {"largura_max": {"type": "integer", "minimum": 16}, "por_pagina": {"type": "boolean"}}},
+             "properties": {"largura_max": {"type": "integer", "minimum": 16}, "por_pagina": {"type": "boolean"}, "paginas": {"type": "array", "items": {"type": "integer", "minimum": 1}, "maxItems": 100}}},
   "operacoes": {"type": "array", "minItems": 1,
    "items": {"type": "object", "required": ["op", "id"], "additionalProperties": false,
     "properties": {

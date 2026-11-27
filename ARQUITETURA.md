@@ -23,7 +23,7 @@ AGILIZE\
     adaptadores\photoshop\regressao\   (P1.3.1) leitura de PSD sem salvar: inventario.json + slide-NN.png + manifesto com hash
     git-hooks\                    (P1.2) pre-commit anti-chave · pre-push anti-publicação · instalar-hooks.ps1 (core.hooksPath)
     estilos\ · composicoes\       (P1.3, proposto) estilos de campanha como dados · receitas de slide
-    executar\                     (P1.3.6) executor central: estados, trava por programa, recuperação, registro — ver README da pasta (Illustrator: só a interface)
+    executar\                     (P1.3.6) executor central: estados, trava por programa, recuperação, registro; (P1.3.7) exclusao.py: chamadas diretas sob a trava — ver README da pasta (Illustrator: só a interface)
     qa\regras\                    regras.json (dados) · qa\verificadores\ (PSD/AI, ativos, prévias)
     skills-fonte\                 fonte versionada das skills (agilize-studio e especializadas)
   marcas\

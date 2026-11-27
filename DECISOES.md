@@ -76,10 +76,17 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-067 | 2026-11-26 | O executor nunca encerra o Photoshop: o cancelamento é cooperativo (arquivo `cancelar` lido pelo ES3 entre operações); se o programa não atender, só a ponte (processo do executor) é encerrada e a trava fica presa até uma pessoa liberar | Documentos do usuário podem estar abertos |
 | D-068 | 2026-11-26 | Todo final diferente de `concluido_tecnicamente` MOVE o que a execução criou para `.execucoes\<id>\incompletos` (pasta ignorada pelo Git); nova tentativa = novo id; a pasta de saída volta ao estado anterior | Nada incompleto passa por válido; evidência preservada |
 | D-069 | 2026-11-26 | Falha simulada só pela pasta de controle (`simular_falha.txt`, escrita apenas pela API de teste); o trabalho não tem campo para isso | Testes reais de falha sem abrir brecha no contrato |
+| D-070 | 2026-11-26 | Regras operacionais permanentes (dono): repositório CONGELADO durante a bateria pré-commit, com assinatura antes/depois (alteração inesperada invalida a bateria); desenvolvimento paralelo só em ambiente isolado; scripts de aplicação com destino explícito e identidade conferida (HEAD, árvore limpa); nada da etapa seguinte no repositório principal antes do commit E do backup da anterior; todo processo que usa o Photoshop sob a trava; comprimento de caminho do Windows conferido antes de gravar; evidências de incidentes preservadas — `REGRAS-OPERACIONAIS.md` seção 8 | Incidente 1 da P1.3.7 |
+| D-071 | 2026-11-26 | Cada slide é montado SOZINHO, em posição canônica (`p01`, 'Slide 01'), num documento com uma página de folga de cada lado que tem vizinha (luzes e desfoques são pintados na tela) e recomposto no panorama por DUPLICAÇÃO de camadas (nunca achatado), deslocamento e renomeação | Reutilização com editabilidade; reordenar slides do meio não refaz nada |
+| D-072 | 2026-11-26 | Chave de cache = operações canônicas + isolamento (marca, projeto, formato) + contexto da tela + documento + SHA-256 de imagens, texturas e fontes + identidade INTEIRA (conservador) + motor (cada arquivo do adaptador e do núcleo ES3); as outras categorias explicam a reconstrução | O que o Photoshop recebe decide; regra global da marca refaz tudo |
+| D-073 | 2026-11-26 | Entrada de cache só vale com SELO gravado por último; toda reutilização reconfere selo, chave, isolamento, SHA-256 e estrutura do PSD; entrada inválida é MOVIDA para `_invalidas` (nunca apagada); `reutilizar=False` remonta tudo; `produzir.produzir` (completa) segue como referência e alternativa | Nunca reutilizar resultado incompleto, corrompido ou incompatível |
+| D-074 | 2026-11-26 | Prévias: só as das páginas cujo slide ou vizinho mudou são geradas de novo; as outras são COPIADAS da entrega anterior do mesmo isolamento e conferidas por SHA-256 | Prévias afetadas, sem confiar em arquivo não conferido |
+| D-075 | 2026-11-26 | Trava: pulsar/marcar/liberar sob mutex; trava liberada nunca mais é gravada (corrige a trava 'ressuscitada' da P1.3.6) | Incidente 2 da P1.3.7 |
 
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
 - PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
 - Homologação visual da R5 — PENDENCIAS P-035.
-- Aprovação da P1.3.6 e commit dela — PENDENCIAS P-039.
+- Aprovação da P1.3.7 e commit dela — PENDENCIAS P-043.
+- Saída final pela montagem completa ou pela incremental (diferenças mínimas de texto) — PENDENCIAS P-041.
 - Regularização do software Adobe (ver PENDENCIAS P-004).

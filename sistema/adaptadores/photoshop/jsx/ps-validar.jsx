@@ -181,5 +181,6 @@ PSA.validar = (function (N, P) {
         return { "memoria_estimada_mb": N.geometria.arredondar(mb, 1), "arquivos_de_saida": f };
     }
     return { ESQUEMA: ESQUEMA, TETO: TETO, carregar_limites: carregar_limites, validar: validar, memoria_estimada_mb: memoria_estimada_mb,
-             arquivos_de_saida: arquivos_de_saida, caminho_normal: caminho_normal };
+             arquivos_de_saida: arquivos_de_saida, caminho_normal: caminho_normal,
+             conferir_caminho: conferir_caminho, lim: lim };                 // P1.3.7: usados pela recomposicao
 })(NUCLEO, PSA);

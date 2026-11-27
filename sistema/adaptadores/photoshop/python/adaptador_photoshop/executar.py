@@ -4,7 +4,7 @@
 Linha de comando: python/executar_trabalho.py (ao lado deste pacote).
 Classificação: status 'ok' só se o Photoshop respondeu ok, cada arquivo final existe, nenhum '.parcial' ficou e os
 documentos que já estavam abertos continuam abertos. Senão 'falha' — e nenhum arquivo é declarado final."""
-import datetime, glob, hashlib, json, os, subprocess
+import datetime, glob, hashlib, json, os, subprocess, sys
 from . import limites as LIM
 from . import validar as VAL
 from nucleo import config, jsonc, log, erros  # noqa: F401
@@ -59,8 +59,21 @@ def interpretar(stdout, stderr=b""):
     return {"ok": False, "etapa": "com", "erro": {"codigo": "ERRO_EXTERNO", "mensagem": (saida + (stderr or b"").decode("utf-8", "replace"))[-600:], "contexto": {}}}
 
 
+def _exclusao():
+    p = os.path.join(LIM.RAIZ, "sistema", "executar", "python")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    from executor import exclusao
+    return exclusao
+
+
 def chamar_photoshop(caminho, hash_, controle=None, tempo_max_s=1800):
-    r = subprocess.run(comando(caminho, hash_, controle), capture_output=True, timeout=tempo_max_s)
+    """chamada direta (sem o executor). P1.3.7: sob a MESMA trava do executor (exclusão mútua por programa).
+    Com 'controle' quem chama é o executor, que já tem a trava."""
+    if controle:
+        r = subprocess.run(comando(caminho, hash_, controle), capture_output=True, timeout=tempo_max_s)
+    else:
+        r = _exclusao().rodar(comando(caminho, hash_, None), "adaptador_chamada_direta", tempo_max_s)
     return interpretar(r.stdout, r.stderr)
 
 

@@ -143,18 +143,27 @@ def trabalho_demo_p135(pasta_rel, nome, imagem_rel, tokens_rel=TOKENS_FICTICIA):
             "previa": {"largura_max": 1200, "por_pagina": False}, "operacoes": ops}
 
 
+def _exclusao():
+    """P1.3.7: toda chamada direta ao Photoshop dos testes passa pela trava do executor."""
+    p = os.path.join(RAIZ, "sistema", "executar", "python")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    from executor import exclusao
+    return exclusao
+
+
 def rodar_jsx_de_teste(nome, *args):
     """roda um script de APOIO de teste (testes\\adaptador_photoshop\\es3) no Photoshop e devolve o texto."""
     jsx = os.path.join(ES3, nome)
     a = ",".join("'" + str(x).replace("'", "''") + "'" for x in args)
     cmd = ("$ps = New-Object -ComObject Photoshop.Application; [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false); "
            "Write-Output $ps.DoJavaScriptFile('%s', @(%s))" % (jsx.replace("'", "''"), a))
-    r = subprocess.run(["powershell", "-NoProfile", "-Command", cmd], capture_output=True, timeout=600)
+    r = _exclusao().rodar(["powershell", "-NoProfile", "-Command", cmd], "teste_apoio_" + nome.replace(".jsx", ""), 600)   # P1.3.7: sob a trava
     return r.stdout.decode("utf-8", "replace").strip()
 
 
 def photoshop_disponivel():
-    r = subprocess.run(["powershell", "-NoProfile", "-Command",
-                        "try { $ps = New-Object -ComObject Photoshop.Application; Write-Output $ps.Version } catch { Write-Output 'nao' }"],
-                       capture_output=True, timeout=180)
+    r = _exclusao().rodar(["powershell", "-NoProfile", "-Command",
+                           "try { $ps = New-Object -ComObject Photoshop.Application; Write-Output $ps.Version } catch { Write-Output 'nao' }"],
+                          "teste_photoshop_disponivel", 180)
     return r.stdout.decode("utf-8", "replace").strip().startswith("22.")

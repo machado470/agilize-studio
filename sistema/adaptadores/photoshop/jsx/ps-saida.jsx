@@ -28,11 +28,12 @@ PSA.saida = (function (N, P) {
         doc.resizeImage(B.U(Math.round(w * k)), B.U(Math.max(1, Math.round(h * k))), doc.resolution, ResampleMethod.BICUBIC);
     }
     function previas(ctx, T) {
-        var pv = op_(T, "previa", {}), lmax = op_(pv, "largura_max", 1600), plano, pg, i, n, nome;
+        var pv = op_(T, "previa", {}), lmax = op_(pv, "largura_max", 1600), lista = op_(pv, "paginas", null), plano, pg, i, n, nome;
         plano = ctx.doc.duplicate("PSA_PREVIA_" + ctx.execucao, true);
         try {
             if (op_(pv, "por_pagina", true) && T.documento.paginas > 1) {
                 for (i = 0; i < T.documento.paginas; i++) {
+                    if (lista !== null && !N.base.contem(lista, i + 1)) { continue; }   // P1.3.7: so as previas pedidas
                     if (ctx.pulso) { ctx.pulso("previas pagina " + (i + 1)); }   // P1.3.6: pulso/cancelamento entre paginas
                     pg = plano.duplicate("PSA_PAGINA", true);
                     try {

@@ -1,6 +1,8 @@
 """Compila briefing + estilo + receitas + tokens da marca → trabalho do adaptador Photoshop (um por formato).
 
 compilar(briefing, formato, pastas_estilos) → (trabalho, relatorio)   — função pura e determinística.
+P1.3.7: preparar(...) valida o briefing inteiro; compilar_slide(prep, i) gera UM slide sozinho (posição canônica 'p01',
+com uma página de folga de cada lado que tem vizinha) — as mesmas operações da montagem completa, deslocadas.
 
 Ordem das proteções (todas antes de qualquer chamada ao Photoshop):
   1. contratos (briefing, estilo efetivo por formato e tipo de página, receitas): campos desconhecidos, faixas, tipos;
@@ -31,6 +33,7 @@ def _r(x):
 class _Problemas:
     def __init__(self):
         self.marca, self.config, self.avisos = [], [], []
+        self.componentes_usados = set()      # P1.3.7: dependências do slide (componentes instanciados)
 
     def lancar(self):
         self.marca, self.config = list(dict.fromkeys(self.marca)), list(dict.fromkeys(self.config))   # sem repetir por página
@@ -388,7 +391,9 @@ def _itens(G, n, gc, itens, E, S, z, al, disp, resp, onde, P, regras, pagina):
 
 
 # ---------------------------------------------------------------- entrada
-def compilar(briefing, formato, pastas_estilos=None):
+def preparar(briefing, formato, pastas_estilos=None):
+    """valida o briefing INTEIRO para um formato (contratos, estilo × marca, conteúdo × receita) e devolve o que a
+    geração precisa. Nada é gerado com estilo/conteúdo inválido. Usado por compilar() e compilar_slide() (P1.3.7)."""
     C.validar(briefing, "briefing.v1")
     if formato not in briefing["formatos"]:
         raise erro("VALOR_INVALIDO", "formato '%s' não está no briefing" % formato, {"formato": formato})
@@ -418,6 +423,13 @@ def compilar(briefing, formato, pastas_estilos=None):
                                 % (i, t, S["variante"], b["largura"], b["altura"], formato, pr["largura"], pr["altura"]))
         estados.append((E, S))
     P.lancar()                                              # nada é gerado com estilo/conteúdo inválido
+    return {"briefing": briefing, "formato": formato, "res": res, "base": base, "cadeia": cadeia, "regras": regras,
+            "paginas": paginas, "fmt": fmt, "P": P, "estados": estados}
+
+
+def compilar(briefing, formato, pastas_estilos=None):
+    prep = preparar(briefing, formato, pastas_estilos)
+    paginas, fmt, P, estados, regras, res, base = prep["paginas"], prep["fmt"], prep["P"], prep["estados"], prep["regras"], prep["res"], prep["base"]
     G = _Gerador(len(paginas))
     texturas = []
     for i, pg in enumerate(paginas):
@@ -431,7 +443,36 @@ def compilar(briefing, formato, pastas_estilos=None):
                 "saida": {"pasta": briefing["saida"]["pasta"], "nome": "%s-%s" % (briefing["saida"]["nome"], formato)},
                 "documento": {"largura": fmt["documento"]["largura"], "altura": fmt["altura"], "resolucao": 72, "paginas": len(paginas), "fundo": "transparente"},
                 "previa": {"largura_max": 1600, "por_pagina": True}, "operacoes": G.ops}
-    relatorio = {"estilo": base["id"], "heranca": cadeia, "formato": formato, "marca": res.marca(),
+    relatorio = {"estilo": base["id"], "heranca": prep["cadeia"], "formato": formato, "marca": res.marca(),
                  "variantes": [{"pagina": i + 1, "tipo": pg["tipo"], "variante": estados[i][1]["variante"]} for i, pg in enumerate(paginas)],
                  "operacoes": len(G.ops), "avisos": list(dict.fromkeys(P.avisos)), "texturas": texturas, "assinatura_trabalho": log.hash_curto(jsonc.serializar(trabalho))}
     return trabalho, relatorio
+
+
+def contexto_slide(indice, total):
+    """folga (em páginas) à esquerda e à direita do slide: a mesma tela vizinha que ele tem na montagem completa."""
+    return (1 if indice > 0 else 0, 1 if indice < total - 1 else 0)
+
+
+def compilar_slide(prep, indice):
+    """P1.3.7: operações de UM slide, montado sozinho num documento com a página na posição canônica 1 (ids 'p01-',
+    grupo 'Slide 01') e uma página de folga de cada lado que tem vizinha na montagem completa. As operações são as da
+    montagem completa deslocadas e com outro prefixo de id (teste de equivalência). 'saida' fica para quem chama."""
+    briefing, paginas, fmt = prep["briefing"], prep["paginas"], prep["fmt"]
+    esq, dir_ = contexto_slide(indice, len(paginas))
+    W, H = fmt["largura"], fmt["altura"]
+    total = 1 + esq + dir_
+    P = _Problemas()
+    P.ampliacao, P.briefing = prep["P"].ampliacao, briefing
+    G = _Gerador(1)
+    E, S = prep["estados"][indice]
+    tx = _pagina(G, 1, paginas[indice], E, S, grade.pagina(esq + 1, W, H), prep["regras"], briefing.get("assinatura"), P, C.RAIZ)
+    P.lancar()
+    trabalho = {"esquema": "agilize-studio/trabalho-photoshop@1", "id": "%s-%s-slide" % (briefing["id"], prep["formato"]), "marca": dict(briefing["marca"]),
+                "saida": None,
+                "documento": {"largura": W * total, "altura": H, "resolucao": 72, "paginas": total, "fundo": "transparente"},
+                "previa": {"largura_max": 1600, "por_pagina": True, "paginas": [esq + 1]}, "operacoes": G.ops}
+    rel = {"pagina": indice + 1, "tipo": paginas[indice]["tipo"], "variante": S["variante"], "contexto": [esq, dir_], "origem_x": esq * W,
+           "operacoes": len(G.ops), "avisos": list(dict.fromkeys(P.avisos)), "texturas": list(tx or []),
+           "componentes_usados": sorted(P.componentes_usados)}
+    return trabalho, rel

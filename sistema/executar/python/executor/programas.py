@@ -46,13 +46,17 @@ class Photoshop(Programa):
     SONDA = os.path.join(EXECUTAR, "sondar_photoshop.ps1")
 
     def __init__(self):
-        from adaptador_photoshop import executar as EXE, validar as VAL, limites as LIM
-        self.EXE, self.VAL, self.LIM = EXE, VAL, LIM
+        from adaptador_photoshop import executar as EXE, validar as VAL, limites as LIM, recompor as RC
+        self.EXE, self.VAL, self.LIM, self.RC = EXE, VAL, LIM, RC
 
     def validar(self, trabalho, carimbo, ctx=None):
+        if self.RC.eh_recomposicao(trabalho):              # P1.3.7: PSDs de slide → PSD panorâmico editável
+            return self.RC.validar(trabalho, carimbo)
         return self.VAL.validar(trabalho, carimbo)
 
     def ativos(self, resolvido):
+        if self.RC.eh_recomposicao(resolvido):             # os PSDs de slide são as entradas (hash + estrutura conferidos)
+            return sorted({s["arquivo"] for s in resolvido["slides"]})
         return sorted({o["arquivo"] for o in resolvido["operacoes"] if o.get("op") == "imagem" and isinstance(o.get("arquivo"), str)})
 
     def saida(self, resolvido):
@@ -86,7 +90,8 @@ class Photoshop(Programa):
         n, pv = resolvido["saida"]["nome"], resolvido.get("previa") or {}
         nomes = [n + ".psd", n + ".previa.jpg"]
         if pv.get("por_pagina", True) and resolvido["documento"]["paginas"] > 1:
-            nomes += ["%s.pagina-%02d.jpg" % (n, i + 1) for i in range(resolvido["documento"]["paginas"])]
+            lista = pv["paginas"] if "paginas" in pv else range(1, resolvido["documento"]["paginas"] + 1)   # P1.3.7: só as pedidas
+            nomes += ["%s.pagina-%02d.jpg" % (n, i) for i in lista]
         return sorted(nomes)
 
     def versoes(self):
@@ -94,7 +99,9 @@ class Photoshop(Programa):
         contrato = os.path.join(RAIZ, "sistema", "adaptadores", "photoshop", "contratos", "trabalho-photoshop.v1.json")
         return {"adaptador": "photoshop", "limites_versao": lim.get("versao"), "limites_sha256": _sha_arquivo(self.LIM.ARQUIVO)[:16],
                 "contrato_trabalho_sha256": _sha_arquivo(contrato)[:16],
-                "es3_sha256": _sha_arquivo(os.path.join(RAIZ, "sistema", "adaptadores", "photoshop", "jsx", "ps-executar.jsx"))[:16]}
+                "es3_sha256": _sha_arquivo(os.path.join(RAIZ, "sistema", "adaptadores", "photoshop", "jsx", "ps-executar.jsx"))[:16],
+                "es3_recompor_sha256": _sha_arquivo(os.path.join(RAIZ, "sistema", "adaptadores", "photoshop", "jsx", "ps-recompor.jsx"))[:16],
+                "contrato_recomposicao_sha256": _sha_arquivo(self.RC.CONTRATO)[:16]}
 
 
 class Illustrator(Programa):

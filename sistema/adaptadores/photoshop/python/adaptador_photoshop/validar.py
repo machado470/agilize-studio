@@ -122,6 +122,9 @@ def validar(dados, carimbo):
         prob.append("documento.largura não é múltiplo de paginas")
     if len(ops) > L["operacoes_max"]:
         prob.append("operacoes: %d acima de %d" % (len(ops), L["operacoes_max"]))
+    pp = (T.get("previa") or {}).get("paginas")          # P1.3.7: só as prévias pedidas (crescentes, sem repetir, ≤ páginas)
+    if pp is not None and (pp != sorted(set(pp)) or any(not 1 <= x <= paginas for x in pp)):
+        prob.append("previa.paginas: números de página crescentes, sem repetir, de 1 a %d" % paginas)
     if prob:
         raise erro("FORA_DO_LIMITE", "trabalho fora dos limites operacionais", {"erros": prob})
     lp = d["largura"] // paginas
