@@ -68,6 +68,7 @@ PSA.elementos = (function (N, P) {
             t.position = [U(o.x), U(o.y)];                   // texto de ponto: [x, linha de base]
         }
         t.contents = o.texto.replace(/\r\n|\n/g, "\r");      // texto literal; nunca interpretado como codigo
+        t.antiAliasMethod = AntiAlias.CRISP;                 // P1.3.8: suavizacao explicita (antes vinha do padrao do programa)
         t.font = o.fonte;
         aplicar_tamanho(ctx, t, o.tamanho_px);
         t.color = B.cor(o.cor);

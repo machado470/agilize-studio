@@ -10,7 +10,10 @@ A CHAVE decide a reutilização. Ela é o SHA-256 do JSON canônico de:
     receita, componentes e fontes chegam ao Photoshop SÓ por aqui — uma mudança que não altera as operações deste
     slide não muda o resultado dele;
   · documento e prévia do slide (formato, resolução, tamanho);
-  · SHA-256 de cada arquivo que as operações abrem (imagens e texturas) e das fontes usadas (arquivo instalado);
+  · SHA-256 de cada arquivo que as operações abrem (imagens e texturas) e das fontes usadas — o ARQUIVO da fonte é
+    achado pelo nome PostScript INTERNO (P1.3.8, compositor.fontes); uma fonte ausente ou ambígua (dois arquivos
+    diferentes com o mesmo nome) é uma dependência NÃO IDENTIFICÁVEL: o manifesto a lista em 'nao_identificaveis' e
+    o cache do slide nunca é reutilizado (cache.conferir → 'dependencia_nao_identificada');
   · identidade visual INTEIRA (SHA-256 do tokens.json + campanha): conservador — uma regra global da marca refaz
     todos os slides, mesmo a que não mudaria a imagem;
   · motor relevante: SHA-256 de cada arquivo do adaptador Photoshop e do núcleo ES3 que ele carrega, do contrato
@@ -19,11 +22,11 @@ As DEMAIS categorias (conteúdo, estilo efetivo, receita, componentes usados, co
 compositor) são registradas para EXPLICAR por que um slide mudou; elas já estão refletidas nas operações."""
 import glob, hashlib, os, re
 from . import carregar as C
+from . import fontes as FT
 from nucleo import jsonc
 
 ESQUEMA = "agilize-studio/dependencias-slide@1"
-VERSAO_CACHE = 1
-_FONTES_DIRS = [os.path.join(os.environ.get("LOCALAPPDATA", ""), "Microsoft", "Windows", "Fonts"), os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")]
+VERSAO_CACHE = 2                     # 2 (P1.3.8): fontes pelo nome interno; dependências não identificáveis
 _cache_arquivos = {}
 
 
@@ -75,13 +78,12 @@ def compositor():
 
 
 def fonte(postscript):
-    """arquivo instalado da fonte (nome do arquivo = nome PostScript, como as fontes da marca estão instaladas)."""
-    for d in _FONTES_DIRS:
-        for ext in (".otf", ".ttf"):
-            p = os.path.join(d, postscript + ext)
-            if os.path.isfile(p):
-                return {"arquivo": os.path.basename(p), "sha256": sha_arquivo(p)}
-    return {"arquivo": None, "sha256": None, "aviso": "arquivo da fonte não localizado pelo nome PostScript: só o nome entra na chave"}
+    """arquivo instalado da fonte, achado pelo nome PostScript INTERNO (tabela 'name'), não pelo nome do arquivo."""
+    r = FT.resolver(postscript)
+    if r["estado"] == "identificada":
+        return {"estado": "identificada", "arquivo": r["arquivo"], "sha256": r["sha256"]}
+    return {"estado": r["estado"], "arquivo": None, "sha256": None, "candidatos": r.get("candidatos", []),
+            "aviso": "fonte %s: o arquivo usado pelo Photoshop não pode ser identificado com segurança" % r["estado"]}
 
 
 def _contratos():
@@ -119,11 +121,13 @@ def manifesto(prep, indice, trabalho, rel, isolamento):
                "resolucao": doc["resolucao"], "contexto": {"folga_esquerda": rel["contexto"][0], "folga_direita": rel["contexto"][1]}}
     decisivo = {"esquema": ESQUEMA, "isolamento": isolamento, "formato": formato, "operacoes": sha_json(ops),
                 "documento": doc, "previa": trabalho.get("previa"), "imagens": imagens, "texturas": tex,
-                "fontes": {k: v["sha256"] or ("nome:" + k) for k, v in fontes.items()},
+                "fontes": {k: v["sha256"] or ("%s:%s" % (v["estado"], k)) for k, v in fontes.items()},
                 "identidade": identidade, "motor": mot["sha256"]}
     chave = sha_json(decisivo)
+    nao_id = [{"fonte": k, "estado": v["estado"]} for k, v in sorted(fontes.items()) if v["estado"] != "identificada"]
     return {
         "esquema": ESQUEMA, "chave": chave, "isolamento": isolamento, "pagina_no_briefing": indice + 1,
+        "nao_identificaveis": nao_id,
         "dependencias": {
             "conteudo": {"sha256": sha_json(pg), "globais": sha_json({k: briefing.get(k) for k in ("assinatura", "contato")})},
             "imagens": imagens,

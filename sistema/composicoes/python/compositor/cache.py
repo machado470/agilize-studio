@@ -8,7 +8,7 @@ concluir a montagem tecnicamente e de cada arquivo ser conferido. Conteúdo:
 
 Antes de reutilizar (conferir), TUDO é checado de novo: selo legível, chave e isolamento (marca, projeto, formato)
 iguais, manifesto de dependências íntegro, cada arquivo presente com o SHA-256 do selo e o PSD estruturalmente íntegro.
-Uma entrada sem selo (montagem interrompida) ou que não confere é INVALIDADA: movida para '<cache>\_invalidas\'
+Uma entrada sem selo (montagem interrompida), com dependência não identificável (P1.3.8) ou que não confere é INVALIDADA: movida para '<cache>\_invalidas\'
 (nunca apagada) e o slide é montado de novo. Nada é sobrescrito."""
 import datetime, json, os, re
 from nucleo.erros import erro
@@ -52,10 +52,15 @@ def gravar_novo(p, dados):
     os.replace(tmp, p)
 
 
-def conferir(d, man, largura, altura):
-    """(ok, motivo, selo). Nunca lança por entrada ruim: o motivo diz o que houve."""
+def conferir(d, man, largura, altura, exigir_identificavel=True):
+    """(ok, motivo, selo). Nunca lança por entrada ruim: o motivo diz o que houve.
+    P1.3.8: se alguma dependência do slide não pode ser identificada com segurança (fonte ausente ou ambígua), a
+    entrada NUNCA é reutilizada ('dependencia_nao_identificada'): o slide é invalidado e montado de novo.
+    'exigir_identificavel=False' só serve para conferir a integridade de uma entrada recém-selada."""
     if not os.path.isdir(d):
         return False, "ausente", None
+    if exigir_identificavel and man.get("nao_identificaveis"):
+        return False, "dependencia_nao_identificada", None
     p = os.path.join(d, "selo.json")
     if not os.path.isfile(p):
         return False, "incompleta_sem_selo", None

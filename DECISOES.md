@@ -82,11 +82,17 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-073 | 2026-11-26 | Entrada de cache só vale com SELO gravado por último; toda reutilização reconfere selo, chave, isolamento, SHA-256 e estrutura do PSD; entrada inválida é MOVIDA para `_invalidas` (nunca apagada); `reutilizar=False` remonta tudo; `produzir.produzir` (completa) segue como referência e alternativa | Nunca reutilizar resultado incompleto, corrompido ou incompatível |
 | D-074 | 2026-11-26 | Prévias: só as das páginas cujo slide ou vizinho mudou são geradas de novo; as outras são COPIADAS da entrega anterior do mesmo isolamento e conferidas por SHA-256 | Prévias afetadas, sem confiar em arquivo não conferido |
 | D-075 | 2026-11-26 | Trava: pulsar/marcar/liberar sob mutex; trava liberada nunca mais é gravada (corrige a trava 'ressuscitada' da P1.3.6) | Incidente 2 da P1.3.7 |
+| D-076 | 2026-11-27 | Dois modos explícitos: REVISÃO (incremental, rápido, nome `-revisao`, prévia não aprovada) e FINAL (montagem completa, sem cache, dependências identificáveis, verificações e manifesto de produção). A montagem completa é o modo final obrigatório | P-041; dono |
+| D-077 | 2026-11-27 | Três níveis de igualdade (binário, estrutural, pixels). Igualdade binária não é exigida; a estrutural ignora só uma lista FECHADA de metadados voláteis medida em duas montagens completas da R5 | Metadados legítimos do Photoshop mudam a cada salvamento |
+| D-078 | 2026-11-27 | Fonte identificada pelo nome PostScript INTERNO; ausente ou ambígua = dependência não identificável → cache do slide invalidado e modo final recusado | `Georgia-Bold` = `georgiab.ttf`; segurança |
+| D-079 | 2026-11-27 | O adaptador fixa perfil sRGB, 8 bits, suavização de texto nítida e interpolação bicúbica automática (os valores que a R5 já usava) e registra o ambiente | Não depender das preferências do usuário |
+| D-080 | 2026-11-27 | P-041 encerrada como limitação do Photoshop: a mesma coordenada de texto é guardada como 1176,0 num documento de 3 páginas e 1175,9999999999998 no de 5; vetores idem. Não se elimina; a montagem incremental fica só para revisão | Experimento controlado; dono: não gastar tempo além disso |
+| D-081 | 2026-11-27 | Bateria por nível (rápida, afetadas, completa) com reaproveitamento por assinatura de entrada; só a completa vale para commit | Menos tempo e contexto sem afrouxar critérios |
 
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
 - PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
 - Homologação visual da R5 — PENDENCIAS P-035.
-- Aprovação da P1.3.7 e commit dela — PENDENCIAS P-043.
-- Saída final pela montagem completa ou pela incremental (diferenças mínimas de texto) — PENDENCIAS P-041.
+- Aprovação da P1.3.8 e commit dela — PENDENCIAS P-045.
+- Homologação visual da candidata a referência da R5 — PENDENCIAS P-044.
 - Regularização do software Adobe (ver PENDENCIAS P-004).

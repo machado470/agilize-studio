@@ -119,7 +119,7 @@ def montar_slides(briefing, formato, cache, paginas=None, projeto=None, pastas_e
             out.append(item)                                             # sem selo: a próxima tentativa isola e remonta
             continue
         selo = CA.selar(d, man, reg)
-        ok2, motivo2, _ = CA.conferir(d, man, doc["largura"], doc["altura"])
+        ok2, motivo2, _ = CA.conferir(d, man, doc["largura"], doc["altura"], exigir_identificavel=False)
         if not ok2:
             raise erro("VALOR_INVALIDO", "o slide recém-selado não confere", {"pagina": p, "motivo": motivo2})
         item["psd_sha256"] = selo["arquivos"][CA.NOME + ".psd"]
@@ -163,9 +163,11 @@ def _previas_reaproveitaveis(ant, slides, n, pasta_ant):
     return out
 
 
-def produzir_incremental(briefing, cache, projeto=None, pastas_estilos=None, carimbo=None, anterior=None, reutilizar=True, executar=None):
+def produzir_incremental(briefing, cache, projeto=None, pastas_estilos=None, carimbo=None, anterior=None, reutilizar=True, executar=None,
+                         modo=None):
     """entrega por montagem incremental. 'anterior': '<nome>-<formato>.incremental.json' de uma entrega anterior do
-    mesmo projeto (só para reaproveitar prévias e explicar as diferenças; os slides vêm do cache, sempre conferidos)."""
+    mesmo projeto (só para reaproveitar prévias e explicar as diferenças; os slides vêm do cache, sempre conferidos).
+    'modo' (P1.3.8, compositor.modos): campos do modo de produção gravados na entrega e no registro incremental."""
     C.validar(briefing, "briefing.v1")
     carimbo = carimbo or datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     T0 = time.perf_counter()
@@ -242,6 +244,8 @@ def produzir_incremental(briefing, cache, projeto=None, pastas_estilos=None, car
                    "previas": previas,
                    "tempos_s": {"validacao": t_validacao, "slides": t_slides, "recomposicao": t_recompor, "total": T},
                    "aprovacao_visual": "pendente", "publicacao": "bloqueada"}
+            if modo:
+                inc.update(modo)
             p_inc = os.path.join(pasta, nome + ".incremental.json")
             CA.gravar_novo(p_inc, inc)
             pecas.append({"formato": formato, "status": "ok", "execucao": registro.get("trabalho", {}).get("execucao_adaptador"),
@@ -260,6 +264,9 @@ def produzir_incremental(briefing, cache, projeto=None, pastas_estilos=None, car
                "valida_como_saida_tecnica": completa, "aprovada_para_publicacao": False,
                "aprovacao": {"status": "pendente", "regra": "aprovação visual é do dono; o motor nunca aprova nem publica"},
                "pecas": pecas}
+    if modo:
+        entrega.update(modo)
+        entrega["aprovada_para_publicacao"] = False                          # nenhum modo aprova
     os.makedirs(pasta, exist_ok=True)
     CA.gravar_novo(reg_entrega, entrega)
     return entrega

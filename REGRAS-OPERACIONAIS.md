@@ -85,3 +85,10 @@ Definidas pelo dono em 2026-11-26 (DECISOES D-070), depois do incidente da bater
 9. **Evidências preservadas.** Todo incidente é registrado no PROGRESSO com o que aconteceu, como foi recuperado e a evidência.
    - O que entra no registro: execuções e travas recuperadas, cópias e hashes.
    - Nada da evidência é apagado. Travas e execuções recuperadas ficam em `.execucoes\`, e as entradas de cache invalidadas ficam em `_invalidas\`.
+
+## 9. Testes por nível (dono, 2026-11-27 — DECISOES D-081)
+1. **Alteração pontual:** testes rápidos das suítes afetadas (`testes\bateria.py rapida`).
+2. **Integração:** as suítes afetadas com o Photoshop (`afetadas`).
+3. **Marco de aprovação:** bateria COMPLETA (`completa`), única válida para commit; repositório congelado.
+4. Não repetir baterias completas sem necessidade; nenhum critério de aceitação é afrouxado.
+5. Relatório resumido na conversa; evidência detalhada guardada localmente.

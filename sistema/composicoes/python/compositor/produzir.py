@@ -30,7 +30,8 @@ def _executor(briefing):
     return executar
 
 
-def produzir(briefing, pastas_estilos=None, carimbo=None, executar=None):
+def produzir(briefing, pastas_estilos=None, carimbo=None, executar=None, modo=None):
+    """'modo' (P1.3.8, compositor.modos): campos do modo de produção gravados na entrega (nenhum modo aprova)."""
     C.validar(briefing, "briefing.v1")
     carimbo = carimbo or datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     pasta = os.path.join(C.RAIZ, briefing["saida"]["pasta"])
@@ -62,6 +63,9 @@ def produzir(briefing, pastas_estilos=None, carimbo=None, executar=None):
                "valida_como_saida_tecnica": completa, "aprovada_para_publicacao": False,
                "aprovacao": {"status": "pendente", "regra": "aprovação visual é do dono; o motor nunca aprova nem publica"},
                "pecas": pecas}
+    if modo:
+        entrega.update(modo)
+        entrega["aprovada_para_publicacao"] = False
     os.makedirs(pasta, exist_ok=True)
     tmp = registro + ".parcial"
     with open(tmp, "x", encoding="utf-8", newline="\n") as f:

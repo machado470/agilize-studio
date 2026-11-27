@@ -16,6 +16,7 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 | 2026-11-24 | P0.3 (montagem) | **R4** com os 5 ativos reais, QA automático e visual, 3 correções | `...\V3\V3_r4_seguidores-x-clientes.psd`, `qa_r4.txt`, prévias `previa_r4_*` |
 | 2026-11-24 | **P1.1** | raiz AGILIZE STUDIO, 56 pastas, 7 documentos permanentes, `.gitignore` planejado, pontos de extensão | esta pasta; ver seção "Validação P1.1" abaixo |
 | 2026-11-25 | Commit inicial | `e4bbcd1` (P1.1 + P1.2, identidade Git só local) + backup `AGILIZE_2026-11-25_003459` (262/262, restauração do histórico testada) | `git log` |
+| 2026-11-27 | **P1.3.7** aprovada (funcional) + commit | `04d3740` (36 arquivos; bateria pré-commit com repositório congelado: 227/227 em sequência, 563 vetores, assinatura igual antes/depois; comparador de pixels validado com alterações propositais em R, G, B e alfa; trava sem ressurreição confirmada). Backup `AGILIZE_2026-11-27_075544` (9104/9104; restauração testada num clone em caminho curto: todas as suítes OK) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-26 | **P1.3.6** aprovada (técnica) + commit | `76abb34` (30 arquivos; bateria pré-commit refeita do zero depois do incidente 1: 199/199 em sequência, 563 vetores, assinatura igual antes/depois). Backup `AGILIZE_2026-11-26_185353` (4678/4678; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-26 | **P1.3.5** aprovada (técnica) + commit | `85e5913` (40 arquivos; 168/168 testes em sequência; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos; regressão R4 × R5 refeita: 0 regressões). R5 **não** homologada visualmente. Backup `AGILIZE_2026-11-26_080642` (1830/1830; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-25 | **P1.3.4** aprovada (técnica) + commit | `86806c0` (27 arquivos; 141/141 testes; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos) + backup `AGILIZE_2026-11-25_225320` (1119/1119, com histórico Git; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
@@ -28,11 +29,12 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 - **P0.3** — R4 aguardando **aprovação visual** do dono → depois exportar PNGs finais e registrar no `historico.md`.
 
 - **Encerramento P1.2 (2026-11-25)** — decisões de identidade aplicadas ao `marca.json` (fontes oficiais confirmadas; V3 = campanha; contraste 4,5:1 / 3:1 **aprovado e bloqueante**; metadados de origem preservados; neutros provisórios; CTA preferencial) · gerador 1.1.0 · **17/17 testes** · hooks versionados em `sistema\git-hooks` (`core.hooksPath`) e retestados · varredura de credenciais: 42 arquivos, 0 achados, nenhum > 1 MB · backups 96/96 e 182/182 íntegros.
-- **P1.3.7** — montagem por slide e reconstrução incremental, **aguardando aprovação do dono e autorização do commit** (ver "Validação P1.3.7"). Nada da P1.3.7 foi commitado.
+- **P1.3.8** — modos de produção e reprodutibilidade, **aguardando avaliação do dono** (ver "Validação P1.3.8"). Nada da P1.3.8 foi commitado.
+- **R5 — candidata a referência visual** gerada no modo final; **não homologada** (P-044).
 - **R5** (P1.3.5) — aprovada tecnicamente; **homologação visual pendente** (P-035).
 
 ## Próxima etapa (aguarda autorização)
-- **P1.3.8** — reprodutível (R4-ouro). **Não iniciada**; aguarda autorização.
+- **P1.3.9** — prova de 2º estilo. **Não iniciada**; aguarda autorização.
 
 ## Validação P1.2 (2026-11-24)
 - Git: `winget show Git.Git` → fornecedor The Git Development Community, instalador de github.com/git-for-windows, SHA-256 verificado pelo winget; instalado em `C:\Program Files\Git` (o instalador pediu elevação); assinatura Authenticode **válida** (CN=Johannes Schindelin). `git init -b main` local, sem remotos.
@@ -252,3 +254,30 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
   - **Trabalho pequeno:** completa 99 s · a frio 146 s · sem alteração 42 s · uma frase 58 s.
 - **Testes:** núcleo 41 · identidade 26 · adaptador 37 · composição 22 · cena 16 · regressão 26 · executor 31 · **incremental 28** (22 sem Photoshop + 6 reais) = **227/227** em sequência, com o repositório congelado e assinatura igual antes/depois. A composição falhou na 1ª rodada (falso positivo do teste 02: 'menta' casava com 'incremental'); o teste passou a exigir palavra inteira e a suíte foi refeita: 22/22. Demonstração R5 (`testes\incremental\demonstrar_r5.py`, ~25 min) à parte.
 - **Restrições:** R3/R4/R5 originais intactas; identidade oficial inalterada; skills antigas intocadas; Illustrator não aberto; nada instalado; API travada; nenhum crédito; Cachurrasco intocado; nada publicado; nenhum trabalho anterior excluído (entradas inválidas são movidas); P1.3.8 não iniciada; **P1.3.7 sem commit**; aprovação visual e publicação pendentes.
+
+## Validação P1.3.8 (2026-11-27) — modos de produção e reprodutibilidade
+- **Encerramento da P1.3.7:**
+  - 228 × 227: o "228" foi um erro de soma meu numa nota de raciocínio; o registro bruto sempre deu 41+26+37+22+16+26+31+28 = 227. Nenhum teste removido: os 7 arquivos da P1.3.6 têm a mesma contagem e só mudaram em duas linhas (trava; regex por palavra inteira, que ainda pega "menta").
+  - comparador de pixels validado com 8 alterações propositais (R, G, B e alfa em um pixel, bloco, canto, tamanho); o antigo dava "igual" em todas as de cor.
+  - bateria congelada 227/227; commit `04d3740`; backup `AGILIZE_2026-11-27_075544` (o `--help` da ferramenta não existe e disparou o backup direto — era o backup autorizado, do estado já commitado).
+  - restauração: o 1º teste, num clone em pasta profunda, falhou por caminho longo (proteção correta) e faltavam os arquivos fora do Git; refeito num caminho curto com os ativos do backup: todas as suítes OK. A incremental da P1.3.7 não respeitava `AGILIZE_SEM_PHOTOSHOP` e rodou os 6 testes reais a partir do clone (corrigido).
+- **Desenvolvimento isolado:** os módulos novos foram escritos num clone na pasta temporária enquanto a bateria rodava; o patch só entrou no repositório principal depois do commit e do backup, com conferência de HEAD e árvore limpa.
+- **Modos:** revisão (incremental, `-revisao`, prévia não aprovada) e final (completa, sem cache, manifesto de produção). Ver `sistema\composicoes\README.md`.
+- **Reprodutibilidade (R5, modo final, duas execuções):** binário diferente; **estrutura e pixels idênticos**. Contra o PSD original da R5 (motor da P1.3.5): **estrutura e pixels idênticos** — o endurecimento não mudou a saída.
+  - O binário só difere em metadados legítimos: XMP (datas, ids), IPTC, EXIF, fatias, horário de cada camada, UUID dos 12 objetos inteligentes, índice interno de texto e ruído de 1e-13 num ponto de referência de efeito.
+  - Itens conferidos: texturas determinísticas (semente → mesmo SHA-256); ordem e posição das camadas e textos; fontes pelo nome interno; perfil sRGB; 8 bits; 72 ppi; objetos inteligentes, máscaras, efeitos e luzes com pixels por camada idênticos; preferências fixadas e restauradas; motor no manifesto.
+- **P-041 (encerrada como limitação do Photoshop):**
+  - Experimento: o mesmo texto em `x = 1176` em documentos de 2160, 3240 e 5400 px. O Photoshop guarda 1176,0 nos dois menores e 1175,9999999999998 no de 5400 (a leitura pelo script dá 1176 nos três). Na R5, o mesmo vale para as bordas dos vetores (caixas 1 px maiores na incremental).
+  - Esse resíduo muda o arredondamento da borda de algumas letras e formas: slides 2 a 4 da R5, 22, 7 e 12 pixels pela imagem composta (17, 7 e 7 na extração da P1.3.7, que compara outra renderização).
+  - Decisão: a montagem completa é o modo final obrigatório; a incremental fica para revisão.
+- **Endurecimento do ambiente:** perfil sRGB, 8 bits, suavização nítida e interpolação bicúbica automática fixados com os mesmos valores de antes; configuração de cor registrada ("Europe General Purpose 3").
+- **Testes da P1.3.8:** `testes\producao\test_producao.py` 14/14 (11 sintéticos + 3 reais).
+- **Bateria completa do marco** (`testes\bateria.py completa`, repositório congelado): **240/241** em 9 suítes. Repositório inalterado, 0 travas, 0 execuções órfãs, 7/7 PSDs protegidos intactos, 0 credenciais.
+  - A falha: a regra "sem valores de marca no motor" pegou a palavra 'Georgia' (fonte da marca fictícia) num exemplo da docstring do `fontes.py`.
+  - Exemplo corrigido; nível rápido das suítes afetadas: 80/80 (composição, cena, incremental, produção).
+  - Uma rodada 'afetadas' foi interrompida por mim logo no início, ao perceber que o nível certo era o rápido. Só testes sintéticos tinham rodado; não ficou trava nem processo.
+  - **A bateria completa será refeita antes do commit da P1.3.8.**
+- **Referência candidata da R5:** `projetos\...\psd\20261127-085650-referencia-candidata\pacote\` — 5 prévias + panorâmica, celular (`celular-v2\`), inventário, manifestos, comparações (`comparacoes-v2.json`), relatório e adendo. **Não homologada.**
+- **Desempenho (R5, modo final):** 431,5 s e 433,8 s (operações 315 s, inventário 56 s, integridade 35 s, prévias 7 s, PSD 2,6 s; executor +3 s; manifesto de produção e assinaturas ~8 s; comparação em três níveis 3,5 s; celular 3,3 s). Ontem a completa levou 312 s; a lentidão é uniforme em todos os tipos de operação e já aparecia nas suítes de hoje antes de qualquer mudança (P-046).
+- **Eficiência:** `testes\bateria.py` (rápida / afetadas / completa; reaproveitamento por assinatura de entrada; relatório resumido + detalhe local). Comparação de pixels sem Photoshop (~1 s contra 40 s ou mais).
+- **Restrições:** PSDs originais intactos (7 conferidos); identidade oficial inalterada; skills antigas intocadas; Illustrator não aberto; nada instalado; API travada; nenhum crédito; Cachurrasco intocado; nada publicado; nenhuma peça exportada para publicação; P1.3.9 não iniciada; **P1.3.8 sem commit**; aprovação visual e publicação pendentes.

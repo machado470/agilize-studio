@@ -71,7 +71,8 @@ PSA.executar = (function (N, P) {
     }
     function executar(texto, hash_esperado, raiz, pasta_adaptador, dir_controle) {
         var r = { "ok": false, "programa": "Photoshop " + app.version, "etapa": "inicio" }, prefs, antes, ativo, T, L, ctx = null, i, o, val, inicial = null, C = null, t1, RC = false;
-        prefs = { "reguas": app.preferences.rulerUnits, "tipo": app.preferences.typeUnits, "dialogos": app.displayDialogs, "aspas": app.preferences.smartQuotes };
+        prefs = { "reguas": app.preferences.rulerUnits, "tipo": app.preferences.typeUnits, "dialogos": app.displayDialogs, "aspas": app.preferences.smartQuotes,
+                  "interp": app.preferences.interpolation };
         antes = abertos();
         ativo = app.documents.length > 0 ? app.activeDocument : null;
         r.documentos_abertos_antes = antes.length;
@@ -79,6 +80,7 @@ PSA.executar = (function (N, P) {
             app.displayDialogs = DialogModes.NO;
             app.preferences.rulerUnits = Units.PIXELS; app.preferences.typeUnits = TypeUnits.PIXELS;
             app.preferences.smartQuotes = false;                 // o texto fica exatamente como pedido (medido: o PS trocava ' por aspas curvas)
+            app.preferences.interpolation = ResampleMethod.BICUBICAUTOMATIC;   // P1.3.8: reamostragem fixa (nao depende da preferencia do usuario)
             C = controle_abrir(dir_controle, raiz);
             r.controlado = C.dir !== null;
             etapa(C, r, "integridade");
@@ -95,7 +97,10 @@ PSA.executar = (function (N, P) {
             ctx = { "doc": null, "doc_id": null, "mapa": {}, "ordem": [], "escalas": {}, "parciais": [], "execucao": T.execucao,
                     "base": T.saida.pasta + "/" + T.saida.nome, "kf": 72 / T.documento.resolucao };
             ctx.doc = app.documents.add(T.documento.largura, T.documento.altura, T.documento.resolucao, "AGILIZE_" + T.saida.nome + "_" + T.execucao,
-                                        NewDocumentMode.RGB, B.opcional(T.documento, "fundo", "transparente") === "branco" ? DocumentFill.WHITE : DocumentFill.TRANSPARENT);
+                                        NewDocumentMode.RGB, B.opcional(T.documento, "fundo", "transparente") === "branco" ? DocumentFill.WHITE : DocumentFill.TRANSPARENT,
+                                        1.0, BitsPerChannelType.EIGHT, "sRGB IEC61966-2.1");   // P1.3.8: perfil explicito (nao o de trabalho)
+            r.ambiente = { "configuracao_de_cor": String(app.colorSettings), "interpolacao": String(app.preferences.interpolation),
+                           "perfil_documento": String(ctx.doc.colorProfileName), "bits": String(ctx.doc.bitsPerChannel), "suavizacao_texto": "AntiAlias.CRISP" };
             ctx.doc.info.instructions = MARCA_DOC + T.execucao;
             ctx.doc_id = B.id_documento(ctx.doc);
             r.documento_id = ctx.doc_id;
@@ -132,8 +137,10 @@ PSA.executar = (function (N, P) {
         // limpeza: so o documento desta execucao; preferencias e documento ativo de volta
         try { if (ctx && ctx.doc_id) { r.fechado_apos_falha = fechar_da_execucao(ctx); } } catch (e2) { r.erro_limpeza = N.erros.normalizar(e2); }
         app.preferences.rulerUnits = prefs.reguas; app.preferences.typeUnits = prefs.tipo; app.displayDialogs = prefs.dialogos; app.preferences.smartQuotes = prefs.aspas;
+        app.preferences.interpolation = prefs.interp;
         r.preferencias_restauradas = app.preferences.rulerUnits === prefs.reguas && app.preferences.typeUnits === prefs.tipo &&
-                                     app.displayDialogs === prefs.dialogos && app.preferences.smartQuotes === prefs.aspas;
+                                     app.displayDialogs === prefs.dialogos && app.preferences.smartQuotes === prefs.aspas &&
+                                     app.preferences.interpolation === prefs.interp;
         r.documentos_preexistentes_intactos = true;
         for (i = 0; i < antes.length; i++) {
             try { if (antes[i].doc.name !== antes[i].nome) { r.documentos_preexistentes_intactos = false; } } catch (e3) { r.documentos_preexistentes_intactos = false; }

@@ -167,3 +167,10 @@ O inventário passou a informar `filtros_inteligentes` dos objetos inteligentes.
 - **Reverter:**
   1. Apague `ps-recompor.jsx` (e a linha dele no `ordem.txt`), `recompor.py` e o contrato da recomposição.
   2. Rode `git checkout <commit da P1.3.6> -- sistema/adaptadores/photoshop testes/adaptador_photoshop`.
+
+## P1.3.8 · endurecimento do ambiente
+O que vinha do Photoshop do usuário agora é fixado pelo adaptador, com os MESMOS valores que a R5 já usava (a saída não mudou: a R5 refeita é igual à original em estrutura e pixels):
+- documento criado com perfil `sRGB IEC61966-2.1`, 8 bits e pixel quadrado (antes: o perfil de trabalho das configurações de cor);
+- suavização de texto `Nítida` (`AntiAlias.CRISP`) explícita (antes: o padrão do programa);
+- interpolação `bicúbica automática` durante a execução, restaurada no fim e conferida em `preferencias_restauradas`;
+- o resultado registra o ambiente (`ambiente`: configuração de cor, interpolação, perfil, bits, suavização).

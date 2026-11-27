@@ -1,0 +1,13 @@
+{
+ "esquema": "agilize-studio/psd-protegidos@1",
+ "regra": "PSDs originais que nenhuma etapa pode modificar (R1-R4 do V3, R5). A bateria completa confere o SHA-256 de cada um. '~' = pasta do usuário; os demais caminhos são relativos à raiz do repositório.",
+ "arquivos": {
+  "~/Documents/Carrosséis/AGILIZE/2026-11-20 Seguidores x Clientes V3/V3_previa_slides-1-e-3.psd": "ce78fda8292c6788754e383ebf5585675e9c3a5164f15358e89ed015162ce9fc",
+  "~/Documents/Carrosséis/AGILIZE/2026-11-20 Seguidores x Clientes V3/V3_previa_slides-1-e-3_r2.psd": "3fafb77ce86f469002bcb86663315c338c551372d33aff3e7651a7aee9d005e1",
+  "~/Documents/Carrosséis/AGILIZE/2026-11-20 Seguidores x Clientes V3/V3_r3_seguidores-x-clientes.psd": "70fb63ca1ffb61621c134d927a0988f08dbc3dc264daaa891f583c74b34aba54",
+  "~/Documents/Carrosséis/AGILIZE/2026-11-20 Seguidores x Clientes V3/V3_r4_seguidores-x-clientes.psd": "0171db0a9917dead6ccc390eee45c2cedea0f553f0a7a392364a6e2840eff89b",
+  "~/Documents/Carrosséis/AGILIZE/2026-11-20 Seguidores x Clientes V3/V3_r4_seguidores-x-clientes_pre-qa.psd": "df5b0bda9abe6d5f018023179b7a970508613eed8bc7e89d938d09dc4f3daac7",
+  "~/Documents/Carrosséis/AGILIZE/2026-11-20 Seguidores x Clientes/AGILIZE_seguidores-x-clientes.psd": "f40538f3f3e9e5a1120768db3b66810b28ed5d4f3509305053c289c397134c3e",
+  "projetos/agilize/carrosseis/2026-11-20-seguidores-x-clientes/psd/20261126-000006/seguidores-x-clientes-r5-feed-retrato.psd": "3b82027bb84844ab91a9b476a3830d913f8c25a59f46641496d0dd134bd281f0"
+ }
+}

@@ -135,7 +135,7 @@ Atualiza só o que uma alteração afeta, reutilizando núcleo, compositor, adap
 
 **Limitações:**
 - **Folga de uma página:** um efeito que passe de uma página inteira além da borda não seria visto. Os limites atuais (desfoque ≤ 400 px, páginas ≥ 1080 px) cabem nela.
-- **Fontes:** conferidas pelo arquivo instalado com o nome PostScript; sem o arquivo, só o nome entra na chave, com aviso.
+- **Fontes:** ~~só pelo nome do arquivo~~ → desde a P1.3.8, pelo nome PostScript INTERNO (`fontes.py`); fonte ausente ou ambígua invalida o cache do slide.
 - **Versão do Photoshop:** registrada, mas fora da chave. O executor avisa quando a versão não foi testada.
 - **Identidade:** entra inteira na chave (conservador).
 - **Reordenação:** reutiliza só os slides do meio; o 1º e o último mudam de contexto de tela e são refeitos.
@@ -144,3 +144,23 @@ Atualiza só o que uma alteração afeta, reutilizando núcleo, compositor, adap
 1. Apague `incremental.py`, `dependencias.py` e `cache.py` de `compositor\`.
 2. Volte `compilar.py` e `cena.py` ao commit da P1.3.6.
 3. Os caches ficam nas pastas escolhidas, fora do Git; não precisam ser apagados.
+
+## P1.3.8 · modos de produção, fontes e reprodutibilidade
+**Dois modos explícitos** (`compositor.modos`):
+
+| | `produzir_revisao` (REVISÃO) | `produzir_final` (FINAL) |
+|---|---|---|
+| Montagem | incremental (reaproveita slides válidos do cache) | completa, num único documento (`produzir.produzir`) |
+| Cache | lê e grava | **nunca** lê nem reutiliza PSD intermediário |
+| Prioridade | velocidade | reprodutibilidade |
+| Identificação | nome com `-revisao`; `natureza: previa_de_revisao_nao_aprovada` | `natureza: producao_final_tecnica` + manifesto `<nome>.producao.json` |
+| Antes do Photoshop | validação normal | todas as dependências identificáveis com segurança (fontes, imagens, texturas, identidade); senão recusa |
+| Depois | registro incremental | verificações técnicas (hashes, inventário, perfil sRGB, sem achatamento, preferências restauradas, documentos do usuário intactos) + assinaturas binária, estrutural e de pixels do PSD |
+
+Nos dois: `aprovacao_visual: pendente`, `publicacao: bloqueada`, `apta_para_publicacao: false`. Uma conclusão técnica não autoriza publicação. A montagem completa é o modo final OBRIGATÓRIO (P-041).
+
+**Fontes** (`fontes.py`): o Photoshop escolhe a fonte pelo nome PostScript interno (tabela `name`, registro 6), não pelo nome do arquivo. O índice lê a tabela de cada `.ttf/.otf/.ttc/.otc` das pastas de fontes do Windows e dos caminhos registrados no Registro (somente leitura). `resolver(nome)` → `identificada` (um único conteúdo), `nao_localizada` ou `ambigua` (dois arquivos diferentes com o mesmo nome). Exemplo real: `Georgia-Bold` está em `georgiab.ttf` (a P1.3.7 não achava).
+- Cache: uma fonte não identificada entra no manifesto em `nao_identificaveis`; `cache.conferir` devolve `dependencia_nao_identificada` e o slide é invalidado (movido para `_invalidas\`) e montado de novo — nunca reutilizado. `VERSAO_CACHE = 2`.
+- Modo final: recusa antes do Photoshop (`dependencia_nao_identificada`).
+
+**Reverter a P1.3.8:** `git checkout <commit da P1.3.7> -- sistema testes` e apagar `compositor\fontes.py`, `compositor\modos.py`, `sistema\regressao\psd.py`, `sistema\regressao\celular.py`, `testes\bateria.py`, `testes\psd-protegidos.json` e `testes\producao\`. Os caches da P1.3.8 (versão 2) não conferem com o motor antigo e são remontados, nunca reutilizados.

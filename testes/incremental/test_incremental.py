@@ -363,7 +363,7 @@ class Sintetico(unittest.TestCase):
         self.assertIn("ps-recompor.jsx", open(os.path.join(jsx, "ordem.txt"), encoding="utf-8").read())
 
 
-@unittest.skipUnless(os.environ.get("AGILIZE_PHOTOSHOP", "1") == "1", "Photoshop desligado")
+@unittest.skipUnless(os.environ.get("AGILIZE_PHOTOSHOP", "1") == "1" and os.environ.get("AGILIZE_SEM_PHOTOSHOP") != "1", "Photoshop desligado")
 class Real(unittest.TestCase):
     """trabalhos pequenos da marca fictícia (3 slides 1200×1200), em sequência, todos pelo executor."""
     @classmethod
