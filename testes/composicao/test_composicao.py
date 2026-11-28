@@ -283,6 +283,18 @@ class A_EstilosEConteudo(_ComEstilosTemporarios):
                 "luz": BASE + ["pai", "pagina", "retangulo", "cor", "desfoque_px", "opacidade", "modo_mistura", "recortar_em"],
                 "transformar": BASE + ["alvo", "pagina", "escala_pct", "rotacao_graus", "mover_para", "dx", "dy"],
                 "alinhar": BASE + ["alvo", "pagina", "referencia", "horizontal", "vertical"]}
+        def assinatura_dirs():
+            import hashlib
+            out = {}
+            for d in ("sistema/nucleo", "sistema/identidade", "marcas"):
+                for r_, _, fs in os.walk(os.path.join(RAIZ, d)):
+                    if "__pycache__" in r_:
+                        continue
+                    for f_ in fs:
+                        with open(os.path.join(r_, f_), "rb") as h:
+                            out[os.path.relpath(os.path.join(r_, f_), RAIZ)] = hashlib.sha256(h.read()).hexdigest()
+            return out
+        antes = assinatura_dirs()
         for letra in ("a", "b"):
             for est in ("noturno-teste", "editorial-teste", "noturno-variacao-teste"):
                 b = briefing(letra, est)
@@ -291,8 +303,11 @@ class A_EstilosEConteudo(_ComEstilosTemporarios):
                     for o in t["operacoes"]:
                         self.assertIn(o["op"], P133, (est, o["op"]))
                         self.assertTrue(set(o) - {"op", "id"} <= set(P133[o["op"]]), (est, o["op"], set(o) - set(P133[o["op"]])))
-        r = subprocess.run(["git", "-C", RAIZ, "diff", "--quiet", "HEAD", "--", "sistema/nucleo", "sistema/identidade", "marcas"])
-        self.assertEqual(r.returncode, 0)                                        # núcleo, identidade e marcas continuam intocados
+        # P1.3.9: a propriedade é "o compositor NÃO altera núcleo, identidade nem marcas ao compilar". O 'git diff' vazio
+        # reprovava qualquer etapa que mudasse esses arquivos de propósito (antes do commit); agora a prova é direta:
+        # SHA-256 de cada arquivo antes e depois de compilar todos os estilos de teste. A identidade PERMANENTE da marca
+        # é fixada por hash em testes/identidade/test_identidade.py (test_21 e test_27).
+        self.assertEqual(assinatura_dirs(), antes)
 
 
 class A_Entrega(unittest.TestCase):

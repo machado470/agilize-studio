@@ -1,0 +1,198 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "problema",
+ "descricao": "Pergunta recorrente em fundo preto, com a semana inteira marcada.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 3
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 60,
+   "max_linhas": 1
+  },
+  "texto": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 1
+  },
+  "itens": {
+   "tipo": "lista",
+   "obrigatorio": true,
+   "min_itens": 7,
+   "max_itens": 7,
+   "max_caracteres": 3
+  }
+ },
+ "variantes": {
+  "editorial-pergunta": {
+   "descricao": "marca e chapéu; O QUE EU / POSTO / HOJE? em três pesos; faixa da semana com um ponto por dia; apoio na base",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {},
+    "elementos": [
+     {
+      "tipo": "componente",
+      "componente": "selo-marca",
+      "nome": "MARCA AGILIZE",
+      "ancora": {
+       "x": 96,
+       "y": 178,
+       "alinhamento": "esquerda"
+      },
+      "parametros": {
+       "papel": "assinatura"
+      }
+     },
+     {
+      "tipo": "linhas",
+      "campo": "texto",
+      "papel": "rotulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 600,
+      "slots": [
+       {
+        "y": 300,
+        "nome": "CHAPÉU"
+       }
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "titulo",
+      "papel": "titulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 460
+       },
+       {
+        "y": 676,
+        "papel": "destaque_neutro"
+       },
+       {
+        "y": 892
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "fio",
+      "nome": "FIO DA SEMANA",
+      "caixa": [
+       96,
+       1000,
+       888,
+       2
+      ],
+      "parametros": {
+       "cor": "texto"
+      },
+      "parametros_numericos": {
+       "opac": 35
+      }
+     },
+     {
+      "tipo": "lista",
+      "grupo": "SEMANA",
+      "campo": "itens",
+      "componente": "dia",
+      "slots": [
+       {
+        "caixa": [
+         96.0,
+         1034,
+         126.86,
+         80
+        ]
+       },
+       {
+        "caixa": [
+         222.86,
+         1034,
+         126.86,
+         80
+        ]
+       },
+       {
+        "caixa": [
+         349.72,
+         1034,
+         126.86,
+         80
+        ]
+       },
+       {
+        "caixa": [
+         476.58,
+         1034,
+         126.86,
+         80
+        ]
+       },
+       {
+        "caixa": [
+         603.44,
+         1034,
+         126.86,
+         80
+        ]
+       },
+       {
+        "caixa": [
+         730.3,
+         1034,
+         126.86,
+         80
+        ]
+       },
+       {
+        "caixa": [
+         857.16,
+         1034,
+         126.86,
+         80
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "APOIO",
+      "campo": "subtitulo",
+      "papel": "subtitulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 1240
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

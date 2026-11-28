@@ -88,11 +88,17 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-079 | 2026-11-27 | O adaptador fixa perfil sRGB, 8 bits, suavização de texto nítida e interpolação bicúbica automática (os valores que a R5 já usava) e registra o ambiente | Não depender das preferências do usuário |
 | D-080 | 2026-11-27 | P-041 encerrada como limitação do Photoshop: a mesma coordenada de texto é guardada como 1176,0 num documento de 3 páginas e 1175,9999999999998 no de 5; vetores idem. Não se elimina; a montagem incremental fica só para revisão | Experimento controlado; dono: não gastar tempo além disso |
 | D-081 | 2026-11-27 | Bateria por nível (rápida, afetadas, completa) com reaproveitamento por assinatura de entrada; só a completa vale para commit | Menos tempo e contexto sem afrouxar critérios |
+| D-082 | 2026-11-27 | Campanha `editorial-papel` na camada de CAMPANHA (papel, tinta, cinza claro, Space Grotesk Light); identidade permanente intocada e agora fixada por hash (test_21); estilo editorial é escolha desta campanha, não padrão | Dono autorizou o Light só nesta campanha |
+| D-083 | 2026-11-27 | Nenhuma estatística sem comprovação nas peças: o "3h" do conceito virou a repetição semanal da pergunta | Dono |
+| D-084 | 2026-11-27 | Laranja como TEXTO só sobre preto (6,9:1); sobre papel (2,6:1) só em formas — conferido pelo compositor | Regra de contraste aprovada |
+| D-085 | 2026-11-27 | Campanha NÃO contorna a marca: o gerador recusa cor de campanha com nome de cor oficial, tipografia de campanha com nome de tipografia oficial (os tokens de campanha têm prioridade) e campos de regra numa campanha; a identidade permanente é fixada por hash e testada contra 11 tipos de mudança | Pedido do dono após a P1.3.9 |
+| D-086 | 2026-11-27 | Backup: princípio da deduplicação por SHA-256 aprovado; implementação só após nova aprovação (ver `docs\P-047-POLITICA-DE-BACKUP.md`) | Dono |
 
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.
 - PA-01, PA-02, PA-06, PA-07 do `marca.json` — PENDENCIAS P-016.
 - Homologação visual da R5 — PENDENCIAS P-035.
-- Aprovação da P1.3.8 e commit dela — PENDENCIAS P-045.
+- P1.3.9: avaliação visual e técnica da campanha 'Improviso custa caro' — PENDENCIAS P-049.
+- Política de backup (P-047) — `docs\P-047-POLITICA-DE-BACKUP.md`.
 - Homologação visual da candidata a referência da R5 — PENDENCIAS P-044.
 - Regularização do software Adobe (ver PENDENCIAS P-004).

@@ -134,14 +134,37 @@ class TestIdentidade(unittest.TestCase):
 # ------------------------------------------------------------------ P1.3.2a
 FICTICIA = os.path.join(RAIZ, "testes", "identidade", "fixtures", "marca-ficticia")
 # SHA-256 dos derivados oficiais da AGILIZE no commit 60aad0a: a P1.3.2a não pode mudar nenhum byte
+# P1.3.9 (dono, 2026-11-27, DECISOES D-082): a campanha 'editorial-papel' foi ACRESCENTADA na camada de campanha;
+# os arquivos mudaram por isso. A parte PERMANENTE da identidade continua fixada em HASH_IDENTIDADE_PERMANENTE.
 HASHES_AGILIZE = {
-    "marca.json": "b4ae6a44822705ab9c05bb26b5421d522129b7d90a8c50f4e68832228dbd9158",
-    "gerados/base.css": "92e36b6eb2ca2163b101beae958a40cd7f3f4d057dfc1319e635a1902aab6905",
-    "gerados/cores.ase": "ab2c5c290d08f921a1e6b722dd618b84dfd6a5d0e7ea2388035f8848cfba09e0",
-    "gerados/marca.jsx": "1ea800f4d06cd11fbcb4080b5b87298ddefaa42cb65d31e27ba2801fc92add8e",
-    "gerados/tabela-de-tokens.md": "57d370bbc935c9f47e9a952b8c5ac5e5fc1a5ff0783cbb8465b023bb25243a4a",
-    "gerados/tokens.json": "705fd8b2b4dfb3be9d08f0a6675e7442f3b4a7e52b65666b0941c5fee7086006",
+    "marca.json": "32b8fd79030481ff48a5a6d2bf6f81a5a1ed43dbeaf757f59265508684cd81ba",
+    "gerados/base.css": "7f69134d4730b2645c0f4b5e1f31f10632017ff733deb0239889b3b5422b8aea",
+    "gerados/cores.ase": "b976dbdb49280397b556a5881902a76c43c1e638858946321dc4bd6e013640f7",
+    "gerados/marca.jsx": "58ee5a7a7fdc23341ac376a9950a8463486c2b87adfcbe36e1b11112254578d1",
+    "gerados/tabela-de-tokens.md": "062ccd9c9464f99735747a673cecf014f6d7c01eac5887821016fe99c0816756",
+    "gerados/tokens.json": "f0f26b087cf4654c2872e8c66b44a5d63fb5ba9623eec20f3331c6b9e81228d0",
 }
+# oficial + padrões + provisório + pendências + metadados da marca (JSON canônico): o MESMO desde a P1.2/encerramento
+# 2026-11-25. Uma campanha nova não muda este valor; qualquer mudança na identidade permanente o muda.
+HASH_IDENTIDADE_PERMANENTE = "5afe00ea509e795d19ef6d2d07f56201a67f70d0f4b93999b059504bfb28b65b"
+SECOES_PERMANENTES = ("esquema", "marca", "oficial", "padroes", "provisorio", "pendente_aprovacao")
+
+
+def problemas_identidade_permanente(d):
+    """o que mudou na identidade PERMANENTE de um marca.json carregado (vazio = intacta). Campanhas podem crescer."""
+    import hashlib
+    out = []
+    extras = sorted(set(d) - set(SECOES_PERMANENTES) - {"campanhas"})
+    if extras:
+        out.append("seção nova fora de 'campanhas': %s" % extras)
+    faltam = [k for k in SECOES_PERMANENTES if k not in d]
+    if faltam:
+        out.append("seção permanente ausente: %s" % faltam)
+        return out
+    perm = {k: d[k] for k in SECOES_PERMANENTES}
+    if hashlib.sha256(json.dumps(perm, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest() != HASH_IDENTIDADE_PERMANENTE:
+        out.append("identidade permanente alterada")
+    return out
 
 
 def _checar(v, sch):
@@ -205,6 +228,7 @@ class TestIndependenciaDeMarcaP132a(unittest.TestCase):
         for nome, b in g.items():
             self.assertEqual(hashlib.sha256(b).hexdigest(), HASHES_AGILIZE["gerados/" + nome], nome)
         self.assertEqual(idt.papeis(self.ag)["destaque"], "laranja")                  # vem da regra genérica (1º gradiente)
+        self.assertEqual(problemas_identidade_permanente(self.ag), [])
 
     def test_22_gerador_sem_nomes_de_cor_da_agilize(self):
         """procura no código do gerador os nomes de cor e tokens da AGILIZE (o 'preto' que sobra é o NOME DO CAMPO
@@ -221,12 +245,66 @@ class TestIndependenciaDeMarcaP132a(unittest.TestCase):
         for g in d["oficial"]["gradientes"].values():
             g["de"], g["para"] = ren[g["de"]], ren[g["para"]]
         wm = d["provisorio"]["wordmark"]; wm["cor"] = ren[wm["cor"]]; wm["ponto"]["cor"] = ren[wm["ponto"]["cor"]]
-        for ef in d["campanhas"]["v3-campanha-cobre"]["efeitos"].values():
-            if "cor" in ef: ef["cor"] = ren.get(ef["cor"], ef["cor"])
-        for par in d["campanhas"]["v3-campanha-cobre"]["contraste_pares"]:
-            par["texto"], par["fundo"] = ren.get(par["texto"], par["texto"]), ren.get(par["fundo"], par["fundo"])
+        for nome_c, camp in d["campanhas"].items():                                   # P1.3.9: TODAS as campanhas
+            if nome_c.startswith("_"):
+                continue
+            for ef in camp.get("efeitos", {}).values():
+                if "cor" in ef: ef["cor"] = ren.get(ef["cor"], ef["cor"])
+            for par in camp.get("contraste_pares", []):
+                par["texto"], par["fundo"] = ren.get(par["texto"], par["texto"]), ren.get(par["fundo"], par["fundo"])
         self.assertEqual(idt.validar_esquema(d) + idt.validar_semantica(d, checar_fontes=False)[0], [])
         self.assertEqual(idt.marca_compat(d), idt.marca_compat(self.ag))
+
+    def test_27_identidade_permanente_detecta_mudanca_nao_autorizada(self):
+        """P1.3.9: a proteção de test_21 continua pegando QUALQUER mudança na parte permanente; uma campanha nova não."""
+        muta = {
+            "cor oficial (hex)": lambda d: d["oficial"]["cores"][next(iter(d["oficial"]["cores"]))].update(hex="#123456"),
+            "cor oficial nova": lambda d: d["oficial"]["cores"].__setitem__("extra", {"hex": "#000001", "uso": "x", "origem": "x"}),
+            "fonte oficial (postscript)": lambda d: next(iter(d["oficial"]["tipografia"].values()))["postscript"].update({"700": "Outra-Bold"}),
+            "margem segura": lambda d: d["padroes"]["margens"].update(segura_px=d["padroes"]["margens"]["segura_px"] - 1),
+            "contraste mínimo": lambda d: d["padroes"]["contraste"].update(manchete_min=2.0),
+            "tamanho mínimo": lambda d: next(iter(d["padroes"]["tipografia_minimos_px"].values())).update(min=1),
+            "wordmark provisório": lambda d: d["provisorio"]["wordmark"].update(texto="OUTRA"),
+            "pendência aprovada": lambda d: d["pendente_aprovacao"][0].update(status="aprovado"),
+            "metadados da marca": lambda d: d["marca"].update(cta_padrao="Compre já"),
+            "seção nova": lambda d: d.__setitem__("regras_extras", {}),
+            "seção removida": lambda d: d.pop("padroes"),
+        }
+        for nome, f in muta.items():
+            d = copy.deepcopy(self.ag); f(d)
+            self.assertNotEqual(problemas_identidade_permanente(d), [], nome)
+        d = copy.deepcopy(self.ag)
+        d["campanhas"]["nova-campanha"] = copy.deepcopy(d["campanhas"]["editorial-papel"])
+        self.assertEqual(problemas_identidade_permanente(d), [])                     # campanha nova não mexe na identidade
+
+    def test_28_campanha_nao_contorna_a_marca(self):
+        """P1.3.9: uma campanha não redefine cor oficial, não ocupa nome de tipografia oficial (tokens com prioridade),
+        não declara regras e não passa contraste abaixo do aprovado. Vale para a AGILIZE e para a marca fictícia."""
+        for base in (self.ag, self.fi):
+            camp = {"status": "teste", "uso_futuro": "opcional", "cores": {"papel_teste": {"hex": "#F5F2EE", "uso": "x", "origem": "x"}}}
+            ok = copy.deepcopy(base); ok["campanhas"]["campanha-ok"] = copy.deepcopy(camp)
+            self.assertEqual(idt.validar_esquema(ok) + idt.validar_semantica(ok, checar_fontes=False)[0], [])
+            cor_of = next(iter(base["oficial"]["cores"])); tip_of = next(iter(base["oficial"]["tipografia"]))
+            tentativas = {
+                "redefine cor oficial": lambda c: c["cores"].__setitem__(cor_of, {"hex": "#FF0000", "uso": "x", "origem": "x"}),
+                "redefine cor oficial com outra grafia": lambda c: c["cores"].__setitem__(cor_of.replace("_", "-").upper(), {"hex": "#FF0000", "uso": "x", "origem": "x"}),
+                "ocupa tipografia oficial": lambda c: c.__setitem__("tipografia", {tip_of: {"familia": "Outra", "pesos": [700], "postscript": {"700": "Outra-Bold"}}}),
+                "declara padrões": lambda c: c.__setitem__("padroes", {"margens": {"segura_px": 10}}),
+                "declara contraste": lambda c: c.__setitem__("contraste", {"manchete_min": 1.5}),
+                "par abaixo do contraste aprovado": lambda c: c.__setitem__("contraste_pares", [{"texto": "papel_teste", "fundo": "papel_teste", "papel": "manchete"}]),
+            }
+            for nome, f in tentativas.items():
+                d = copy.deepcopy(base); c = copy.deepcopy(camp); f(c); d["campanhas"]["campanha-x"] = c
+                erros = idt.validar_esquema(d) + idt.validar_semantica(d, checar_fontes=False)[0]
+                aprovado = base["padroes"]["contraste"]["_status"].upper().startswith("APROVADO")
+                if nome == "par abaixo do contraste aprovado" and not aprovado:     # mínimo só PROPOSTO: aviso, não erro
+                    self.assertTrue(any("contraste" in a for a in idt.validar_semantica(d, checar_fontes=False)[1]), base["marca"]["id"])
+                    continue
+                self.assertNotEqual(erros, [], (base["marca"]["id"], nome))
+        self.assertTrue(set(idt.tokens(self.ag)) >= {"cor-laranja", "contraste-manchete-min"})
+        for nome, t in idt.tokens(self.ag).items():                                  # campanha só gera cor e fonte
+            if t["camada"] == "campanha":
+                self.assertRegex(nome, r"^camp-[a-z0-9-]+-(cor|fonte)-", nome)
 
     def test_23_marca_ficticia_gera_e_valida_todos_os_derivados(self):
         self.assertEqual(idt.validar_esquema(self.fi), [])

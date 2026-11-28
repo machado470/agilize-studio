@@ -1,6 +1,6 @@
 // GERADO AUTOMATICAMENTE a partir de marcas/agilize/identidade/marca.json — NÃO EDITE ESTE ARQUIVO.
 // Para mudar: edite marca.json e rode  py sistema\identidade\gerar.py marcas\agilize
-// fonte sha256=b4ae6a44822705ab9c05bb26b5421d522129b7d90a8c50f4e68832228dbd9158 · gerador 1.1.0 · esquema agilize-studio/marca@1
+// fonte sha256=32b8fd79030481ff48a5a6d2bf6f81a5a1ed43dbeaf757f59265508684cd81ba · gerador 1.1.0 · esquema agilize-studio/marca@1
 // MARCA_ESTUDIO = identidade completa; TOKENS = valores planos; MARCA = formato esperado pela skill carrossel-photoshop.
 var MARCA_ESTUDIO = {
  "esquema": "agilize-studio/marca@1",
@@ -318,6 +318,74 @@ var MARCA_ESTUDIO = {
      "papel": "manchete"
     }
    ]
+  },
+  "editorial-papel": {
+   "status": "P1.3.9 \u00b7 campanha 'Improviso custa caro' (2026-11-27) \u2014 candidata, aguardando aprova\u00e7\u00e3o visual do dono",
+   "uso_futuro": "opcional \u2014 escolha criativa DESTA campanha (editorial minimalista), N\u00c3O \u00e9 padr\u00e3o da marca (dono, 2026-11-27)",
+   "cores": {
+    "papel": {
+     "hex": "#F5F2EE",
+     "uso": "fundo claro editorial",
+     "origem": "neutro provis\u00f3rio 'papel' (PA-05) adotado nesta campanha"
+    },
+    "tinta": {
+     "hex": "#4A4642",
+     "uso": "texto de apoio sobre papel (8,4:1)",
+     "origem": "P1.3.9, cinza quente derivado do papel"
+    },
+    "cinza_claro": {
+     "hex": "#B8B2AA",
+     "uso": "texto de apoio sobre preto (9,4:1)",
+     "origem": "P1.3.9, cinza quente derivado do papel"
+    }
+   },
+   "tipografia": {
+    "display": {
+     "familia": "Space Grotesk",
+     "pesos": [
+      300
+     ],
+     "postscript": {
+      "300": "SpaceGrotesk-Light"
+     },
+     "licenca": "SIL OFL 1.1",
+     "nota": "peso Light autorizado pelo dono s\u00f3 para esta campanha (2026-11-27); a fonte oficial de t\u00edtulos segue Space Grotesk Bold"
+    }
+   },
+   "efeitos": {},
+   "protagonistas": "nenhum objeto 3D: tipografia, fios e formas com prop\u00f3sito",
+   "contraste_pares": [
+    {
+     "texto": "preto",
+     "fundo": "papel",
+     "papel": "manchete"
+    },
+    {
+     "texto": "tinta",
+     "fundo": "papel",
+     "papel": "apoio"
+    },
+    {
+     "texto": "papel",
+     "fundo": "preto",
+     "papel": "manchete"
+    },
+    {
+     "texto": "cinza_claro",
+     "fundo": "preto",
+     "papel": "apoio"
+    },
+    {
+     "texto": "laranja",
+     "fundo": "preto",
+     "papel": "manchete"
+    },
+    {
+     "texto": "preto",
+     "fundo": "laranja",
+     "papel": "apoio"
+    }
+   ]
   }
  },
  "provisorio": {
@@ -464,6 +532,11 @@ var TOKENS = {
  "camp-v3-campanha-cobre-fonte-display": "Barlow Condensed",
  "camp-v3-campanha-cobre-fonte-display-ps-800": "BarlowCondensed-ExtraBold",
  "camp-v3-campanha-cobre-fonte-display-ps-900": "BarlowCondensed-Black",
+ "camp-editorial-papel-cor-papel": "#F5F2EE",
+ "camp-editorial-papel-cor-tinta": "#4A4642",
+ "camp-editorial-papel-cor-cinza-claro": "#B8B2AA",
+ "camp-editorial-papel-fonte-display": "Space Grotesk",
+ "camp-editorial-papel-fonte-display-ps-300": "SpaceGrotesk-Light",
  "prov-cor-papel": "#F5F2EE",
  "prov-cor-grafite": "#121212",
  "prov-cor-tinta-2": "#5A5A5A",

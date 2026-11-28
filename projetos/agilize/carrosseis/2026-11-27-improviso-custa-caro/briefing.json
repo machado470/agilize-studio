@@ -1,0 +1,85 @@
+{
+ "esquema": "agilize-studio/briefing@1",
+ "id": "improviso-custa-caro",
+ "marca": {
+  "tokens": "marcas/agilize/identidade/gerados/tokens.json",
+  "campanha": "editorial-papel"
+ },
+ "estilo": "agilize-editorial-papel",
+ "receitas": [
+  "projetos/agilize/carrosseis/2026-11-27-improviso-custa-caro/receitas"
+ ],
+ "formatos": [
+  "feed-retrato"
+ ],
+ "assinatura": "AGILIZE",
+ "contato": "@_grupoagilize",
+ "saida": {
+  "pasta": "projetos/agilize/carrosseis/2026-11-27-improviso-custa-caro/psd",
+  "nome": "improviso-custa-caro"
+ },
+ "paginas": [
+  {
+   "tipo": "capa",
+   "texto": "MARKETING COM MÉTODO",
+   "titulo": "IMPRO-\nVISO\nCUSTA CARO.",
+   "subtitulo": "Sem processo, cada post\né um recomeço."
+  },
+  {
+   "tipo": "problema",
+   "texto": "TODA SEMANA, A MESMA PERGUNTA",
+   "titulo": "O QUE EU\nPOSTO\nHOJE?",
+   "enfase": [
+    {
+     "campo": "titulo",
+     "linha": 3,
+     "tipo": "destaque"
+    }
+   ],
+   "itens": [
+    "SEG",
+    "TER",
+    "QUA",
+    "QUI",
+    "SEX",
+    "SÁB",
+    "DOM"
+   ],
+   "subtitulo": "Sem método, toda pauta começa do zero."
+  },
+  {
+   "tipo": "conteudo",
+   "texto": "SINAIS DE IMPROVISO",
+   "titulo": "O IMPROVISO\nAPARECE ASSIM:",
+   "itens": [
+    "Post sem objetivo claro.",
+    "Promoção de última hora.",
+    "Bio que não diz o que vende."
+   ]
+  },
+  {
+   "tipo": "metodo",
+   "texto": "O QUE MUDA O JOGO",
+   "titulo": "PROCESSO\nTRANSFORMA\nPRESENÇA\nem venda.",
+   "subtitulo": "É assim que trabalhamos na"
+  },
+  {
+   "tipo": "cta",
+   "texto": "A ESCOLHA É SUA",
+   "titulo": "TROQUE O\nIMPROVISO\nPOR\nMÉTODO.",
+   "enfase": [
+    {
+     "campo": "titulo",
+     "linha": 2,
+     "tipo": "negado"
+    },
+    {
+     "campo": "titulo",
+     "linha": 4,
+     "tipo": "destaque"
+    }
+   ],
+   "cta": "FALE COM A AGILIZE"
+  }
+ ]
+}

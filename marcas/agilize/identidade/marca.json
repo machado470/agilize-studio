@@ -137,6 +137,31 @@
         { "texto": "branco", "fundo": "luz_2", "papel": "manchete" },
         { "texto": "laranja_2", "fundo": "luz_2", "papel": "manchete" }
       ]
+    },
+    "editorial-papel": {
+      "status": "P1.3.9 · campanha 'Improviso custa caro' (2026-11-27) — candidata, aguardando aprovação visual do dono",
+      "uso_futuro": "opcional — escolha criativa DESTA campanha (editorial minimalista), NÃO é padrão da marca (dono, 2026-11-27)",
+      "cores": {
+        "papel": { "hex": "#F5F2EE", "uso": "fundo claro editorial", "origem": "neutro provisório 'papel' (PA-05) adotado nesta campanha" },
+        "tinta": { "hex": "#4A4642", "uso": "texto de apoio sobre papel (8,4:1)", "origem": "P1.3.9, cinza quente derivado do papel" },
+        "cinza_claro": { "hex": "#B8B2AA", "uso": "texto de apoio sobre preto (9,4:1)", "origem": "P1.3.9, cinza quente derivado do papel" }
+      },
+      "tipografia": {
+        "display": {
+          "familia": "Space Grotesk", "pesos": [300], "postscript": { "300": "SpaceGrotesk-Light" }, "licenca": "SIL OFL 1.1",
+          "nota": "peso Light autorizado pelo dono só para esta campanha (2026-11-27); a fonte oficial de títulos segue Space Grotesk Bold"
+        }
+      },
+      "efeitos": {},
+      "protagonistas": "nenhum objeto 3D: tipografia, fios e formas com propósito",
+      "contraste_pares": [
+        { "texto": "preto", "fundo": "papel", "papel": "manchete" },
+        { "texto": "tinta", "fundo": "papel", "papel": "apoio" },
+        { "texto": "papel", "fundo": "preto", "papel": "manchete" },
+        { "texto": "cinza_claro", "fundo": "preto", "papel": "apoio" },
+        { "texto": "laranja", "fundo": "preto", "papel": "manchete" },
+        { "texto": "preto", "fundo": "laranja", "papel": "apoio" }
+      ]
     }
   },
 

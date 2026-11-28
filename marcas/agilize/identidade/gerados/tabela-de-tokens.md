@@ -1,6 +1,6 @@
 <!-- GERADO AUTOMATICAMENTE a partir de marcas/agilize/identidade/marca.json — NÃO EDITE ESTE ARQUIVO. -->
 <!-- Para mudar: edite marca.json e rode  py sistema\identidade\gerar.py marcas\agilize -->
-<!-- fonte sha256=b4ae6a44822705ab9c05bb26b5421d522129b7d90a8c50f4e68832228dbd9158 · gerador 1.1.0 · esquema agilize-studio/marca@1 -->
+<!-- fonte sha256=32b8fd79030481ff48a5a6d2bf6f81a5a1ed43dbeaf757f59265508684cd81ba · gerador 1.1.0 · esquema agilize-studio/marca@1 -->
 
 # Tokens · AGILIZE
 
@@ -66,6 +66,11 @@ Camadas: **oficial** (identidade permanente) · **padrao** (regras de produção
 | `camp-v3-campanha-cobre-fonte-display` | Barlow Condensed | fonte | escolha criativa da campanha — NÃO é fonte oficial da AGILIZE (D-006) |
 | `camp-v3-campanha-cobre-fonte-display-ps-800` | BarlowCondensed-ExtraBold | postscript |  |
 | `camp-v3-campanha-cobre-fonte-display-ps-900` | BarlowCondensed-Black | postscript |  |
+| `camp-editorial-papel-cor-papel` | #F5F2EE | cor | neutro provisório 'papel' (PA-05) adotado nesta campanha |
+| `camp-editorial-papel-cor-tinta` | #4A4642 | cor | P1.3.9, cinza quente derivado do papel |
+| `camp-editorial-papel-cor-cinza-claro` | #B8B2AA | cor | P1.3.9, cinza quente derivado do papel |
+| `camp-editorial-papel-fonte-display` | Space Grotesk | fonte | peso Light autorizado pelo dono só para esta campanha (2026-11-27); a fonte oficial de títulos segue Space Grotesk Bold |
+| `camp-editorial-papel-fonte-display-ps-300` | SpaceGrotesk-Light | postscript |  |
 
 ## provisorio
 
@@ -86,6 +91,17 @@ Camadas: **oficial** (identidade permanente) · **padrao** (regras de produção
 | texto_escuro | laranja | apoio | 6.68:1 | 4.5:1 | sim |
 | branco | luz_2 | manchete | 8.36:1 | 3.0:1 | sim |
 | laranja_2 | luz_2 | manchete | 3.59:1 | 3.0:1 | sim |
+
+## Contraste · campanha editorial-papel (limiares APROVADO pelo dono em 2026-11-25)
+
+| texto | fundo | papel | razão | alvo | ok |
+|---|---|---|---|---|---|
+| preto | papel | manchete | 17.64:1 | 3.0:1 | sim |
+| tinta | papel | apoio | 8.38:1 | 4.5:1 | sim |
+| papel | preto | manchete | 17.64:1 | 3.0:1 | sim |
+| cinza_claro | preto | apoio | 9.36:1 | 4.5:1 | sim |
+| laranja | preto | manchete | 6.89:1 | 3.0:1 | sim |
+| preto | laranja | apoio | 6.89:1 | 4.5:1 | sim |
 
 ## Pendente de aprovação do dono
 

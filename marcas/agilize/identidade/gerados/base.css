@@ -1,6 +1,6 @@
 /* GERADO AUTOMATICAMENTE a partir de marcas/agilize/identidade/marca.json — NÃO EDITE ESTE ARQUIVO. */
 /* Para mudar: edite marca.json e rode  py sistema\identidade\gerar.py marcas\agilize */
-/* fonte sha256=b4ae6a44822705ab9c05bb26b5421d522129b7d90a8c50f4e68832228dbd9158 · gerador 1.1.0 · esquema agilize-studio/marca@1 */
+/* fonte sha256=32b8fd79030481ff48a5a6d2bf6f81a5a1ed43dbeaf757f59265508684cd81ba · gerador 1.1.0 · esquema agilize-studio/marca@1 */
 :root{
   --agilize-cor-preto: #0B0B0B; /* oficial */
   --agilize-cor-laranja: #FF6B00; /* oficial */
@@ -42,6 +42,10 @@
   --agilize-camp-v3-campanha-cobre-cor-texto-escuro: #1F0A00; /* campanha */
   --agilize-camp-v3-campanha-cobre-cor-lateral-3d: #A63F00; /* campanha */
   --agilize-camp-v3-campanha-cobre-fonte-display: "Barlow Condensed"; /* campanha */
+  --agilize-camp-editorial-papel-cor-papel: #F5F2EE; /* campanha */
+  --agilize-camp-editorial-papel-cor-tinta: #4A4642; /* campanha */
+  --agilize-camp-editorial-papel-cor-cinza-claro: #B8B2AA; /* campanha */
+  --agilize-camp-editorial-papel-fonte-display: "Space Grotesk"; /* campanha */
   --agilize-prov-cor-papel: #F5F2EE; /* provisorio */
   --agilize-prov-cor-grafite: #121212; /* provisorio */
   --agilize-prov-cor-tinta-2: #5A5A5A; /* provisorio */

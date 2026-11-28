@@ -272,11 +272,15 @@ def main(argv):
                                        and not v["arquivos_maiores_que_1mb"] and not v["remotos_git"] and v["hook_pre_push_bloqueia"]
                                        and not v["travas_ativas"] and not v["execucoes_sem_estado_final"]
                                        and not v["psd_protegidos"]["alterados"] and not v["possiveis_credenciais"])
+        # P1.3.9: na completa (sempre COM Photoshop) nenhum teste pode ser pulado — um pulo esconde uma conferência
+        # (ex.: evidência ES3 do Photoshop desatualizada depois de mudar tokens.json da marca).
+        resumo["pulados"] = sum(s["pulados"] for s in resumo["suites"])
+        resumo["valida_para_commit"] = resumo["valida_para_commit"] and resumo["pulados"] == 0
         print("repositório inalterado: %s · travas ativas: %d · execuções sem estado final: %d · PSDs protegidos alterados: %d/%d · "
-              "credenciais: %d · diff-check: %s · válida para commit: %s" % (
+              "credenciais: %d · diff-check: %s · pulados: %d · válida para commit: %s" % (
                   resumo["repositorio_inalterado"], len(v["travas_ativas"]), len(v["execucoes_sem_estado_final"]),
                   len(v["psd_protegidos"]["alterados"]), v["psd_protegidos"]["conferidos"], len(v["possiveis_credenciais"]),
-                  v["diff_check_ok"], resumo["valida_para_commit"]))
+                  v["diff_check_ok"], resumo["pulados"], resumo["valida_para_commit"]))
     total = sum(s["testes"] for s in resumo["suites"])
     print("total: %d testes em %d suíte(s) · detalhes em %s" % (total, len(resumo["suites"]), os.path.relpath(pasta, RAIZ)))
     with open(os.path.join(pasta, "resumo.json"), "x", encoding="utf-8", newline="\n") as f:

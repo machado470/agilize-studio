@@ -1,0 +1,151 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "metodo",
+ "descricao": "Citação de virada: aspas gigantes, manchete em escada e a linha do método; a marca assina.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 60,
+   "max_linhas": 4
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 1
+  },
+  "texto": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 1
+  }
+ },
+ "variantes": {
+  "editorial-citacao": {
+   "descricao": "chapéu e fio; abre-aspas; PROCESSO / TRANSFORMA / PRESENÇA / em venda.; reta com seta; 'É assim que trabalhamos na' + AGILIZE grande",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {},
+    "elementos": [
+     {
+      "tipo": "linhas",
+      "campo": "texto",
+      "papel": "rotulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 600,
+      "slots": [
+       {
+        "y": 172,
+        "nome": "CHAPÉU"
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "fio",
+      "nome": "FIO",
+      "caixa": [
+       96,
+       212,
+       888,
+       2
+      ],
+      "parametros": {
+       "cor": "texto"
+      },
+      "parametros_numericos": {
+       "opac": 100
+      }
+     },
+     {
+      "tipo": "componente",
+      "componente": "aspas",
+      "nome": "ABRE-ASPAS",
+      "ancora": {
+       "x": 96,
+       "y": 500,
+       "alinhamento": "esquerda"
+      }
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "CITAÇÃO",
+      "campo": "titulo",
+      "papel": "titulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 500
+       },
+       {
+        "y": 610
+       },
+       {
+        "y": 720
+       },
+       {
+        "y": 900,
+        "papel": "destaque_menor"
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "reta-metodo",
+      "nome": "LINHA DO MÉTODO",
+      "caixa": [
+       96,
+       960,
+       888,
+       52
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "ASSINATURA",
+      "campo": "subtitulo",
+      "papel": "subtitulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 1122
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "selo-marca",
+      "nome": "MARCA AGILIZE (protagonista)",
+      "ancora": {
+       "x": 96,
+       "y": 1250,
+       "alinhamento": "esquerda"
+      },
+      "parametros": {
+       "papel": "assinatura_grande"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

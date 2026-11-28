@@ -1,0 +1,142 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "capa",
+ "descricao": "Capa editorial: palavra-tema em escala máxima, dividida; a linha do improviso.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 3
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 80,
+   "max_linhas": 2
+  },
+  "texto": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 1
+  }
+ },
+ "variantes": {
+  "editorial-capa": {
+   "descricao": "cabeçalho com marca e chapéu; IMPRO-/VISO em Light gigante; CUSTA CARO. em Bold; zigue-zague laranja; apoio na base",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {},
+    "elementos": [
+     {
+      "tipo": "componente",
+      "componente": "selo-marca",
+      "nome": "MARCA AGILIZE",
+      "ancora": {
+       "x": 96,
+       "y": 178,
+       "alinhamento": "esquerda"
+      },
+      "parametros": {
+       "papel": "assinatura"
+      }
+     },
+     {
+      "tipo": "linhas",
+      "campo": "texto",
+      "papel": "rotulo",
+      "x": 984,
+      "alinhamento": "direita",
+      "largura_max": 600,
+      "slots": [
+       {
+        "y": 172,
+        "nome": "CHAPÉU"
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "fio",
+      "nome": "FIO",
+      "caixa": [
+       96,
+       212,
+       888,
+       2
+      ],
+      "parametros": {
+       "cor": "texto"
+      },
+      "parametros_numericos": {
+       "opac": 100
+      }
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "titulo",
+      "papel": "titulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 500,
+        "papel": "destaque_neutro"
+       },
+       {
+        "y": 716,
+        "papel": "destaque_neutro"
+       },
+       {
+        "y": 872
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "zigue-zague",
+      "nome": "LINHA DO IMPROVISO",
+      "caixa": [
+       96,
+       950,
+       888,
+       120
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "APOIO",
+      "campo": "subtitulo",
+      "papel": "subtitulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 760,
+      "slots": [
+       {
+        "y": 1192
+       },
+       {
+        "y": 1244
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

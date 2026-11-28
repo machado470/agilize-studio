@@ -1,0 +1,151 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "cta",
+ "descricao": "Contracapa em preto: o improviso riscado, o método em laranja, botão e marca protagonista.",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 50,
+   "max_linhas": 4
+  },
+  "texto": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 1
+  },
+  "cta": {
+   "tipo": "cta",
+   "obrigatorio": true,
+   "max_caracteres": 30
+  }
+ },
+ "variantes": {
+  "editorial-troca": {
+   "descricao": "chapéu e fio; TROQUE O / IMPROVISO (riscado) / POR / MÉTODO. (laranja); botão com a reta; AGILIZE grande e contato",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {},
+    "elementos": [
+     {
+      "tipo": "linhas",
+      "campo": "texto",
+      "papel": "rotulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 600,
+      "slots": [
+       {
+        "y": 172,
+        "nome": "CHAPÉU"
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "fio",
+      "nome": "FIO",
+      "caixa": [
+       96,
+       212,
+       888,
+       2
+      ],
+      "parametros": {
+       "cor": "texto"
+      },
+      "parametros_numericos": {
+       "opac": 35
+      }
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "MANCHETE",
+      "campo": "titulo",
+      "papel": "titulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 360
+       },
+       {
+        "y": 536,
+        "papel": "destaque_menor"
+       },
+       {
+        "y": 668
+       },
+       {
+        "y": 880
+       }
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "botao",
+      "campo": "cta",
+      "caixa": [
+       96,
+       960,
+       620,
+       112
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "reta-metodo",
+      "nome": "LINHA DO MÉTODO",
+      "caixa": [
+       740,
+       990,
+       244,
+       52
+      ]
+     },
+     {
+      "tipo": "componente",
+      "componente": "selo-marca",
+      "nome": "MARCA AGILIZE (protagonista)",
+      "ancora": {
+       "x": 96,
+       "y": 1250,
+       "alinhamento": "esquerda"
+      },
+      "parametros": {
+       "papel": "assinatura_grande"
+      }
+     },
+     {
+      "tipo": "linhas",
+      "campo": "contato",
+      "papel": "contato",
+      "x": 984,
+      "alinhamento": "direita",
+      "largura_max": 400,
+      "slots": [
+       {
+        "y": 1246,
+        "nome": "HANDLE"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

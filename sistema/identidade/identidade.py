@@ -204,6 +204,9 @@ def paleta(dados, campanha=None):
     return p
 
 
+CAMPOS_CAMPANHA = {"status", "uso_futuro", "cores", "tipografia", "efeitos", "iluminacao", "protagonistas", "contraste_pares"}
+
+
 def campanhas(dados):
     return [k for k in dados["campanhas"] if not k.startswith("_")]
 
@@ -251,6 +254,25 @@ def validar_semantica(dados, checar_fontes=True):
     # campanhas
     familias_oficiais = {f["familia"] for f in of["tipografia"].values()}
     cmin = dados["padroes"]["contraste"]
+    # P1.3.9: uma campanha NÃO contorna a identidade permanente. Ela não redefine cor oficial nem ocupa o nome de uma
+    # tipografia oficial (os tokens 'camp-<id>-cor-<nome>' / 'camp-<id>-fonte-<nome>-*' têm prioridade dentro da campanha
+    # e sobreporiam os oficiais), e não declara regras (padrões, contraste, margens): só cores, fontes, efeitos e notas.
+    slug_cores_of = {_slug(k) for k in cores_of}
+    slug_tip_of = {_slug(k) for k in of["tipografia"]}
+    neutros = dict(_itens(dados["provisorio"].get("neutros")))
+    for c in campanhas(dados):
+        cp = dados["campanhas"][c]
+        extras = sorted(set(cp) - CAMPOS_CAMPANHA)
+        if extras:
+            erros.append("campanhas.%s: campo(s) %s não permitido(s) — campanha não declara regras nem identidade" % (c, ", ".join(extras)))
+        for k, v in cp.get("cores", {}).items():
+            if _slug(k) in slug_cores_of:
+                erros.append("campanhas.%s.cores.%s redefine uma cor OFICIAL (proibido: a identidade permanente não muda por campanha)" % (c, k))
+            elif k in neutros and isinstance(v, dict) and str(v.get("hex", "")).upper() != str(neutros[k].get("hex", "")).upper():
+                avisos.append("campanhas.%s.cores.%s sobrepõe o provisório '%s' com outro valor (só dentro da campanha)" % (c, k, k))
+        for k in cp.get("tipografia", {}):
+            if _slug(k) in slug_tip_of:
+                erros.append("campanhas.%s.tipografia.%s usa o nome de uma tipografia OFICIAL (sobreporia os tokens 'fonte-%s-*')" % (c, k, _slug(k)))
     for c in campanhas(dados):
         cp = dados["campanhas"][c]; pal = paleta(dados, c)
         if "obrigat" in cp.get("uso_futuro", "").lower():

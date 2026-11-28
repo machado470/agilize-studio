@@ -14,7 +14,7 @@ AGILIZE\
     nucleo\contratos\             (P1.3.2) contratos de configuração (formato-producao.v1.json) — ver nucleo\README.md
     nucleo\CONTRATO-DE-SEGURANCA.md (P1.3.2a) validações obrigatórias no Python antes da execução Adobe; recusa; conferências no ES3
     composicoes\                 (P1.3.4) contratos briefing/estilo/receita + receitas\<tipo>.json + python\compositor (estilo → trabalho do adaptador); P1.3.5: cena.py (cena + componentes) e texturas.py (grão determinístico) — ver README
-    estilos\<id>\estilo.json     (P1.3.4) estilos de produção: agilize-campanha-cobre (P1.3.5, com componentes); estilos fictícios de teste ficam em testes\composicao\fixtures
+    estilos\<id>\estilo.json     (P1.3.4) estilos de produção: agilize-campanha-cobre (P1.3.5, com componentes); agilize-editorial-papel (P1.3.9); estilos fictícios de teste ficam em testes\composicao\fixtures
     adaptadores\photoshop\        (P1.3.3) adaptador profissional: jsx\ps-*.jsx (global PSA) + python\adaptador_photoshop (validação obrigatória, execução COM) + limites.json + contratos\trabalho-photoshop.v1.json — ver README
     adaptadores\illustrator\      vetores, pranchetas, amostras, exportação SVG/PDF/PNG
     adaptadores\_video-futuro\    ponto de extensão (P5)

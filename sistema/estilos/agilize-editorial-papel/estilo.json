@@ -1,0 +1,125 @@
+{
+ "esquema": "agilize-studio/estilo@1",
+ "id": "agilize-editorial-papel",
+ "nome": "AGILIZE · editorial papel (P1.3.9): papel claro e preto, tipografia por escala e peso, fios e formas com propósito",
+ "_sobre": "Escolha CRIATIVA da campanha 'editorial-papel' (P1.3.9, 2026-11-27): NÃO é padrão da marca. Só configuração: cores e fontes vêm dos tokens da marca/campanha; regras da marca (tamanhos, margem, contraste aprovado) são conferidas pelo compositor. Laranja como TEXTO só sobre preto (laranja/papel = 2,6:1, abaixo do mínimo); sobre papel o laranja aparece só em formas. Narrativa gráfica: a linha em zigue-zague é o improviso (capa); a reta com seta é o método (slides 4 e 5).",
+ "marcas": ["agilize"],
+ "paleta": {
+  "fundo": "{cor-papel}",
+  "texto": "{cor-preto}",
+  "texto_apoio": "{cor-tinta}",
+  "destaque": "{cor-preto}",
+  "superficie": "{cor-preto}",
+  "texto_na_superficie": "{cor-papel}",
+  "sombra": "#000000",
+  "laranja": "{cor-laranja}",
+  "preto": "{cor-preto}",
+  "papel": "{cor-papel}"
+ },
+ "fundo": {
+  "tipo": "solido",
+  "grao": {"nome": "GRÃO DE PAPEL", "semente": 20261127, "desvio": 18, "opacidade": 22, "modo": "sobrepor"}
+ },
+ "tipografia": {
+  "titulo": {"fonte": "{fonte-titulo-ps-700}", "tamanho_px": 108, "papel_marca": "manchete", "cor": "texto", "rastreamento": -20},
+  "destaque": {"fonte": "{fonte-display-ps-300}", "tamanho_px": 226, "papel_marca": "destaque", "cor": "destaque", "rastreamento": -30},
+  "destaque_neutro": {"fonte": "{fonte-display-ps-300}", "tamanho_px": 226, "papel_marca": "destaque", "cor": "texto", "rastreamento": -30},
+  "destaque_menor": {"fonte": "{fonte-display-ps-300}", "tamanho_px": 168, "papel_marca": "destaque", "cor": "destaque", "rastreamento": -20},
+  "numero": {"fonte": "{fonte-display-ps-300}", "tamanho_px": 150, "papel_marca": "destaque", "cor": "texto", "rastreamento": -20},
+  "aspas": {"fonte": "{fonte-display-ps-300}", "tamanho_px": 240, "papel_marca": "destaque", "cor": "texto", "rastreamento": 0},
+  "subtitulo": {"fonte": "{fonte-texto-ps-500}", "tamanho_px": 40, "papel_marca": "apoio", "cor": "texto_apoio", "rastreamento": 0},
+  "texto": {"fonte": "{fonte-texto-ps-400}", "tamanho_px": 38, "papel_marca": "apoio", "cor": "texto_apoio", "rastreamento": 0},
+  "item": {"fonte": "{fonte-texto-ps-600}", "tamanho_px": 40, "papel_marca": "apoio", "cor": "texto", "rastreamento": 0},
+  "rotulo": {"fonte": "{fonte-texto-ps-600}", "tamanho_px": 22, "papel_marca": "rotulo", "cor": "texto_apoio", "rastreamento": 120},
+  "cta": {"fonte": "{fonte-titulo-ps-700}", "tamanho_px": 44, "papel_marca": "rotulo", "cor": "preto", "rastreamento": 20, "sobre": "laranja"},
+  "assinatura": {"fonte": "{fonte-titulo-ps-700}", "tamanho_px": 64, "papel_marca": "assinatura", "cor": "texto", "rastreamento": 0},
+  "assinatura_grande": {"fonte": "{fonte-titulo-ps-700}", "tamanho_px": 112, "papel_marca": "assinatura", "cor": "texto", "rastreamento": -10},
+  "contato": {"fonte": "{fonte-texto-ps-500}", "tamanho_px": 34, "papel_marca": "apoio", "cor": "texto_apoio", "rastreamento": 0}
+ },
+ "enfase": {
+  "destaque": {"papel": "destaque"},
+  "negado": {"papel": "destaque_menor", "cor": "texto_apoio", "opacidade": 75, "risco": {"cor": "laranja", "espessura_px": 12, "folga_px": 6}},
+  "espaco_palavra_px": 24
+ },
+ "espacamento": {"margem_px": 96, "respiro_px": 24},
+ "composicao": {"capa": "editorial-capa", "problema": "editorial-pergunta", "conteudo": "editorial-sintomas", "metodo": "editorial-citacao", "cta": "editorial-troca"},
+ "protagonista": {"ajuste": "conter", "ausente": "falhar", "efeitos": []},
+ "marca": {"posicao": "topo_esquerda", "paginas": "nenhuma"},
+ "cta": {"forma": "retangulo", "cor_fundo": "laranja", "altura_px": 112, "largura_fator": 0.62},
+ "itens": {"marcador": "nenhum"},
+ "componentes": {
+  "selo-marca": {
+   "_sobre": "assinatura em texto + ponto laranja (provisória até o logotipo oficial, PA-01). Âncora = início da linha de base.",
+   "nome": "MARCA AGILIZE",
+   "parametros": {"papel": "assinatura"},
+   "camadas": [
+    {"nome": "AGILIZE", "texto": "$assinatura", "papel": "$papel", "x": [0, 0, 0], "y": [0, 0, 0]},
+    {"nome": "PONTO", "forma": "elipse", "cor": "laranja", "ret": [[0, 0, 0, 0], [0, 0, 0, -0.28], [0, 0, 0, 0.28], [0, 0, 0, 0]], "encostar": {"em": "AGILIZE", "espaco": [0, 0, 0, 0.1]}}
+   ]
+  },
+  "fio": {
+   "_sobre": "fio editorial que ocupa a caixa (régua de cabeçalho, separador de linhas)",
+   "nome": "FIO",
+   "parametros": {"cor": "texto"},
+   "parametros_numericos": {"opac": 100},
+   "camadas": [{"nome": "FIO", "forma": "retangulo", "cor": "$cor", "opacidade_de": "opac", "ret": [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 1, 0]]}]
+  },
+  "zigue-zague": {
+   "_sobre": "O IMPROVISO: linha laranja quebrada, de ritmo irregular, de ponta a ponta da caixa (espessura 14 px).",
+   "nome": "LINHA DO IMPROVISO",
+   "camadas": [
+    {"nome": "ZIGUE-ZAGUE", "forma": "poligono", "cor": "laranja", "pontos": [
+     [[0, 0, 0], [0, 0.55, 0]], [[0.08, 0, 0], [0, 0.1, 0]], [[0.19, 0, 0], [0, 0.85, 0]], [[0.27, 0, 0], [0, 0.25, 0]], [[0.4, 0, 0], [0, 1, 0]],
+     [[0.49, 0, 0], [0, 0, 0]], [[0.64, 0, 0], [0, 0.7, 0]], [[0.77, 0, 0], [0, 0.3, 0]], [[0.88, 0, 0], [0, 0.9, 0]], [[1, 0, 0], [0, 0.45, 0]],
+     [[1, 0, 0], [0, 0.45, 14]], [[0.88, 0, 0], [0, 0.9, 14]], [[0.77, 0, 0], [0, 0.3, 14]], [[0.64, 0, 0], [0, 0.7, 14]], [[0.49, 0, 0], [0, 0, 14]],
+     [[0.4, 0, 0], [0, 1, 14]], [[0.27, 0, 0], [0, 0.25, 14]], [[0.19, 0, 0], [0, 0.85, 14]], [[0.08, 0, 0], [0, 0.1, 14]], [[0, 0, 0], [0, 0.55, 14]]
+    ]}
+   ]
+  },
+  "reta-metodo": {
+   "_sobre": "O MÉTODO: a mesma linha laranja, agora reta e com direção (seta). Responde ao zigue-zague da capa.",
+   "nome": "LINHA DO MÉTODO",
+   "camadas": [
+    {"nome": "RETA", "forma": "retangulo", "cor": "laranja", "ret": [[0, 0, 0], [0, 0.5, -7], [1, 0, -40], [0, 0.5, 7]]},
+    {"nome": "SETA", "forma": "poligono", "cor": "laranja", "pontos": [[[1, 0, -52], [0, 0, 0]], [[1, 0, 0], [0, 0.5, 0]], [[1, 0, -52], [0, 1, 0]]]}
+   ]
+  },
+  "dia": {
+   "_sobre": "um dia da semana: rótulo + ponto laranja (a mesma pergunta todo dia)",
+   "nome": "DIA $texto",
+   "camadas": [
+    {"nome": "$texto", "texto": "$texto", "papel": "rotulo", "x": [0.5, 0, 0], "y": [0, 0, 22], "alinhamento": "centro"},
+    {"nome": "PONTO", "forma": "elipse", "cor": "laranja", "ret": [[0.5, 0, -11], [0, 0, 46], [0.5, 0, 11], [0, 0, 68]]}
+   ]
+  },
+  "sintoma": {
+   "_sobre": "linha de índice editorial: fio preto, marcador laranja, numeral leve e o sintoma",
+   "nome": "SINTOMA $numero",
+   "camadas": [
+    {"nome": "FIO", "forma": "retangulo", "cor": "texto", "ret": [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 0, 2]]},
+    {"nome": "MARCADOR", "forma": "retangulo", "cor": "laranja", "ret": [[0, 0, 0], [0, 0, 0], [0, 0, 72], [0, 0, 8]]},
+    {"nome": "NUMERO $numero", "texto": "$numero", "papel": "numero", "x": [0, 0, -6], "y": [0, 0, 162]},
+    {"nome": "$texto", "texto": "$texto", "papel": "item", "x": [0, 0, 250], "y": [0, 0, 124], "caber": [1, 0, -250]}
+   ]
+  },
+  "aspas": {
+   "_sobre": "abre-aspas tipográfico gigante (glifo, não conteúdo)",
+   "nome": "ASPAS",
+   "camadas": [{"nome": "ABRE-ASPAS", "texto": "“", "papel": "aspas", "x": [0, 0, -8], "y": [0, 0, 0]}]
+  },
+  "botao": {
+   "_sobre": "botão retangular laranja com texto preto (6,9:1) e seta preta",
+   "nome": "BOTÃO CTA",
+   "camadas": [
+    {"nome": "FACE", "forma": "retangulo", "cor": "laranja", "ret": [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 1, 0]]},
+    {"nome": "TEXTO CTA", "texto": "$texto", "papel": "cta", "x": [0, 0, 44], "y": [0, 0.5, 16], "caber": [1, 0, -150]},
+    {"nome": "SETA HASTE", "forma": "retangulo", "cor": "preto", "ret": [[1, 0, -88], [0, 0.5, -3], [1, 0, -56], [0, 0.5, 3]]},
+    {"nome": "SETA PONTA", "forma": "poligono", "cor": "preto", "pontos": [[[1, 0, -62], [0, 0.5, -16]], [[1, 0, -40], [0, 0.5, 0]], [[1, 0, -62], [0, 0.5, 16]]]}
+   ]
+  }
+ },
+ "por_tipo": {
+  "problema": {"paleta": {"fundo": "{cor-preto}", "texto": "{cor-papel}", "texto_apoio": "{cor-cinza-claro}", "destaque": "{cor-laranja}"}},
+  "cta": {"paleta": {"fundo": "{cor-preto}", "texto": "{cor-papel}", "texto_apoio": "{cor-cinza-claro}", "destaque": "{cor-laranja}"}}
+ }
+}

@@ -16,6 +16,7 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 | 2026-11-24 | P0.3 (montagem) | **R4** com os 5 ativos reais, QA automático e visual, 3 correções | `...\V3\V3_r4_seguidores-x-clientes.psd`, `qa_r4.txt`, prévias `previa_r4_*` |
 | 2026-11-24 | **P1.1** | raiz AGILIZE STUDIO, 56 pastas, 7 documentos permanentes, `.gitignore` planejado, pontos de extensão | esta pasta; ver seção "Validação P1.1" abaixo |
 | 2026-11-25 | Commit inicial | `e4bbcd1` (P1.1 + P1.2, identidade Git só local) + backup `AGILIZE_2026-11-25_003459` (262/262, restauração do histórico testada) | `git log` |
+| 2026-11-27 | **P1.3.8** aprovada (condicional) + commit | `f783e5b` (25 arquivos; `testes\bateria.py completa` 241/241 em sequência, repositório congelado, assinatura igual antes/depois, 0 travas, 0 execuções órfãs, 7/7 PSDs protegidos, 0 credenciais, 563 vetores). Backup `AGILIZE_2026-11-27_185438` (13189/13189; restauração testada em caminho curto: 9 suítes OK sem Photoshop) | `.execucoes\baterias\20261127-180256-completa\`; `RESTAURAR.md` do backup |
 | 2026-11-27 | **P1.3.7** aprovada (funcional) + commit | `04d3740` (36 arquivos; bateria pré-commit com repositório congelado: 227/227 em sequência, 563 vetores, assinatura igual antes/depois; comparador de pixels validado com alterações propositais em R, G, B e alfa; trava sem ressurreição confirmada). Backup `AGILIZE_2026-11-27_075544` (9104/9104; restauração testada num clone em caminho curto: todas as suítes OK) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-26 | **P1.3.6** aprovada (técnica) + commit | `76abb34` (30 arquivos; bateria pré-commit refeita do zero depois do incidente 1: 199/199 em sequência, 563 vetores, assinatura igual antes/depois). Backup `AGILIZE_2026-11-26_185353` (4678/4678; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
 | 2026-11-26 | **P1.3.5** aprovada (técnica) + commit | `85e5913` (40 arquivos; 168/168 testes em sequência; 563 vetores; credenciais, hooks, finais de linha e binários conferidos; PSDs intactos; regressão R4 × R5 refeita: 0 regressões). R5 **não** homologada visualmente. Backup `AGILIZE_2026-11-26_080642` (1830/1830; restauração por clone testada) | `git log`; `RESTAURAR.md` do backup |
@@ -29,12 +30,12 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 - **P0.3** — R4 aguardando **aprovação visual** do dono → depois exportar PNGs finais e registrar no `historico.md`.
 
 - **Encerramento P1.2 (2026-11-25)** — decisões de identidade aplicadas ao `marca.json` (fontes oficiais confirmadas; V3 = campanha; contraste 4,5:1 / 3:1 **aprovado e bloqueante**; metadados de origem preservados; neutros provisórios; CTA preferencial) · gerador 1.1.0 · **17/17 testes** · hooks versionados em `sistema\git-hooks` (`core.hooksPath`) e retestados · varredura de credenciais: 42 arquivos, 0 achados, nenhum > 1 MB · backups 96/96 e 182/182 íntegros.
-- **P1.3.8** — modos de produção e reprodutibilidade, **aguardando avaliação do dono** (ver "Validação P1.3.8"). Nada da P1.3.8 foi commitado.
+- **P1.3.9** — campanha 'Improviso custa caro' (conceito 1, estilo editorial papel) montada pelo motor comum; candidata no modo final **aguardando avaliação visual e técnica do dono** (ver "Validação P1.3.9"). Nada da P1.3.9 foi commitado.
 - **R5 — candidata a referência visual** gerada no modo final; **não homologada** (P-044).
 - **R5** (P1.3.5) — aprovada tecnicamente; **homologação visual pendente** (P-035).
 
 ## Próxima etapa (aguarda autorização)
-- **P1.3.9** — prova de 2º estilo. **Não iniciada**; aguarda autorização.
+- **P1.4** — não iniciada; aguarda autorização.
 
 ## Validação P1.2 (2026-11-24)
 - Git: `winget show Git.Git` → fornecedor The Git Development Community, instalador de github.com/git-for-windows, SHA-256 verificado pelo winget; instalado em `C:\Program Files\Git` (o instalador pediu elevação); assinatura Authenticode **válida** (CN=Johannes Schindelin). `git init -b main` local, sem remotos.
@@ -276,8 +277,30 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
   - A falha: a regra "sem valores de marca no motor" pegou a palavra 'Georgia' (fonte da marca fictícia) num exemplo da docstring do `fontes.py`.
   - Exemplo corrigido; nível rápido das suítes afetadas: 80/80 (composição, cena, incremental, produção).
   - Uma rodada 'afetadas' foi interrompida por mim logo no início, ao perceber que o nível certo era o rápido. Só testes sintéticos tinham rodado; não ficou trava nem processo.
-  - **A bateria completa será refeita antes do commit da P1.3.8.**
+  - Bateria completa refeita antes do commit: **241/241**, válida para commit (`.execucoes\baterias\20261127-180256-completa\`).
 - **Referência candidata da R5:** `projetos\...\psd\20261127-085650-referencia-candidata\pacote\` — 5 prévias + panorâmica, celular (`celular-v2\`), inventário, manifestos, comparações (`comparacoes-v2.json`), relatório e adendo. **Não homologada.**
 - **Desempenho (R5, modo final):** 431,5 s e 433,8 s (operações 315 s, inventário 56 s, integridade 35 s, prévias 7 s, PSD 2,6 s; executor +3 s; manifesto de produção e assinaturas ~8 s; comparação em três níveis 3,5 s; celular 3,3 s). Ontem a completa levou 312 s; a lentidão é uniforme em todos os tipos de operação e já aparecia nas suítes de hoje antes de qualquer mudança (P-046).
 - **Eficiência:** `testes\bateria.py` (rápida / afetadas / completa; reaproveitamento por assinatura de entrada; relatório resumido + detalhe local). Comparação de pixels sem Photoshop (~1 s contra 40 s ou mais).
 - **Restrições:** PSDs originais intactos (7 conferidos); identidade oficial inalterada; skills antigas intocadas; Illustrator não aberto; nada instalado; API travada; nenhum crédito; Cachurrasco intocado; nada publicado; nenhuma peça exportada para publicação; P1.3.9 não iniciada; **P1.3.8 sem commit**; aprovação visual e publicação pendentes.
+
+## Validação P1.3.9 (2026-11-27) — segundo estilo profissional
+- **Escolha do dono:** conceito 1 "Improviso custa caro"; Space Grotesk Light autorizada só para esta campanha.
+- **Marca:** campanha `editorial-papel` ACRESCENTADA na camada de campanha do `marca.json` (papel #F5F2EE, tinta #4A4642, cinza claro #B8B2AA, Space Grotesk Light) e derivados regenerados pelo gerador oficial. Identidade permanente (oficial, padrões, provisório, pendências) e campanha cobre idênticas — fixadas por hash.
+- **Estilo:** `sistema\estilos\agilize-editorial-papel\estilo.json` (só dados). Projeto: `projetos\agilize\carrosseis\2026-11-27-improviso-custa-caro\` (briefing, 5 receitas de cena, `produzir.py`, `pacote.py`, `RELATORIO.md`).
+- **Produção:** revisão 1 (392,7 s, 5 slides), revisão 2 (193,5 s; slides 1–3 reaproveitados, 4 e 5 refeitos), final (200,6 s, `producao_final_tecnica_concluida`). Pacote: 5 prévias, panorâmica, celular, PSD editável (135 camadas), legenda, hashtags, `qualidade.json`.
+- **Qualidade:** tamanhos acima dos mínimos; nenhum texto fora da margem; contraste mínimo 5,6:1; marca com destaque médio/alto em 5/5; final × revisão: 4 slides idênticos, slide 2 com 11 pixels (máx. 1 nível, P-041).
+- **Primeira compilação** recusou a palavra riscada a 55 % (2,73:1 < 3:1, regra da marca) — subida para 75 %. O "3h" do conceito foi retirado (estatística sem comprovação).
+- **Testes por dependência:** rápida de todas as suítes (mudou a marca): 3 proteções dispararam por causa da campanha nova — hashes fixados da identidade, prova de independência do gerador que só renomeava cores da campanha cobre, e diff de `marcas` na composição. Ajustadas sem afrouxar: a identidade PERMANENTE passou a ser fixada por hash; a prova cobre todas as campanhas; a composição confere o código do núcleo e da identidade. Rápida das afetadas: 106/106. **Bateria completa fica para o encerramento técnico, depois da aprovação visual.**
+- **P-047:** proposta de política de backup em `docs\P-047-POLITICA-DE-BACKUP.md` (nada implementado; nenhum backup excluído).
+- **Restrições:** projetos anteriores intactos; Illustrator não aberto; nada instalado; API travada; nenhum crédito; nada publicado; Cachurrasco intocado; P1.4 não iniciada; **P1.3.9 sem commit**.
+
+### P1.3.9 · avaliação e preparação do encerramento (2026-11-27)
+- **Dono:** implementação aprovada funcionalmente; aprovação visual dos 5 slides PENDENTE. Bateria completa, commit e P1.4: aguardando.
+- **P-050:** cinco recursos genéricos registrados no PLANO-MESTRE como P1.3.10 (planejada, não iniciada).
+- **Identidade:** `test_27` prova que a proteção pega 11 tipos de mudança na identidade permanente (cor e fonte oficiais, margem, contraste, mínimos, wordmark, pendências, metadados, seção nova ou removida) e aceita uma campanha nova; `test_28` prova que uma campanha não redefine cor oficial (nem com outra grafia), não ocupa tipografia oficial, não declara padrões nem contraste e não passa par abaixo do aprovado — na AGILIZE e na marca fictícia. O gerador ganhou essas recusas (`identidade.py`). Identidade: 28/28. O `test_13` da composição deixou de exigir `git diff` vazio (reprovava qualquer etapa que mudasse a identidade de propósito antes do commit) e passou a provar direto que compilar estilos não altera nenhum arquivo de núcleo, identidade e marcas (SHA-256 antes/depois). Rápida das suítes afetadas: identidade 28, composição 22, cena 16, incremental 28, produção 14 — tudo OK.
+- **P-047:** detalhamento completo em `docs\P-047-POLITICA-DE-BACKUP.md`; simulação somente leitura `sistema\backup\simular_deduplicacao.py` com os SHA-256 reais: 22,9 GB → 1,42 GB (−93,8 %). Nenhum backup tocado.
+
+### P1.3.9 · encerramento técnico (2026-11-27)
+- **Dono:** campanha 'Improviso custa caro' aprovada como demonstração funcional e visual do segundo estilo; **publicação NÃO autorizada**. Encerramento técnico autorizado; P-047 só como protótipo isolado.
+- **Proteções da identidade conferidas:** os hashes (`HASHES_AGILIZE`, `HASH_IDENTIDADE_PERMANENTE`) são constantes literais no teste; nenhum teste ou código grava neles, no `marca.json` ou nos derivados (o gerador só grava em `gerados` e só quando chamado à mão); as mutações de `test_27`/`test_28` são feitas em cópias em memória.
+- **1ª bateria completa (descartada):** 240 testes, 0 falhas, mas **1 pulo** no núcleo — a evidência dos vetores ES3 no Photoshop (gravada em 25/11) ficou desatualizada porque o `tokens.json` mudou com a campanha nova; a ferramenta a dava como válida. Correções: `testes/bateria.py` passou a exigir **0 testes pulados** na completa; evidência regenerada sob a trava (`executar.py exclusivo -- executar_es3_photoshop.ps1`: Photoshop 22.5.1, 46 s, 0 documentos abertos); núcleo 41/41, 0 pulados. Bateria completa refeita com o repositório congelado.
