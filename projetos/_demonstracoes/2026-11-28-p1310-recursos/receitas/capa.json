@@ -1,0 +1,118 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "capa",
+ "descricao": "corte tipográfico AUTORIZADO: a palavra-título passa da borda direita e é recortada na própria página",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 20,
+   "max_linhas": 1
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 70,
+   "max_linhas": 2
+  },
+  "texto": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 1
+  }
+ },
+ "variantes": {
+  "demo-corte": {
+   "descricao": "corte tipográfico AUTORIZADO: a palavra-título passa da borda direita e é recortada na própria página",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {},
+    "elementos": [
+     {
+      "tipo": "componente",
+      "componente": "selo-marca",
+      "nome": "MARCA AGILIZE",
+      "ancora": {
+       "x": 96,
+       "y": 178,
+       "alinhamento": "esquerda"
+      }
+     },
+     {
+      "tipo": "componente",
+      "componente": "folio",
+      "nome": "NUMERAÇÃO",
+      "numeracao": true,
+      "ancora": {
+       "x": 984,
+       "y": 172,
+       "alinhamento": "direita"
+      }
+     },
+     {
+      "tipo": "linhas",
+      "campo": "texto",
+      "papel": "rotulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 600,
+      "slots": [
+       {
+        "y": 300
+       }
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "grupo": "PALAVRA CORTADA",
+      "campo": "titulo",
+      "papel": "destaque_neutro",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "corte": {
+       "permitido": true,
+       "motivo": "palavra-tema sangra pela borda direita (efeito editorial)",
+       "lados": [
+        "direita"
+       ]
+      },
+      "slots": [
+       {
+        "y": 640
+       }
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "campo": "subtitulo",
+      "papel": "subtitulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 760,
+      "slots": [
+       {
+        "y": 1150
+       },
+       {
+        "y": 1202
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -94,6 +94,10 @@ Formato: **D-NNN · data · decisão** — motivo · consequência. Decisões s�
 | D-085 | 2026-11-27 | Campanha NÃO contorna a marca: o gerador recusa cor de campanha com nome de cor oficial, tipografia de campanha com nome de tipografia oficial (os tokens de campanha têm prioridade) e campos de regra numa campanha; a identidade permanente é fixada por hash e testada contra 11 tipos de mudança | Pedido do dono após a P1.3.9 |
 | D-086 | 2026-11-27 | Backup: princípio da deduplicação por SHA-256 aprovado; implementação só após nova aprovação (ver `docs\P-047-POLITICA-DE-BACKUP.md`) | Dono |
 | D-087 | 2026-11-28 | Piloto do backup deduplicado: armazém SEPARADO da v2, mesmas origens; evidências de execução, incidentes e a evidência ES3 do Photoshop são FIXADAS; cópia no mesmo disco é só teste funcional; a v2 continua oficial até nova decisão | Dono |
+| D-088 | 2026-11-28 | Numeração automática por variável de componente (`$numeracao`), formato restrito a `{pagina}`/`{total}`, desligável (estilo, briefing, página); número real no slide montado sozinho | P-050 |
+| D-089 | 2026-11-28 | Fundo por página = fundo NOMEADO do estilo escolhido pelo briefing (nunca cor); entra por último na hierarquia e o contraste é refeito | P-050 |
+| D-090 | 2026-11-28 | Corte tipográfico só com autorização + motivo na receita; texto editável, máscara na própria página; sem autorização é violação | P-050 |
+| D-091 | 2026-11-28 | Marca e margens medidas no DOCUMENTO FINAL (não no plano); limites de cada identidade; no modo final são alertas de qualidade (não reclassificam a produção técnica) | P-050 |
 
 ## Decisões em aberto (aguardando o dono)
 - Identidade Git para o commit inicial (nome/e-mail) — PENDENCIAS P-019.

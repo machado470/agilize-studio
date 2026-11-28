@@ -55,3 +55,7 @@ Nada fora destas pastas foi alterado. Para desfazer: remover `sistema\regressao\
 - Comparar pixels pela imagem composta leva ~1 s por PSD da R5; a extração pelo Photoshop leva 40 s ou mais.
 
 `celular.py`: simulação de leitura em celular para AVALIAÇÃO (moldura genérica, sem interface de rede social real; rótulo "revisão visual — não é peça de publicação").
+
+## P1.3.10 · leitura de máscaras e pixels de camada
+- `ler()` devolve `mascara_ret` (retângulo e cor padrão da máscara de camada) para cada camada que tem máscara.
+- `alfa_visivel_fora(psd, id, ret, largura_doc, altura_doc)`: maior alfa REAL da camada fora de um retângulo e dentro do documento — a caixa de uma camada inclui pixels fora da tela, que o Photoshop guarda mas nunca mostra (caso medido na sombra do slide 2 da R5).

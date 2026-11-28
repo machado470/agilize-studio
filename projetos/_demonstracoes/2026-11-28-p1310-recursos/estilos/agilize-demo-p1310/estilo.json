@@ -1,0 +1,59 @@
+{
+ "esquema": "agilize-studio/estilo@1",
+ "id": "agilize-demo-p1310",
+ "herda": "agilize-editorial-papel",
+ "nome": "DEMONSTRAÇÃO P1.3.10 (descartável): editorial papel + numeração, fundos nomeados e corte autorizado",
+ "_sobre": "Só para demonstrar os recursos genéricos da P1.3.10. Não é estilo de produção.",
+ "numeracao": {
+  "formato": "{pagina:02d} / {total:02d}"
+ },
+ "fundos": {
+  "preto": {
+   "paleta": {
+    "fundo": "{cor-preto}",
+    "texto": "{cor-papel}",
+    "texto_apoio": "{cor-cinza-claro}",
+    "destaque": "{cor-laranja}"
+   }
+  },
+  "laranja": {
+   "paleta": {
+    "fundo": "{cor-laranja}",
+    "texto": "{cor-preto}",
+    "texto_apoio": "{cor-preto}",
+    "destaque": "{cor-preto}"
+   }
+  }
+ },
+ "composicao": {
+  "capa": "demo-corte",
+  "conteudo": "demo-fundo"
+ },
+ "componentes": {
+  "folio": {
+   "_sobre": "número da página: texto vem da numeração automática ($numeracao); alinhado à direita da âncora",
+   "nome": "NUMERAÇÃO",
+   "parametros": {
+    "papel": "rotulo"
+   },
+   "camadas": [
+    {
+     "nome": "NUMERO",
+     "texto": "$numeracao",
+     "papel": "$papel",
+     "x": [
+      0,
+      0,
+      0
+     ],
+     "y": [
+      0,
+      0,
+      0
+     ],
+     "alinhamento": "direita"
+    }
+   ]
+  }
+ }
+}

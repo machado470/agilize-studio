@@ -31,7 +31,7 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 - **P0.3** — R4 aguardando **aprovação visual** do dono → depois exportar PNGs finais e registrar no `historico.md`.
 
 - **Encerramento P1.2 (2026-11-25)** — decisões de identidade aplicadas ao `marca.json` (fontes oficiais confirmadas; V3 = campanha; contraste 4,5:1 / 3:1 **aprovado e bloqueante**; metadados de origem preservados; neutros provisórios; CTA preferencial) · gerador 1.1.0 · **17/17 testes** · hooks versionados em `sistema\git-hooks` (`core.hooksPath`) e retestados · varredura de credenciais: 42 arquivos, 0 achados, nenhum > 1 MB · backups 96/96 e 182/182 íntegros.
-- **P1.3.9** — campanha 'Improviso custa caro' (conceito 1, estilo editorial papel) montada pelo motor comum; candidata no modo final **aguardando avaliação visual e técnica do dono** (ver "Validação P1.3.9"). Nada da P1.3.9 foi commitado.
+- **P1.3.10** — cinco recursos genéricos de composição (numeração, fundo por página, corte autorizado, presença da marca e margens no documento final) implementados e demonstrados; **aguardando avaliação do dono**. Nada commitado.
 - **R5 — candidata a referência visual** gerada no modo final; **não homologada** (P-044).
 - **R5** (P1.3.5) — aprovada tecnicamente; **homologação visual pendente** (P-035).
 
@@ -316,3 +316,15 @@ Atualizar ao fim de cada etapa (data · etapa · resultado · evidência).
 - **Proteções no piloto real:** criação simultânea recusada; backup MORTO no meio → trava e incompleto na quarentena, nova execução concluída, verificação 0 problema; cópia autocontida (2.982 objetos) verificada e restaurada sozinha — **no mesmo disco, só teste funcional** (só existe C:).
 - **Espaço:** 5 backups completos do piloto = 1,5 GB (a v2 gravaria ≈ 59 GB). Detalhes: `docs\P-047-POLITICA-DE-BACKUP.md` seção 7.
 - Pastas de teste do piloto em `%TEMP%` (`rp10`, `rp11`, `rp12`, `ext_piloto`): cópias de restauração, podem ser apagadas quando o dono quiser.
+
+
+## Validação P1.3.10 (2026-11-28) — recursos genéricos de composição
+- **Escopo:** só os cinco recursos da P-050, genéricos (qualquer marca, estilo e receita). Ver `sistema\composicoes\README.md`.
+- **Numeração:** `$numeracao`/`$pagina`/`$total` em componentes; formato configurável e restrito a `{pagina}`/`{total}`; desligável no estilo, no briefing e por página; o slide montado sozinho recebe o número real; adicionar, remover ou reordenar páginas refaz só os slides cujo número mudou.
+- **Fundo por página:** fundos NOMEADOS no estilo, escolhidos por página no briefing (só o nome); contraste de todos os papéis conferido de novo; um fundo que quebre o contraste é recusado (`REGRA_DA_MARCA_PROTEGIDA`).
+- **Corte tipográfico:** só com `corte.permitido` + motivo na receita (em `linhas`); texto editável, sem redução, máscara igual à PRÓPRIA página; registrado; sem autorização o mesmo texto vira violação de margem.
+- **Documento final:** `compositor\qualidade.py` mede marca e margens no PSD (inventário real, máscaras de camada e de grupo, recortes, composta e pixels reais da camada). Modo final: `qualidade_documento` + `alertas_de_qualidade` no manifesto de produção; revisão: `<nome>.qualidade.json`.
+- **Demonstração descartável:** `projetos\_demonstracoes\2026-11-28-p1310-recursos\` (3 páginas). Revisão 102 s; final 58 s, `producao_final_tecnica_concluida`, 0 alerta; final × revisão: pixels idênticos; a palavra cortada fica texto editável de 226 px com máscara, sem passar para a página 2.
+- **Projetos anteriores:** R5 e 'Improviso custa caro' compilam idênticos (hash fixado contra o commit `970f47e`). Verificador aplicado a eles: 'Improviso' OK; **R5: o 'AGILIZE' do slide 3 fica a 63 px da base (margem segura 96 px)** — achado real, R5 não alterada (P-051). A caixa da sombra do slide 2 da R5 passava da página, mas os pixels reais mostraram 0 visível fora dela (exceção registrada, não violação).
+- **Testes:** nova suíte `recursos` 18/18 (13 sem Photoshop + 5 reais: revisão e final, corte sem invasão, marca positiva e por identidade, 7 casos negativos de marca, margens). Rápida de todas as suítes afetadas OK; `producao` com Photoshop 14/14 (`test_11` atualizado: o compositor agora também seleciona `recursos`). Total previsto da bateria completa: **261** (243 + 18; o 18º, acrescentado no encerramento, prova a decisão real do cache quando só o TOTAL muda). Bateria completa não executada (reservada ao encerramento).
+- **Achados durante o desenvolvimento:** o validador do núcleo recusou `uniqueItems` no contrato (tirado; conferido no código); a regra 'sem `getattr`' e 'sem cor no motor' pegaram dois trechos meus (corrigidos); o verificador media o fundo dentro da própria caixa da marca (corrigido: faixa em volta).

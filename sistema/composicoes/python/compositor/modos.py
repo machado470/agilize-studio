@@ -22,6 +22,7 @@ from . import dependencias as DEP
 from . import fontes as FT
 from . import produzir as PR
 from . import incremental as INC
+from . import cache as CA
 from nucleo.erros import erro
 
 SUFIXO_REVISAO = "-revisao"
@@ -40,11 +41,34 @@ def _modo_final():
             "reutiliza_cache": False, "aprovacao_visual": "pendente", "publicacao": "bloqueada", "aviso": AVISO_FINAL}
 
 
+def qualidade_do_documento(briefing, formato, pastas_estilos, psd, inventario):
+    """P1.3.10: presença da marca e margens medidas no PSD produzido (compositor.qualidade). Nunca derruba a produção:
+    um documento que não dá para ler vira {'erro': ...} no relatório."""
+    from . import qualidade as Q
+    try:
+        prep = K.preparar(briefing, formato, pastas_estilos)
+        _t, rel = K.compilar(briefing, formato, pastas_estilos)
+        return Q.verificar(psd, inventario, briefing, prep["res"], prep["fmt"]["largura"], prep["fmt"]["altura"],
+                           prep["res"].valor("margem-segura"), rel.get("cortes_autorizados", []), C.RAIZ)
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "erro": "%s: %s" % (type(e).__name__, e)}
+
+
 def produzir_revisao(briefing, cache, projeto=None, pastas_estilos=None, carimbo=None, anterior=None, executar=None):
     b = copy.deepcopy(briefing)
     if not b["saida"]["nome"].endswith(SUFIXO_REVISAO):
         b["saida"]["nome"] += SUFIXO_REVISAO
-    return INC.produzir_incremental(b, cache, projeto, pastas_estilos, carimbo, anterior, True, executar, modo=_modo_revisao())
+    entrega = INC.produzir_incremental(b, cache, projeto, pastas_estilos, carimbo, anterior, True, executar, modo=_modo_revisao())
+    pasta = os.path.join(C.RAIZ, b["saida"]["pasta"])
+    for p in entrega["pecas"]:                               # P1.3.10: qualidade do documento também na revisão
+        psd = [n for n in p.get("arquivos_finais", {}) if n.endswith(".psd")]
+        if p["status"] != "ok" or not psd:
+            continue
+        base = psd[0][:-4]
+        q = qualidade_do_documento(b, p["formato"], pastas_estilos, os.path.join(pasta, psd[0]), os.path.join(pasta, base + ".inventario.json"))
+        CA.gravar_novo(os.path.join(pasta, base + ".qualidade.json"), q)
+        p["qualidade_documento"] = {"ok": q.get("ok"), "arquivo": base + ".qualidade.json"}
+    return entrega
 
 
 def dependencias_finais(briefing, formato, pastas_estilos=None):
@@ -117,6 +141,9 @@ def produzir_final(briefing, pastas_estilos=None, carimbo=None, executar=None):
                 item["assinaturas_psd"] = PSD.assinaturas(cam, fmt["largura"])
                 v["perfil_de_cor_srgb"] = item["assinaturas_psd"]["perfil_icc"].startswith("sRGB")
                 v["sem_achatamento"] = item["assinaturas_psd"]["camadas"] > 1
+                # P1.3.10: presença da marca e margens no DOCUMENTO FINAL — registradas como alerta de qualidade
+                item["qualidade_documento"] = qualidade_do_documento(briefing, p["formato"], pastas_estilos, cam,
+                                                                     os.path.join(pasta, nome + ".inventario.json"))
             item["verificacoes_ok"] = all(x is True for x in v.values())
             ok_tudo = ok_tudo and item["verificacoes_ok"]
         pecas.append(item)
@@ -126,6 +153,10 @@ def produzir_final(briefing, pastas_estilos=None, carimbo=None, executar=None):
                 "entradas": entradas,
                 "motor": {"adaptador_e_nucleo_es3": motor["sha256"], "arquivos": motor["arquivos"], "compositor": DEP.compositor()},
                 "pecas": pecas,
+                "alertas_de_qualidade": [{"formato": x["formato"], "presenca_marca": (x.get("qualidade_documento") or {}).get("presenca_marca", {}).get("problemas"),
+                                          "margens": len((x.get("qualidade_documento") or {}).get("margens", {}).get("violacoes", [])),
+                                          "erro": (x.get("qualidade_documento") or {}).get("erro")}
+                                         for x in pecas if x.get("qualidade_documento") and not x["qualidade_documento"].get("ok")],
                 "aprovacao_visual": {"estado": "pendente", "regra": "obrigatória; só o dono aprova — uma conclusão técnica NÃO autoriza publicação"},
                 "publicacao": "bloqueada"}
     os.makedirs(pasta, exist_ok=True)

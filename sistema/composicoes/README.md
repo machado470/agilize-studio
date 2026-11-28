@@ -164,3 +164,28 @@ Nos dois: `aprovacao_visual: pendente`, `publicacao: bloqueada`, `apta_para_publ
 - Modo final: recusa antes do Photoshop (`dependencia_nao_identificada`).
 
 **Reverter a P1.3.8:** `git checkout <commit da P1.3.7> -- sistema testes` e apagar `compositor\fontes.py`, `compositor\modos.py`, `sistema\regressao\psd.py`, `sistema\regressao\celular.py`, `testes\bateria.py`, `testes\psd-protegidos.json` e `testes\producao\`. Os caches da P1.3.8 (versão 2) não conferem com o motor antigo e são remontados, nunca reutilizados.
+
+## P1.3.10 · recursos genéricos de composição
+Cinco recursos reutilizáveis por qualquer marca, estilo e receita — nenhum é exclusivo de uma campanha. Projetos anteriores compilam IDÊNTICOS (assinaturas fixadas em teste).
+
+**Numeração automática**
+- Estilo: `"numeracao": {"formato": "{pagina:02d} / {total:02d}", "ativa": true}` — o formato só aceita `{pagina}` e `{total}` (zeros opcionais); qualquer outra chave é recusada.
+- Receita: o lugar é um componente com `$numeracao` (também `$pagina` e `$total`) num elemento marcado `"numeracao": true`; o estilo define o papel tipográfico.
+- Desligar: `briefing.numeracao: false` (carrossel), `paginas[].numeracao: false` (uma página, ex.: capa) ou `estilo.numeracao.ativa: false`.
+- Cache: o número entra nas operações; adicionar, remover ou reordenar páginas refaz só os slides cujo número mudou. O slide montado sozinho recebe o número REAL.
+
+**Fundo por página**
+- Estilo: `"fundos": {"preto": {"paleta": {...}}, ...}` — fundos NOMEADOS que só trocam paleta/fundo.
+- Briefing: `paginas[].fundo: "preto"` — só o nome; o briefing nunca traz cor.
+- Hierarquia: identidade (tokens) → campanha → estilo → por formato → por tipo → fundo da página. O contraste de TODOS os papéis é conferido de novo contra o fundo escolhido (`REGRA_DA_MARCA_PROTEGIDA`).
+
+**Corte tipográfico intencional**
+- Receita, só em `linhas`: `"corte": {"permitido": true, "motivo": "...", "lados": ["direita"]}`.
+- O texto não é reduzido para caber, continua EDITÁVEL e recebe máscara de camada igual à PRÓPRIA página (nunca aparece na vizinha, inclusive na montagem incremental). Fica registrado em `cortes_autorizados` (relatório de compilação).
+- Sem a autorização, o mesmo texto volta a ser contido (reduzido até o mínimo da marca ou recusado), e um estouro no documento final é violação de margem.
+
+**Verificação do documento final** (`qualidade.py`)
+- Mede o PSD produzido: inventário real (caixas, visibilidade, opacidade, texto/cor/tamanho), máscaras de camada e de grupo, base de máscaras de recorte, imagem composta e, quando a caixa passa da página, os pixels reais da camada.
+- Marca: só conta um TEXTO igual à assinatura, visível, inteiro na área útil, que aparece na composta (não coberto) e com contraste ≥ o mínimo da identidade contra o fundo medido em volta; nível pelos limiares DA identidade; regras do conjunto (`todos_os_slides`, % médio/alto) da própria marca.
+- Margens: fundo (pode tocar a borda, nunca a vizinha) · decorativo (pode sangrar, nunca na vizinha) · texto e logotipo (dentro da margem segura) · exceções autorizadas registradas.
+- Modo final: resultado em `pecas[].qualidade_documento` e `alertas_de_qualidade` do manifesto de produção (não reclassifica a produção técnica). Modo revisão: `<nome>.qualidade.json` ao lado da entrega.

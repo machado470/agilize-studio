@@ -186,6 +186,14 @@
        "$ref": "#/definitions/slug"
       },
       "_sobre": "P1.3.5: um ícone SEMÂNTICO por item (mesma ordem e quantidade de 'itens', ex.: curtida); o estilo escolhe o desenho"
+     },
+     "fundo": {
+      "$ref": "#/definitions/slug",
+      "_sobre": "P1.3.10: fundo NOMEADO do estilo (estilo.fundos) para esta página; o briefing nunca traz cor"
+     },
+     "numeracao": {
+      "type": "boolean",
+      "_sobre": "P1.3.10: false tira a numeração só desta página (ex.: capa)"
      }
     }
    }
@@ -204,6 +212,10 @@
     "maxLength": 300
    },
    "_sobre": "P1.3.5: pastas (relativas à raiz) com receitas do PROJETO; variantes locais complementam as genéricas e não podem ter o mesmo nome"
+  },
+  "numeracao": {
+   "type": "boolean",
+   "_sobre": "P1.3.10: false desliga a numeração automática do carrossel inteiro (o estilo e a receita decidem forma e lugar)"
   }
  }
 }

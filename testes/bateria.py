@@ -31,14 +31,15 @@ SUITES = {
     "executor": "testes/executor/test_executor.py",
     "incremental": "testes/incremental/test_incremental.py",
     "producao": "testes/producao/test_producao.py",
+    "recursos": "testes/recursos/test_recursos.py",
 }
 TODAS = list(SUITES)
 # padrão de caminho (relativo à raiz, '/') → suítes afetadas. A ordem não importa: os conjuntos são somados.
 MAPA = [
     ("sistema/nucleo/*", TODAS),
     ("sistema/adaptadores/photoshop/*", ["nucleo", "adaptador", "composicao", "cena", "executor", "incremental", "producao"]),
-    ("sistema/composicoes/*", ["composicao", "cena", "incremental", "producao"]),
-    ("sistema/regressao/*", ["regressao", "adaptador", "incremental", "producao"]),
+    ("sistema/composicoes/*", ["composicao", "cena", "incremental", "producao", "recursos"]),
+    ("sistema/regressao/*", ["regressao", "adaptador", "incremental", "producao", "recursos"]),
     ("sistema/executar/*", ["executor", "adaptador", "composicao", "cena", "incremental", "producao"]),
     ("sistema/identidade/*", ["identidade", "composicao", "cena", "incremental", "producao"]),
     ("marcas/*", ["identidade", "composicao", "cena", "incremental", "producao"]),
@@ -48,7 +49,10 @@ MAPA = [
     ("testes/composicao/*", ["composicao", "cena", "incremental", "producao"]),
     ("testes/regressao/*", ["regressao"]),
     ("testes/executor/*", ["executor", "producao"]),
-    ("testes/incremental/*", ["incremental", "producao"]),
+    ("testes/incremental/*", ["incremental", "producao", "recursos"]),
+    ("testes/recursos/*", ["recursos"]),
+    ("projetos/_demonstracoes/*", ["recursos"]),
+    ("sistema/estilos/*", ["composicao", "cena", "incremental", "producao", "recursos"]),
     ("testes/producao/*", ["producao"]),
     ("testes/bateria.py", []), ("testes/psd-protegidos.json", []),
     (".gitignore", []), (".gitattributes", []),

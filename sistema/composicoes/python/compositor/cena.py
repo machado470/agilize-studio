@@ -21,7 +21,7 @@ from adaptador_photoshop import limites as LIM
 PASTA_TEXTURAS = os.path.join("biblioteca", "comum", "raster", "texturas")
 PROFUNDIDADE_MAX = 4
 _VAR = re.compile(r"\$([a-z][a-z0-9_]*)")
-CONTEUDO_VARS = ("texto", "numero", "icone", "assinatura")
+CONTEUDO_VARS = ("texto", "numero", "icone", "assinatura", "numeracao", "pagina", "total")   # P1.3.10: numeração
 
 
 def _r(x):
@@ -193,11 +193,17 @@ def campos_da_cena(cena):
 def validar_conteudo_cena(pg, onde, cena, E, S, briefing, P):
     lugares = campos_da_cena(cena)
     for k in sorted(pg):
-        if k in ("tipo", "enfase", "icones"):
+        if k in ("tipo", "enfase", "icones", "fundo", "numeracao"):
             continue
         if k not in lugares:
             P.config.append("%s: a cena da variante '%s' não tem lugar para '%s' (elemento incompatível)" % (onde, S["variante"], k))
     for el in cena["elementos"]:
+        if "corte" in el and el["tipo"] != "linhas":
+            P.config.append("%s: 'corte' só vale para elemento 'linhas' (elemento incompatível)" % onde)
+        if "corte" in el and len(set(el["corte"].get("lados", []))) != len(el["corte"].get("lados", [])):
+            P.config.append("%s: 'corte.lados' repetidos" % onde)
+        if el.get("numeracao") and not E.get("numeracao"):
+            P.config.append("%s: a receita tem numeração, mas o estilo não define 'numeracao'" % onde)
         c = el.get("campo")
         if c in ("assinatura", "contato"):
             if not briefing.get(c):
@@ -270,7 +276,7 @@ def _grupo(cx, nome, pai):
     return cx.grupos[k]
 
 
-def _texto_op(cx, pai, texto, papel, x, y, al, largura_max, nome, cor=None, opacidade=None):
+def _texto_op(cx, pai, texto, papel, x, y, al, largura_max, nome, cor=None, opacidade=None, corte=False):
     t = cx.S["tipografia"][papel]
     minimo = t["minimo"] or t["tamanho_px"]
     if t.get("maiusculas"):
@@ -278,7 +284,9 @@ def _texto_op(cx, pai, texto, papel, x, y, al, largura_max, nome, cor=None, opac
     o = {"op": "texto", "id": cx.G.id(cx.n, "texto"), "pai": pai, "texto": texto, "fonte": t["fonte"], "tamanho_px": t["tamanho_px"],
          "papel_tipografico": t["papel_marca"], "cor": cor or t["cor_hex"], "x": _r(x), "y": _r(y), "alinhamento": al,
          "rastreamento": t.get("rastreamento", 0), "nome": nome[:80]}
-    if not largura_max:                                       # sem limite próprio: nunca passa da largura da zona segura
+    if corte:                                                 # P1.3.10: corte intencional AUTORIZADO pela receita
+        largura_max = None
+    elif not largura_max:                                     # sem limite próprio: nunca passa da largura da zona segura
         largura_max = cx.pagina["largura"] - 2 * cx.S["margem"]
     if largura_max:
         if len(texto) * minimo * 0.40 > largura_max:
@@ -355,6 +363,15 @@ def _linhas(cx, el, pai):
     en_cfg = cx.E.get("enfase", {})
     enf = {e["linha"]: e for e in cx.pg.get("enfase", []) if e["campo"] == c}
     al = el.get("alinhamento", "esquerda")
+    corte = el.get("corte") if (el.get("corte") or {}).get("permitido") else None
+
+    def cortar(tid):
+        """máscara de camada = a PRÓPRIA página: o texto continua editável e nada aparece na página vizinha."""
+        if corte:
+            cx.G.add({"op": "mascara", "id": cx.G.id(cx.n, "mascara"), "alvo": tid, "tipo": "retangulo", "retangulo": cx.pagina})
+            cx.P.cortes.append({"id": "p%02d-%s" % ((cx.P.pagina_real or cx.n), tid[4:]), "motivo": corte["motivo"],
+                                "lados": corte.get("lados", [])})
+        return tid
     for k, (lin, sl) in enumerate(zip(linhas, el["slots"])):
         papel = sl.get("papel", el["papel"])
         if papel not in cx.S["tipografia"]:
@@ -364,7 +381,7 @@ def _linhas(cx, el, pai):
         if e and e["tipo"] in en_cfg and "palavras" not in e:
             t = en_cfg[e["tipo"]]
             cor = cx.pal(t["cor"]) if "cor" in t else None
-            tid = _texto_op(cx, pai, lin, t["papel"], x, y, al, el.get("largura_max"), sl.get("nome", lin), cor, t.get("opacidade"))
+            tid = cortar(_texto_op(cx, pai, lin, t["papel"], x, y, al, el.get("largura_max"), sl.get("nome", lin), cor, t.get("opacidade"), bool(corte)))
             if "risco" in t:
                 cx.G.add({"op": "risco", "id": cx.G.id(cx.n, "risco"), "alvo": tid, "cor": cx.pal(t["risco"]["cor"]),
                           "espessura_px": t["risco"]["espessura_px"], "folga_px": t["risco"].get("folga_px", 0), "nome": "RISCO"})
@@ -377,12 +394,12 @@ def _linhas(cx, el, pai):
             for s, p_, cor_k, opac in partes:
                 if not s:
                     continue
-                tid = _texto_op(cx, pai, s, p_, x, y, "esquerda", el.get("largura_max"), s, cx.pal(cor_k) if cor_k else None, opac)
+                tid = cortar(_texto_op(cx, pai, s, p_, x, y, "esquerda", el.get("largura_max"), s, cx.pal(cor_k) if cor_k else None, opac, bool(corte)))
                 if ant:
                     cx.G.add({"op": "encostar", "id": cx.G.id(cx.n, "encostar"), "alvo": tid, "em": ant, "espaco_px": en_cfg.get("espaco_palavra_px", 0)})
                 ant = tid
         else:
-            _texto_op(cx, pai, lin, papel, x, y, al, el.get("largura_max"), sl.get("nome", lin))
+            cortar(_texto_op(cx, pai, lin, papel, x, y, al, el.get("largura_max"), sl.get("nome", lin), corte=bool(corte)))
 
 
 def _caixa_protagonista(cx, el, nat):
@@ -596,7 +613,15 @@ def pagina(G, n, pg, E, S, pagina_ret, regras, briefing, P, raiz, ampliacao):
     gp = G.add({"op": "grupo", "id": G.id(n, "pagina"), "nome": "Slide %02d" % n})
     _fundo(cx, gp)
     vars_base = {"assinatura": briefing.get("assinatura", "")}
+    num = E.get("numeracao")
+    real, total = (P.pagina_real or n), (P.total_paginas or n)
+    num_ligada = bool(num) and num.get("ativa", True) and briefing.get("numeracao", True) is not False and pg.get("numeracao", True) is not False
+    if num_ligada:                                            # P1.3.10: número REAL da página, mesmo no slide montado sozinho
+        from . import compilar as _K
+        vars_base.update(pagina=str(real), total=str(total), numeracao=_K.formatar_numeracao(num["formato"], real, total))
     for el in cena["elementos"]:
+        if el.get("numeracao") and not num_ligada:
+            continue                                         # numeração desligada (estilo, briefing ou página)
         pai = _grupo(cx, el.get("grupo"), gp)
         t = el["tipo"]
         if t == "linhas":

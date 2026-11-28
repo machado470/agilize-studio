@@ -116,7 +116,12 @@ def ler(caminho):
                 nome_txt = nome_u[4:4 + 2 * k].decode("utf-16-be", "replace")
             else:
                 nome_txt = nome.decode("latin-1")
+            mret = None
+            if len(mascara) >= 18:                              # P1.3.10: retângulo da máscara de camada (topo, esq, base, dir)
+                mt, ml, mb, mr = struct.unpack_from(">iiii", mascara, 0)
+                mret = {"caixa": [ml, mt, mr, mb], "cor_padrao": mascara[16]}
             camadas.append({"nome": nome_txt, "caixa": [esq, topo, dir_, base], "canais": [c for c, _ in chs], "_tam": [t for _, t in chs],
+                            "mascara_ret": mret,
                             "assinatura_modo": fixo[:8].decode("latin-1"), "opacidade": fixo[8], "recorte": fixo[9], "flags": fixo[10],
                             "mascara": _sha(mascara), "faixas": _sha(faixas), "blocos": blocos})
         for c in camadas:
@@ -338,3 +343,70 @@ def assinaturas(caminho, largura_pagina=None):
             "camadas": len(d["camadas"]), "perfil_icc": _perfil_icc(d["recursos"]),
             "documento": {"largura": d["cabecalho"]["largura"], "altura": d["cabecalho"]["altura"], "profundidade": d["cabecalho"]["profundidade"],
                           "modo_de_cor": {3: "RGB", 4: "CMYK", 1: "cinza"}.get(d["cabecalho"]["modo"], d["cabecalho"]["modo"])}}
+
+def _packbits(b, n):
+    out = bytearray(); i = 0
+    while len(out) < n and i < len(b):
+        h = b[i]; i += 1
+        if h < 128:
+            out += b[i:i + h + 1]; i += h + 1
+        elif h > 128:
+            out += bytes([b[i]]) * (257 - h); i += 1
+    return bytes(out[:n])
+
+
+def alfa_visivel_fora(caminho, id_camada, ret_permitido, largura_doc, altura_doc):
+    """P1.3.10: maior alfa da camada (canal -1, RLE ou cru) FORA de 'ret_permitido' e DENTRO do documento — o que
+    de fato aparece. A caixa de uma camada inclui pixels fora da tela, que o Photoshop guarda mas nunca mostra."""
+    d = _ler(caminho)
+    versao, = struct.unpack_from(">H", d, 4)
+    if versao != 1:
+        return None
+    o = 26
+    for _ in range(2):
+        n, = struct.unpack_from(">I", d, o); o += 4 + n
+    o += 4
+    p = o + 4
+    cont = abs(struct.unpack_from(">h", d, p)[0]); p += 2
+    regs = []
+    for _ in range(cont):
+        t, l, b, r = struct.unpack_from(">iiii", d, p); p += 16
+        nc, = struct.unpack_from(">H", d, p); p += 2
+        chs = []
+        for _c in range(nc):
+            cid, ln = struct.unpack_from(">hI", d, p); chs.append((cid, ln)); p += 6
+        p += 12
+        ext, = struct.unpack_from(">I", d, p); p += 4; fim = p + ext
+        m, = struct.unpack_from(">I", d, p); q = p + 4 + m
+        rr, = struct.unpack_from(">I", d, q); q += 4 + rr
+        nl = d[q]; nome = d[q + 1:q + 1 + nl].decode("latin-1")
+        regs.append((nome, (l, t, r, b), chs)); p = fim
+    for nome, (l, t, r, b), chs in regs:
+        for cid, ln in chs:
+            dados = d[p:p + ln]; p += ln
+            if cid != -1 or not nome.startswith(id_camada + " "):
+                continue
+            w, h = r - l, b - t
+            if w <= 0 or h <= 0:
+                return 0
+            comp, = struct.unpack_from(">H", dados, 0)
+            if comp == 0:
+                pix = dados[2:2 + w * h]
+            elif comp == 1:
+                conts = struct.unpack_from(">%dH" % h, dados, 2); q = 2 + 2 * h; linhas = []
+                for c in conts:
+                    linhas.append(_packbits(dados[q:q + c], w)); q += c
+                pix = b"".join(linhas)
+            else:
+                return None                                   # compressão ZIP: não decodificada aqui
+            x0, y0, x1, y1 = ret_permitido
+            mx = 0
+            for y in range(max(0, -t), min(h, altura_doc - t)):
+                yy = t + y
+                linha = pix[y * w:(y + 1) * w]
+                for x in range(max(0, -l), min(w, largura_doc - l)):
+                    xx = l + x
+                    if (xx < x0 or xx >= x1 or yy < y0 or yy >= y1) and linha[x] > mx:
+                        mx = linha[x]
+            return mx
+    return None

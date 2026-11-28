@@ -1,0 +1,92 @@
+{
+ "esquema": "agilize-studio/receita@1",
+ "id": "conteudo",
+ "descricao": "fundo escolhido por PÁGINA no briefing; numeração automática no canto superior direito",
+ "campos": {
+  "titulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 40,
+   "max_linhas": 2
+  },
+  "subtitulo": {
+   "tipo": "texto",
+   "obrigatorio": true,
+   "max_caracteres": 60,
+   "max_linhas": 1
+  }
+ },
+ "variantes": {
+  "demo-fundo": {
+   "descricao": "fundo escolhido por PÁGINA no briefing; numeração automática no canto superior direito",
+   "zonas": {},
+   "marca": [
+    "topo_esquerda",
+    "topo_centro",
+    "topo_direita",
+    "base_esquerda",
+    "base_centro",
+    "base_direita"
+   ],
+   "cena": {
+    "base": {
+     "largura": 1080,
+     "altura": 1350
+    },
+    "fundo": {},
+    "elementos": [
+     {
+      "tipo": "componente",
+      "componente": "selo-marca",
+      "nome": "MARCA AGILIZE",
+      "ancora": {
+       "x": 96,
+       "y": 178,
+       "alinhamento": "esquerda"
+      }
+     },
+     {
+      "tipo": "componente",
+      "componente": "folio",
+      "nome": "NUMERAÇÃO",
+      "numeracao": true,
+      "ancora": {
+       "x": 984,
+       "y": 172,
+       "alinhamento": "direita"
+      }
+     },
+     {
+      "tipo": "linhas",
+      "campo": "titulo",
+      "papel": "titulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 560
+       },
+       {
+        "y": 670
+       }
+      ]
+     },
+     {
+      "tipo": "linhas",
+      "campo": "subtitulo",
+      "papel": "subtitulo",
+      "x": 96,
+      "alinhamento": "esquerda",
+      "largura_max": 888,
+      "slots": [
+       {
+        "y": 1150
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -205,7 +205,7 @@ class Sintetico(unittest.TestCase):
     def test_11_bateria_seleciona_por_dependencia(self):
         s, porque = BT.selecionar(["PROGRESSO.md"]); self.assertEqual(s, [])
         s, _ = BT.selecionar(["sistema/composicoes/python/compositor/modos.py"])
-        self.assertEqual(s, ["composicao", "cena", "incremental", "producao"])
+        self.assertEqual(s, ["composicao", "cena", "incremental", "producao", "recursos"])   # P1.3.10: + recursos
         s, _ = BT.selecionar(["sistema/nucleo/python/nucleo/erros.py"]); self.assertEqual(s, BT.TODAS)
         s, porque = BT.selecionar(["algum/lugar/novo.py"]); self.assertEqual(s, BT.TODAS)
         self.assertIn("conservador", porque["algum/lugar/novo.py"])

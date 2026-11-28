@@ -14,3 +14,6 @@ regressao\ (ex.: R4 refeita deve igualar a R4) e fixtures\ (casos de controle: a
 
 - Sem arquivos, `rapida`/`afetadas` usam o que mudou desde o HEAD. Um arquivo fora do mapa seleciona TODAS as suítes (conservador); `.md` não seleciona nenhuma.
 - `rapida`/`afetadas` reaproveitam uma suíte que já passou com a MESMA assinatura de entrada (SHA-256 de tudo de que ela depende); `--sem-reaproveitar` desliga. Só `completa` vale para commit, e ela nunca reaproveita.
+
+## Suíte `recursos` (P1.3.10)
+`testes\recursos\test_recursos.py`: 13 testes sem Photoshop (numeração, fundo por página, corte, contratos, cache, compatibilidade) + 5 reais (demonstração em revisão e em final; verificador do documento contra inventários adulterados e contra outra identidade). Selecionada por `sistema\composicoes`, `sistema\regressao`, `sistema\estilos`, `testes\incremental` e `projetos\_demonstracoes`.

@@ -34,6 +34,8 @@ class _Problemas:
     def __init__(self):
         self.marca, self.config, self.avisos = [], [], []
         self.componentes_usados = set()      # P1.3.7: dependências do slide (componentes instanciados)
+        self.pagina_real = self.total_paginas = None   # P1.3.10: numeração (o slide montado sozinho fica na posição 1)
+        self.cortes = []                     # P1.3.10: cortes tipográficos autorizados pela receita
 
     def lancar(self):
         self.marca, self.config = list(dict.fromkeys(self.marca)), list(dict.fromkeys(self.config))   # sem repetir por página
@@ -44,13 +46,17 @@ class _Problemas:
 
 
 # ---------------------------------------------------------------- estilo efetivo × marca
-def estilo_efetivo(base, formato, tipo):
+def estilo_efetivo(base, formato, tipo, fundo=None):
+    """identidade (tokens) → estilo base → por formato → por tipo → FUNDO NOMEADO da página (P1.3.10). O fundo só troca
+    paleta/fundo do estilo; o contraste de todos os papéis é conferido de novo contra ele (validar_estilo_na_marca)."""
     e = base
     if formato in base.get("por_formato", {}):
         e = C.mesclar(e, base["por_formato"][formato])
     if tipo in base.get("por_tipo", {}):
         e = C.mesclar(e, base["por_tipo"][tipo])
-    e = {k: v for k, v in e.items() if k not in ("por_formato", "por_tipo")}
+    if fundo is not None:
+        e = C.mesclar(e, base["fundos"][fundo])
+    e = {k: v for k, v in e.items() if k not in ("por_formato", "por_tipo", "fundos")}
     C.validar(e, "estilo.v1")
     return e
 
@@ -173,7 +179,7 @@ def validar_conteudo(pg, i, receita, S, E, P, briefing=None):
     elif "enfase" in pg or "icones" in pg:
         P.config.append("%s: 'enfase' e 'icones' só valem em variante com cena (elemento incompatível)" % onde)
     for k in sorted(pg):
-        if k in ("tipo", "enfase", "icones"):
+        if k in ("tipo", "enfase", "icones", "fundo", "numeracao"):
             continue
         if k not in receita["campos"]:
             P.config.append("%s: campo '%s' não existe na receita '%s' (elemento incompatível)" % (onde, k, receita["id"])); continue
@@ -390,6 +396,28 @@ def _itens(G, n, gc, itens, E, S, z, al, disp, resp, onde, P, regras, pagina):
             _paragrafo(G, n, gc, "item", txt, t, dentro, "centro" if al == "centro" else "esquerda", "%s item %d" % (onde, i + 1), P, regras, cor)
 
 
+_NUM_CAMPO = re.compile(r"\{(pagina|total)(?::(0?[1-3])d)?\}")
+
+
+def _validar_numeracao(base, P):
+    """P1.3.10: o formato só aceita {pagina}/{total} (com zeros opcionais: {pagina:02d}); nada de expressão."""
+    n = base.get("numeracao")
+    if not n:
+        return False
+    resto = _NUM_CAMPO.sub("", n["formato"])
+    if "{" in resto or "}" in resto:
+        P.config.append("numeracao.formato '%s': só {pagina} e {total} (ex.: '{pagina:02d} / {total:02d}')" % n["formato"])
+        return False
+    return n.get("ativa", True)
+
+
+def formatar_numeracao(formato, pagina, total):
+    def troca(m):
+        v = pagina if m.group(1) == "pagina" else total
+        return ("%0" + m.group(2) + "d") % v if m.group(2) else str(v)
+    return _NUM_CAMPO.sub(troca, formato)
+
+
 # ---------------------------------------------------------------- entrada
 def preparar(briefing, formato, pastas_estilos=None):
     """valida o briefing INTEIRO para um formato (contratos, estilo × marca, conteúdo × receita) e devolve o que a
@@ -410,9 +438,14 @@ def preparar(briefing, formato, pastas_estilos=None):
     P.ampliacao = res.valor("ampliacao-max-pct") if res.existe("ampliacao-max-pct") else 100
     P.briefing = briefing
     estados = []
+    numeracao_ok = _validar_numeracao(base, P)
     for i, pg in enumerate(paginas):
         t = pg["tipo"]
-        E = estilo_efetivo(base, formato, t)
+        fundo = pg.get("fundo")
+        if fundo is not None and fundo not in base.get("fundos", {}):
+            P.config.append("paginas[%d] (%s): fundo '%s' não existe no estilo (há: %s)" % (i, t, fundo, sorted(base.get("fundos", {}))))
+            fundo = None
+        E = estilo_efetivo(base, formato, t, fundo)
         receita = C.receita_com_variante(t, E["composicao"].get(t), briefing.get("receitas"))
         S = validar_estilo_na_marca(E, res, regras, receita, t, P)
         validar_conteudo(pg, i, receita, S, E, P, briefing)
@@ -424,7 +457,7 @@ def preparar(briefing, formato, pastas_estilos=None):
         estados.append((E, S))
     P.lancar()                                              # nada é gerado com estilo/conteúdo inválido
     return {"briefing": briefing, "formato": formato, "res": res, "base": base, "cadeia": cadeia, "regras": regras,
-            "paginas": paginas, "fmt": fmt, "P": P, "estados": estados}
+            "paginas": paginas, "fmt": fmt, "P": P, "estados": estados, "numeracao_ok": numeracao_ok}
 
 
 def compilar(briefing, formato, pastas_estilos=None):
@@ -432,8 +465,10 @@ def compilar(briefing, formato, pastas_estilos=None):
     paginas, fmt, P, estados, regras, res, base = prep["paginas"], prep["fmt"], prep["P"], prep["estados"], prep["regras"], prep["res"], prep["base"]
     G = _Gerador(len(paginas))
     texturas = []
+    P.cortes = []
     for i, pg in enumerate(paginas):
         E, S = estados[i]
+        P.pagina_real, P.total_paginas = i + 1, len(paginas)
         tx = _pagina(G, i + 1, pg, E, S, fmt["paginas"][i]["pagina"], regras, briefing.get("assinatura"), P, C.RAIZ)
         for x in tx or []:
             if x not in texturas:
@@ -446,6 +481,8 @@ def compilar(briefing, formato, pastas_estilos=None):
     relatorio = {"estilo": base["id"], "heranca": prep["cadeia"], "formato": formato, "marca": res.marca(),
                  "variantes": [{"pagina": i + 1, "tipo": pg["tipo"], "variante": estados[i][1]["variante"]} for i, pg in enumerate(paginas)],
                  "operacoes": len(G.ops), "avisos": list(dict.fromkeys(P.avisos)), "texturas": texturas, "assinatura_trabalho": log.hash_curto(jsonc.serializar(trabalho))}
+    if P.cortes:                                            # só quando há: projetos anteriores mantêm o relatório idêntico
+        relatorio["cortes_autorizados"] = list(P.cortes)
     return trabalho, relatorio
 
 
@@ -466,6 +503,7 @@ def compilar_slide(prep, indice):
     P.ampliacao, P.briefing = prep["P"].ampliacao, briefing
     G = _Gerador(1)
     E, S = prep["estados"][indice]
+    P.pagina_real, P.total_paginas, P.cortes = indice + 1, len(paginas), []    # P1.3.10: número REAL (o slide fica na posição 1)
     tx = _pagina(G, 1, paginas[indice], E, S, grade.pagina(esq + 1, W, H), prep["regras"], briefing.get("assinatura"), P, C.RAIZ)
     P.lancar()
     trabalho = {"esquema": "agilize-studio/trabalho-photoshop@1", "id": "%s-%s-slide" % (briefing["id"], prep["formato"]), "marca": dict(briefing["marca"]),
@@ -475,4 +513,6 @@ def compilar_slide(prep, indice):
     rel = {"pagina": indice + 1, "tipo": paginas[indice]["tipo"], "variante": S["variante"], "contexto": [esq, dir_], "origem_x": esq * W,
            "operacoes": len(G.ops), "avisos": list(dict.fromkeys(P.avisos)), "texturas": list(tx or []),
            "componentes_usados": sorted(P.componentes_usados)}
+    if P.cortes:
+        rel["cortes_autorizados"] = list(P.cortes)
     return trabalho, rel

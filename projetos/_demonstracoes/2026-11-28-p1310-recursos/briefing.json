@@ -1,0 +1,42 @@
+{
+ "esquema": "agilize-studio/briefing@1",
+ "id": "demo-p1310",
+ "marca": {
+  "tokens": "marcas/agilize/identidade/gerados/tokens.json",
+  "campanha": "editorial-papel"
+ },
+ "estilo": "agilize-demo-p1310",
+ "receitas": [
+  "projetos/_demonstracoes/2026-11-28-p1310-recursos/receitas"
+ ],
+ "formatos": [
+  "feed-retrato"
+ ],
+ "assinatura": "AGILIZE",
+ "contato": "@_grupoagilize",
+ "saida": {
+  "pasta": "projetos/_demonstracoes/2026-11-28-p1310-recursos/psd",
+  "nome": "demo-p1310"
+ },
+ "paginas": [
+  {
+   "tipo": "capa",
+   "numeracao": false,
+   "texto": "DEMONSTRAÇÃO TÉCNICA",
+   "titulo": "INTENCIONAL",
+   "subtitulo": "Corte autorizado na receita:\no texto continua editável."
+  },
+  {
+   "tipo": "conteudo",
+   "fundo": "preto",
+   "titulo": "FUNDO POR\nPÁGINA",
+   "subtitulo": "Mesmo tipo de página, fundo preto."
+  },
+  {
+   "tipo": "conteudo",
+   "fundo": "laranja",
+   "titulo": "OUTRO FUNDO,\nMESMO TIPO",
+   "subtitulo": "Contraste conferido de novo."
+  }
+ ]
+}
